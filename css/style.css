@@ -795,3 +795,8 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   .lamp.is-switching .lamp-cone, .lamp.is-switching .lamp-bulb { animation: none; }
 }
+
+/* Estrellas al hacer clic */
+.stars-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 120; pointer-events: none; }
+.contact-sub a { text-underline-offset: .18em; text-decoration-thickness: 1px; transition: color .2s; }
+.contact-sub a:hover { color: var(--accent); }
