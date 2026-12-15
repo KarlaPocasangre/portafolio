@@ -18,7 +18,7 @@
       type: 'Full-stack',
       year: 2026,
       role: 'Líder técnica full-stack',
-      duration: 'Ago 2026 — hoy',
+      duration: 'Jul — Dic 2026 · Implantación de Sistemas',
       tools: ['Next.js 16 · React 19', 'NestJS · Prisma', 'PostgreSQL', 'Kotlin · Jetpack Compose', 'Playwright'],
       hue: 200,
       img: 'img/covers/fisher-aquarium.webp',
@@ -37,7 +37,7 @@
       client: 'Meta AI Hackathon 2026',
       type: 'IA',
       year: 2026,
-      role: 'Desarrollo full-stack',
+      role: 'Proyecto individual · full-stack',
       duration: 'Hackathon',
       tools: ['React 19 · TypeScript', 'Express 5 · Prisma 7', 'PostgreSQL', 'Muse Spark · SAM 3.1'],
       hue: 160,
@@ -47,7 +47,7 @@
       featured: true,
       text: [
         'Con una foto de la casa de un adulto mayor, Aegis Home genera un plan visual y priorizado de bajo costo para corregir riesgos de caída, en español, portugués e inglés.',
-        'Integré Muse Spark para detectar y explicar cada riesgo, y SAM 3.1 para delimitarlo sobre la foto y medir cuánto bloquea el paso. Las fotos nunca se guardan. Lo probamos en tres hogares reales de El Salvador.'
+        'Integré Muse Spark para detectar y explicar cada riesgo, y SAM 3.1 para delimitarlo sobre la foto y medir cuánto bloquea el paso. Las fotos nunca se guardan. Lo probé en tres hogares reales de El Salvador.'
       ]
     },
     {
@@ -56,8 +56,8 @@
       client: 'Conservación de tortugas marinas',
       type: 'Full-stack',
       year: 2026,
-      role: 'Líder técnica',
-      duration: 'Proyecto académico',
+      role: 'Líder técnica y desarrolladora full-stack',
+      duration: 'Mar — Jun 2026 · Análisis de Sistemas',
       tools: ['React 19 · Vite', 'Express 5', 'Prisma · PostgreSQL', 'Tailwind CSS 4', 'Recharts'],
       hue: 30,
       img: 'img/covers/incubase.webp',
@@ -65,7 +65,7 @@
       links: [['Repositorio', 'https://github.com/KarlaPocasangre/IncuBase']],
       featured: true,
       text: [
-        'Construí un sistema web para gestionar viveros de incubación de tortugas marinas: corrales, nidos, temperaturas, eclosiones, exhumaciones y reportes en un solo lugar.',
+        'Lideré el desarrollo de un sistema web para gestionar viveros de incubación de tortugas marinas: corrales, nidos, temperaturas, eclosiones, exhumaciones y reportes en un solo lugar.',
         'Implementé autenticación con JWT en cookie httpOnly, roles de Administrador y Técnico, alertas automáticas de temperatura, una tarea diaria con node-cron y reportes exportables a PDF y Excel.'
       ]
     },
@@ -75,7 +75,7 @@
       client: 'Lili App · sector salud',
       type: 'Frontend',
       year: 2024,
-      role: 'Desarrolladora web frontend y backend',
+      role: 'Desarrolladora frontend · jornada parcial',
       duration: '2023 — 2024',
       tools: ['React.js', 'HTML5 · CSS3', 'Bootstrap'],
       hue: 330,
@@ -83,7 +83,7 @@
       links: [['Sitio en producción', 'https://liliapptecuida.com']],
       text: [
         'Plataforma del sector salud que hoy está en producción. Diseñé e implementé interfaces responsivas y componentes reutilizables que aceleraron el desarrollo de nuevas funciones.',
-        'Trabajé directamente con el equipo fundador en la digitalización de procesos del área médica y en el despliegue del sistema.'
+        'Trabajé de forma remota con el equipo en las interfaces para la digitalización de procesos del área médica.'
       ]
     },
     {
@@ -117,7 +117,7 @@
       links: [],
       text: [
         'Desarrollé el frontend de una app móvil y un sistema web para digitalizar procesos del sector farmacéutico, con interfaces pensadas para cada flujo del sistema.',
-        'Proyecto finalista de la VIII Competencia Bachiller Emprendedor, organizada por ESEN y SAE.'
+        'Proyecto finalista de la VII Competencia Bachiller Emprendedor, organizada por ESEN y SAE.'
       ]
     }
   ];
