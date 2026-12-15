@@ -943,3 +943,20 @@ body::after {
 /* Destino explícito del enlace grande de contacto */
 .contact-via { display: flex; width: fit-content; align-items: center; gap: .45rem; margin: .4rem 0 0; font-family: var(--font-display); font-weight: 500; color: var(--accent); }
 .contact-via .ico { width: 1.15em; height: 1.15em; }
+
+/* =========================================================
+   AUDITORÍA: ajustes visuales
+   ========================================================= */
+/* Etiquetas más legibles */
+.label { font-size: .8rem; letter-spacing: .07em; }
+.status-text { font-size: .92rem; }
+.case-kicker { font-size: .85rem; }
+.case-row dt { font-size: .8rem; }
+
+/* Barra móvil que no tapa el contenido */
+.dock { transition: transform .35s var(--ease), opacity .35s; }
+@media (max-width: 800px) {
+  .dock.is-away { transform: translate(50%, 140%); opacity: 0; pointer-events: none; }
+  .chip, .chips--sm .chip { min-height: 44px; padding: .5em 1.1em; font-size: .88rem; }
+  .pill { min-height: 44px; }
+}

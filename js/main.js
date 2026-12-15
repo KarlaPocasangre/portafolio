@@ -36,7 +36,7 @@
   function artEl(p, variant = 0, withFill = false) {
     const bg = artBg(p, variant);
     const inner = withFill ? `<span class="fill" style='background:${bg};background-size:cover;background-position:center'></span>` : '';
-    return `<div class="art" style='background-image:${bg}'>${inner}<span class="wm">© Karla Pocasangre</span></div>`;
+    return `<div class="art" style='background-image:${bg}'>${inner}</div>`;
   }
 
   // =========================================================
@@ -300,38 +300,16 @@
   }).join('');
 
   // =========================================================
-  // VISTA PREVIA FLOTANTE (palabras clave + filas de lista)
+  // BARRA DE REDES (móvil): se oculta al bajar y vuelve al subir
   // =========================================================
-  const peek = $('#peek');
-  let mx = 0, my = 0, px = 0, py = 0, peekRaf = null;
-  function followLoop() {
-    px += (mx - px) * 0.18;
-    py += (my - py) * 0.18;
-    peek.style.transform = `translate(${px + 18}px, ${py + 18}px)`;
-    peekRaf = requestAnimationFrame(followLoop);
-  }
-  function showPeek(projects, stacked) {
-    peek.innerHTML = projects.map((p, i) => {
-      const rot = stacked ? (i - 1) * 7 : 0;
-      const off = stacked ? i * 26 : 0;
-      return `<div class="art" style='background-image:${artBg(p, i)};transform:translate(${off}px,${-off / 2}px) rotate(${rot}deg)'></div>`;
-    }).join('');
-    peek.classList.add('is-on');
-    if (!peekRaf) { px = mx; py = my; followLoop(); }
-  }
-  function hidePeek() {
-    peek.classList.remove('is-on');
-    cancelAnimationFrame(peekRaf); peekRaf = null;
-  }
-  document.addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; });
-
-  $$('.kw').forEach((kw, k) => {
-    kw.addEventListener('mouseenter', () => {
-      const pick = [0, 1, 2].map(j => P[(k * 2 + j) % P.length]);
-      showPeek(pick, true);
-    });
-    kw.addEventListener('mouseleave', hidePeek);
-  });
+  const dock = $('.dock');
+  let lastY = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    const nearEnd = innerHeight + y > document.documentElement.scrollHeight - 160;
+    if (dock) dock.classList.toggle('is-away', y > lastY && y > 240 && !nearEnd);
+    lastY = y;
+  }, { passive: true });
 
   // =========================================================
   // FICHA DE PROYECTO
@@ -366,7 +344,6 @@
     // reinicia la animación de entrada
     const panel = $('.sheet-panel'); panel.style.animation = 'none'; panel.offsetHeight; panel.style.animation = '';
     $('#sheetClose').focus();
-    hidePeek();
   }
   function closeProject() {
     sheet.hidden = true;
