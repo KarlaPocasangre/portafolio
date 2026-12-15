@@ -436,7 +436,7 @@
   $$('.reveal').forEach(el => revObs.observe(el));
 
   // =========================================================
-  // ESFERA DE PUNTOS (fondo del hero)
+  // ESFERA DE PUNTOS (fondo de Contacto: trabajo remoto, desde cualquier lugar)
   // =========================================================
   const cv = $('#globe');
   if (!cv) return;
@@ -487,7 +487,14 @@
     }
     ctx.globalAlpha = 1;
     rot += 0.0018 + spinBoost;
-    if (!reduceMotion) requestAnimationFrame(draw);
+    if (!reduceMotion && globeVisible) requestAnimationFrame(draw);
+    else globeRunning = false;
   }
+  // solo se anima cuando la sección está en pantalla
+  let globeVisible = false, globeRunning = false;
+  new IntersectionObserver(([en]) => {
+    globeVisible = en.isIntersecting;
+    if (globeVisible && !globeRunning) { globeRunning = true; size(); draw(); }
+  }).observe(cv);
   draw();
 })();

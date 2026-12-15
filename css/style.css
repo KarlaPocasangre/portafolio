@@ -967,3 +967,16 @@ body::after {
 /* Pista de la lámpara: legible y solo hasta el primer tirón */
 .lamp-label { font-size: .74rem; color: var(--accent); transition: opacity .4s; translate: -32px 0; }
 @media (max-width: 800px) { .lamp-label { display: none; } }
+
+/* Esfera de puntos: fondo tenue de Contacto */
+.contact { position: relative; isolation: isolate; }
+.globe--contact {
+  position: absolute; z-index: -1; pointer-events: none;
+  top: -90px; right: -40px; left: auto;
+  width: min(540px, 55vw); height: min(540px, 55vw);
+  opacity: .5;
+}
+[data-theme="dark"] .globe--contact { opacity: .55; }
+@media (max-width: 800px) {
+  .globe--contact { top: -20px; right: -35%; width: 110vw; height: 110vw; opacity: .3; }
+}
