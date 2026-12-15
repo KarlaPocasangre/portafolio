@@ -18,6 +18,9 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pad = (n) => String(n).padStart(2, '0');
+  // Idioma: textos generados (t) y proyectos (L) en el idioma activo
+  const t = (es) => (window.I18N ? I18N.t(es) : es);
+  const L = (p) => (window.I18N ? I18N.project(p) : p);
 
   // ---------- Imagen: real o generada ----------
   function artBg(p, variant = 0) {
@@ -79,13 +82,13 @@
     const n = P.length;
     const radius = ring.dataset.radius;
     let i = 0;
-    skip.textContent = 'Saltar';
+    skip.textContent = t('Saltar');
 
     function step() {
       if (i >= n) {
         clearInterval(introTimer);
-        setTitle(CONFIG.introYears);
-        skip.textContent = 'Entrar';
+        setTitle(t(CONFIG.introYears));
+        skip.textContent = t('Entrar');
         cards.forEach(c => c.classList.remove('is-on'));
         // se cierra sola: no bloquea la entrada al sitio
         introTimer = setTimeout(closeIntro, reduceMotion ? 300 : 900);
@@ -149,9 +152,9 @@
   function isDark() { return document.documentElement.dataset.theme === 'dark'; }
   function syncLamp() {
     lamp.dataset.on = String(isDark());
-    lampBtn.setAttribute('aria-label', isDark() ? 'Tirar del cordón: apagar la lámpara y cambiar a modo claro' : 'Tirar del cordón: encender la lámpara y cambiar a modo oscuro');
-    lampBtn.title = isDark() ? 'Apagar la lámpara' : 'Encender la lámpara';
-    lampLabel.textContent = isDark() ? 'tira ↓ modo claro' : 'tira ↓ modo oscuro';
+    lampBtn.setAttribute('aria-label', t(isDark() ? 'Tirar del cordón: apagar la lámpara y cambiar a modo claro' : 'Tirar del cordón: encender la lámpara y cambiar a modo oscuro'));
+    lampBtn.title = t(isDark() ? 'Apagar la lámpara' : 'Encender la lámpara');
+    lampLabel.textContent = t(isDark() ? 'tira ↓ modo claro' : 'tira ↓ modo oscuro');
   }
   function setTheme(next) {
     document.documentElement.dataset.theme = next;
@@ -276,11 +279,13 @@
   // =========================================================
   const CV_ICON = (n) => `<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
   const row = (k, v) => v ? `<div class="case-row"><dt>${k}</dt><dd>${v}</dd></div>` : '';
-  $('#cases').innerHTML = P.map((p, i) => {
+  function renderCases() {
+  $('#cases').innerHTML = P.map((p0, i) => {
+    const p = L(p0);
     const main = (p.links || [])[0];
     return `
     <article class="case">
-      <a class="case-art" href="#p/${p.id}" data-open="${p.id}" aria-label="Ver caso completo de ${p.title}">
+      <a class="case-art" href="#p/${p.id}" data-open="${p.id}" aria-label="${t('Ver caso completo de')} ${p.title}">
         <div class="art" style='background-image:${artBg(p)}'></div>
       </a>
       <div class="case-body">
@@ -288,19 +293,21 @@
         <h3 class="case-title">${p.title}</h3>
         <p class="case-summary">${p.summary || p.text[0]}</p>
         <dl class="case-rows">
-          ${row('Problema', p.problem)}
-          ${row('Lo que hice', p.solution)}
-          ${row('Resultado', p.result)}
-          ${row('Seguridad', p.security)}
+          ${row(t('Problema'), p.problem)}
+          ${row(t('Lo que hice'), p.solution)}
+          ${row(t('Resultado'), p.result)}
+          ${row(t('Seguridad'), p.security)}
         </dl>
         <ul class="case-stack">${p.tools.map(t => `<li>${t}</li>`).join('')}</ul>
         <div class="case-actions">
-          <a class="pill pill--solid" href="#p/${p.id}" data-open="${p.id}">Ver caso completo</a>
+          <a class="pill pill--solid" href="#p/${p.id}" data-open="${p.id}">${t('Ver caso completo')}</a>
           ${main ? `<a class="pill" href="${main[1]}" target="_blank" rel="noopener">${main[0]} ${CV_ICON('arrow')}</a>` : ''}
         </div>
       </div>
     </article>`;
   }).join('');
+  }
+  renderCases();
 
   // =========================================================
   // BARRA DE REDES (móvil): se oculta al bajar y vuelve al subir
@@ -325,14 +332,14 @@
     const idx = P.findIndex(p => p.id === id);
     if (idx < 0) return;
     current = idx;
-    const p = P[idx];
+    const p = L(P[idx]);
     $('#sheetKicker').textContent = `${p.year} · ${p.type} · ${p.client}`;
     $('#sheetTitle').textContent = p.title;
     $('#sheetText').innerHTML = p.text.map(t => `<p>${t}</p>`).join('');
     $('#sheetMeta').innerHTML = `
-      <dt>Cliente</dt><dd>${p.client}</dd>
-      <dt>Rol</dt><dd>${p.role}</dd>
-      <dt>Duración</dt><dd>${p.duration}</dd>
+      <dt>${t('Cliente')}</dt><dd>${p.client}</dd>
+      <dt>${t('Rol')}</dt><dd>${p.role}</dd>
+      <dt>${t('Duración')}</dt><dd>${p.duration}</dd>
       <dt>Stack</dt><dd>${p.tools.join('<br>')}</dd>`;
     $('#sheetLinks').innerHTML = (p.links || []).map(([t, u]) =>
       `<a class="pill" href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('');
@@ -434,6 +441,13 @@
     entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-in'); revObs.unobserve(en.target); } });
   }, { threshold: 0.08 });
   $$('.reveal').forEach(el => revObs.observe(el));
+
+  // Al cambiar de idioma: rehacer lo que genera este archivo
+  window.I18N?.onChange(() => {
+    renderCases();
+    syncLamp();
+    if (!sheet.hidden && current >= 0) openProject(P[current].id);
+  });
 
   // =========================================================
   // ESFERA DE PUNTOS (fondo de Contacto: trabajo remoto, desde cualquier lugar)

@@ -980,3 +980,17 @@ body::after {
 @media (max-width: 800px) {
   .globe--contact { top: -20px; right: -35%; width: 110vw; height: 110vw; opacity: .3; }
 }
+
+/* Selector de idioma ES / EN */
+.lang-btn {
+  display: inline-flex; align-items: center; gap: 2px; padding: 3px; margin-left: .25rem;
+  border: 1px solid var(--line); border-radius: 999px; background: transparent; cursor: pointer;
+  font-family: var(--font-mono); font-size: .72rem; font-weight: 700; letter-spacing: .04em; color: var(--muted);
+  transition: border-color .2s;
+}
+.lang-btn:hover { border-color: var(--accent); }
+.lang-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lang-btn span { padding: 4px 8px; border-radius: 999px; transition: background .25s, color .25s; }
+.lang-btn[data-lang="es"] [data-l="es"],
+.lang-btn[data-lang="en"] [data-l="en"] { background: var(--accent); color: var(--bg); }
+@media (max-width: 800px) { .lang-btn { min-height: 36px; } .lang-btn span { padding: 5px 9px; } }
