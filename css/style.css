@@ -960,3 +960,6 @@ body::after {
   .chip, .chips--sm .chip { min-height: 44px; padding: .5em 1.1em; font-size: .88rem; }
   .pill { min-height: 44px; }
 }
+
+/* Tecnologías en la bio: énfasis, no enlaces */
+.lead .tech { font-weight: 600; color: var(--accent); }
