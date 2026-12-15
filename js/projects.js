@@ -1,0 +1,124 @@
+/* =========================================================
+   PROYECTOS — Karla Pocasangre
+   - img:      imagen de portada (si está vacía se genera una abstracta con "hue")
+   - gallery:  imágenes de la ficha
+   - links:    botones de la ficha [texto, url]
+   - featured: true → portada y barra lateral
+   ========================================================= */
+(function () {
+  const FISHER = 'https://raw.githubusercontent.com/KarlaPocasangre/fisher-aquarium-case-study/main/assets/screenshots/';
+  const AEGIS = 'https://raw.githubusercontent.com/KarlaPocasangre/aegis-home/main/docs/images/';
+  const INCU = 'https://raw.githubusercontent.com/KarlaPocasangre/IncuBase/main/client/src/assets/';
+
+  window.PROJECTS = [
+    {
+      id: 'fisher-aquarium',
+      title: 'Fisher Aquarium',
+      client: 'Fisher Aquarium & Pet Shop',
+      type: 'Full-stack',
+      year: 2026,
+      role: 'Líder técnica full-stack',
+      duration: 'Ago 2026 — hoy',
+      tools: ['Next.js 16 · React 19', 'NestJS · Prisma', 'PostgreSQL', 'Kotlin · Jetpack Compose', 'Playwright'],
+      hue: 200,
+      img: FISHER + 'home.png',
+      gallery: [FISHER + 'home.png', FISHER + 'catalog.png', FISHER + 'checkout.png', FISHER + 'admin-payments.png', FISHER + 'admin-orders.png'],
+      links: [['Caso de estudio', 'https://github.com/KarlaPocasangre/fisher-aquarium-case-study']],
+      featured: true,
+      text: [
+        'Plataforma de e-commerce para una tienda de mascotas real de Sonsonate: sitio web, panel administrativo, app Android y la API que los conecta. Lideré la parte técnica de un equipo de cinco personas.',
+        'Checkout que no confía en el cliente (la API recalcula precio, stock y envío), pagos con tarjeta vía Wompi, transferencia y Nequi con webhooks verificados, máquina de estados de pedidos y 2FA obligatorio para el personal.',
+        '69 páginas, 149 endpoints, 39 modelos de datos y más de 2,175 pruebas automatizadas con 87% de cobertura en el sitio web. El cliente lo aceptó contra 14 criterios en noviembre de 2026.'
+      ]
+    },
+    {
+      id: 'aegis-home',
+      title: 'Aegis Home',
+      client: 'Meta AI Hackathon 2026',
+      type: 'IA',
+      year: 2026,
+      role: 'Desarrollo full-stack',
+      duration: 'Hackathon',
+      tools: ['React 19 · TypeScript', 'Express 5 · Prisma 7', 'PostgreSQL', 'Muse Spark · SAM 3.1'],
+      hue: 160,
+      img: AEGIS + 'hero.jpg',
+      gallery: [AEGIS + 'hero.jpg', AEGIS + 'home-1-before-after.jpg', AEGIS + 'mobile-plan.jpg', AEGIS + 'mobile-pet.jpg'],
+      links: [['Demo en vivo', 'https://aegishome.vercel.app'], ['Video (3 min)', 'https://youtu.be/KUdrJavkCFU'], ['Repositorio', 'https://github.com/KarlaPocasangre/aegis-home']],
+      featured: true,
+      text: [
+        'Con una foto de la casa de un adulto mayor, Aegis Home genera un plan visual y priorizado de bajo costo para corregir riesgos de caída, en español, portugués e inglés.',
+        'Muse Spark detecta y explica cada riesgo; SAM 3.1 lo delimita sobre la foto y mide cuánto bloquea el paso. Las fotos nunca se guardan. Lo probamos en tres hogares reales de El Salvador.'
+      ]
+    },
+    {
+      id: 'incubase',
+      title: 'IncuBase',
+      client: 'Conservación de tortugas marinas',
+      type: 'Full-stack',
+      year: 2026,
+      role: 'Líder técnica',
+      duration: 'Proyecto académico',
+      tools: ['React 19 · Vite', 'Express 5', 'Prisma · PostgreSQL', 'Tailwind CSS 4', 'Recharts'],
+      hue: 30,
+      img: INCU + 'baula.jpg',
+      gallery: [INCU + 'baula.jpg', INCU + 'prieta.jpg', INCU + 'carey.webp'],
+      links: [['Repositorio', 'https://github.com/KarlaPocasangre/IncuBase']],
+      featured: true,
+      text: [
+        'Sistema web para gestionar viveros de incubación de tortugas marinas: corrales, nidos, temperaturas, eclosiones, exhumaciones y reportes en un solo lugar.',
+        'Autenticación con JWT en cookie httpOnly, roles de Administrador y Técnico, alertas automáticas de temperatura, una tarea diaria con node-cron y reportes exportables a PDF y Excel.'
+      ]
+    },
+    {
+      id: 'lili-app',
+      title: 'Lili App',
+      client: 'Lili App · sector salud',
+      type: 'Frontend',
+      year: 2024,
+      role: 'Desarrolladora web frontend y backend',
+      duration: '2023 — 2024',
+      tools: ['React.js', 'HTML5 · CSS3', 'Bootstrap'],
+      hue: 330,
+      img: '',
+      links: [['Sitio en producción', 'https://liliapptecuida.com']],
+      text: [
+        'Plataforma del sector salud que hoy está en producción. Diseñé e implementé interfaces responsivas y componentes reutilizables que aceleraron el desarrollo de nuevas funciones.',
+        'Trabajé directamente con el equipo fundador en la digitalización de procesos del área médica y en el despliegue del sistema.'
+      ]
+    },
+    {
+      id: 'mybookshelf',
+      title: 'MyBookShelf',
+      client: 'Proyecto personal',
+      type: 'Full-stack',
+      year: 2026,
+      role: 'Desarrollo full-stack',
+      duration: 'Proyecto personal',
+      tools: ['React · Vite', 'Node.js · Express', 'Prisma · PostgreSQL', 'Bootstrap'],
+      hue: 265,
+      img: '',
+      links: [['Repositorio', 'https://github.com/KarlaPocasangre/MyBookShelf']],
+      text: [
+        'Aplicación CRUD full-stack para gestionar una biblioteca personal: crear, editar, marcar como leído o favorito y filtrar por estado.',
+        'Arquitectura por capas en el backend (rutas, controladores, servicios y base de datos) y un frontend modular con hooks y servicios propios.'
+      ]
+    },
+    {
+      id: 'cyber-med',
+      title: 'Cyber Med',
+      client: 'Sector farmacéutico',
+      type: 'Móvil',
+      year: 2022,
+      role: 'Desarrollo frontend',
+      duration: 'Ene — Nov 2022',
+      tools: ['React.js', 'React Native', 'HTML · CSS'],
+      hue: 110,
+      img: '',
+      links: [],
+      text: [
+        'App móvil y sistema web para digitalizar procesos del sector farmacéutico, con interfaces pensadas para cada flujo del sistema.',
+        'Proyecto finalista de la VIII Competencia Bachiller Emprendedor, organizada por ESEN y SAE.'
+      ]
+    }
+  ];
+})();
