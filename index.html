@@ -110,68 +110,52 @@
 
     <!-- Barra lateral fija -->
     <aside class="side">
-      <div class="clock">
-        <p class="clock-time mono" id="clockTime">00:00:00</p>
-        <p class="clock-city">Sonsonate, El Salvador</p>
-        <p class="clock-date label" id="clockDate">—</p>
-      </div>
-
       <div class="status">
         <p class="label"><span class="dot dot--live"></span>Disponible</p>
         <p class="status-text">Estoy abierta a roles remotos frontend / full-stack y a colaboraciones.</p>
+        <a class="status-cta" href="#contacto">Hablemos <span aria-hidden="true">→</span></a>
       </div>
-
-      <div class="side-works">
-        <p class="label">Proyectos destacados</p>
-        <ol id="sideWorks"></ol>
-      </div>
+      <p class="side-loc label">Sonsonate, El Salvador · UTC−6</p>
     </aside>
 
     <main class="main">
 
       <!-- Hero -->
       <section class="hero">
-        <canvas class="globe" id="globe" aria-hidden="true"></canvas>
         <p class="hero-kicker"><span class="dot dot--live"></span>Full-stack · React · Node.js · Ciberseguridad</p>
         <h1 class="hero-name">Karla <span class="grad">Pocasangre</span></h1>
         <p class="hero-statement">
-          Soy desarrolladora web full-stack y estudiante de ciberseguridad. Construyo aplicaciones seguras uniendo
-          <span class="kw" data-kw="frontend">frontend</span>,
-          <span class="kw" data-kw="backend">backend</span>,
-          <span class="kw" data-kw="datos">datos</span> y
-          <span class="kw" data-kw="seguridad">seguridad</span>.
+          Construyo plataformas web seguras de punta a punta, del checkout al panel de administración.
+          Desarrolladora full-stack y estudiante de ciberseguridad.
         </p>
         <div class="hero-actions">
-          <button class="pill pill--solid" id="replayIntro" type="button">Ver reel</button>
-          <a class="pill" href="#trabajos">Explorar proyectos</a>
-          <a class="pill" href="#contacto">Escríbeme</a>
+          <a class="pill pill--solid pill--lg" href="#trabajos">Ver proyectos <span aria-hidden="true">↓</span></a>
+          <a class="pill pill--lg" href="https://drive.google.com/file/d/1qfkL7IaxUfuCKQCUbr5L1iqc6sjeIJza/view" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-cv"/></svg>Descargar CV</a>
+          <span class="hero-icons">
+            <a class="icon-btn" href="https://github.com/KarlaPocasangre" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg></a>
+            <a class="icon-btn" href="https://www.linkedin.com/in/karlapocasangre/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+            <a class="icon-btn" href="mailto:karlahernandezpocasangre@gmail.com" aria-label="Correo" title="Correo"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></a>
+          </span>
         </div>
-        <ul class="socials" aria-label="Redes y contacto">
-          <li><a class="social" href="https://github.com/KarlaPocasangre" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a></li>
-          <li><a class="social" href="https://www.linkedin.com/in/karlapocasangre/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg><span>LinkedIn</span></a></li>
-          <li><a class="social social--cv" href="https://drive.google.com/file/d/1qfkL7IaxUfuCKQCUbr5L1iqc6sjeIJza/view" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-cv"/></svg><span>Ver CV</span></a></li>
-          <li><a class="social" href="mailto:karlahernandezpocasangre@gmail.com"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span>Correo</span></a></li>
-        </ul>
       </section>
 
-      <!-- Proyectos destacados -->
-      <section class="block reveal">
-        <h2 class="h-sec"><span class="idx">01</span>Proyectos destacados</h2>
-        <div class="featured" id="featured"></div>
-        <a class="pill" href="#trabajos">Ver los <span id="totalWorks">3</span> proyectos</a>
+      <!-- Proyectos: casos de estudio -->
+      <section class="block reveal" id="trabajos">
+        <div class="sec-head">
+          <h2 class="h-big"><span class="idx">01</span>Proyectos</h2>
+          <p class="label">Casos de estudio</p>
+        </div>
+        <div class="cases" id="cases"></div>
+        <p class="more"><a class="pill" href="https://github.com/KarlaPocasangre?tab=repositories" target="_blank" rel="noopener">Todos mis repositorios en GitHub ↗</a></p>
       </section>
 
       <!-- Último hito + en curso -->
       <section class="block split reveal">
         <div>
           <p class="label">Último hito</p>
-          <div class="cal">
-            <p class="cal-month">NOV 2026</p>
-            <p class="cal-day mono">14</p>
-            <p class="cal-meta">criterios de aceptación</p>
-          </div>
-          <p class="cal-title">Fisher Aquarium aceptado</p>
-          <p class="cal-sub">Validado por el cliente</p>
+          <p class="milestone"><span class="milestone-num">14/14</span><span class="milestone-txt">criterios de aceptación aprobados por el cliente</span></p>
+          <p class="cal-title">Fisher Aquarium entregado</p>
+          <p class="cal-sub">Noviembre 2026 · cliente real</p>
         </div>
         <div>
           <p class="label">En curso</p>
@@ -184,30 +168,10 @@
         </div>
       </section>
 
-      <!-- Todos los proyectos -->
-      <section class="block reveal" id="trabajos">
-        <div class="sec-head">
-          <h2 class="h-big"><span class="idx">02</span>Todos los proyectos</h2>
-          <p class="label"><span id="countShown">3</span> proyectos</p>
-        </div>
-        <div class="toolbar">
-          <div class="chips" role="group" aria-label="Vista">
-            <span class="label">Vista</span>
-            <button class="chip is-on" data-view="grid" type="button">Cuadrícula</button>
-            <button class="chip" data-view="list" type="button">Lista</button>
-          </div>
-          <div class="chips" id="filters" role="group" aria-label="Filtrar por tipo">
-            <span class="label">Tipo</span>
-          </div>
-        </div>
-        <div class="works works--grid" id="works"></div>
-        <p class="more"><a class="pill" href="https://github.com/KarlaPocasangre?tab=repositories" target="_blank" rel="noopener">Todos mis repositorios en GitHub ↗</a></p>
-      </section>
-
       <!-- Sobre mí -->
       <section class="block about reveal" id="sobre-mi">
         <div class="about-left">
-          <h2 class="h-sec"><span class="idx">03</span>Sobre mí</h2>
+          <h2 class="h-sec"><span class="idx">02</span>Sobre mí</h2>
           <figure class="portrait" id="portrait" data-filter="duo">
             <div class="portrait-img" role="img" aria-label="Retrato de Karla Pocasangre"></div>
             <span class="wm">© Karla Pocasangre</span>
@@ -252,7 +216,7 @@
 
       <!-- Experiencia -->
       <section class="block reveal" id="experiencia">
-        <h2 class="h-sec"><span class="idx">04</span>Experiencia</h2>
+        <h2 class="h-sec"><span class="idx">03</span>Experiencia</h2>
         <ol class="timeline">
           <li><span class="mono">Jul — Dic 2026</span><b>Líder técnica full-stack · Fisher Aquarium</b><em>Implantación de Sistemas · cliente real</em></li>
           <li><span class="mono">2023 — 2024</span><b>Desarrolladora frontend · Lili App</b><em>Jornada parcial · remoto · sector salud</em></li>
@@ -278,7 +242,7 @@
 
       <!-- Contacto -->
       <section class="block contact reveal" id="contacto">
-        <h2 class="h-sec"><span class="idx">05</span>Contacto</h2>
+        <h2 class="h-sec"><span class="idx">04</span>Contacto</h2>
         <a class="contact-big" href="https://wa.me/50361179198?text=Hola%20Karla%2C%20vi%20tu%20portafolio" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp al +503 6117-9198">Escríbeme <span class="arrow">↗</span></a>
         <p class="contact-sub">Estoy abierta a trabajo remoto y colaboraciones. Escríbeme por el medio que prefieras; respondo rápido.</p>
         <ul class="contact-cards">

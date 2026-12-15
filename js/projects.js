@@ -12,6 +12,11 @@
 
   window.PROJECTS = [
     {
+      summary: 'E-commerce completo para una tienda de mascotas real: sitio web, panel administrativo, app Android y la API que los conecta.',
+      problem: 'Una tienda física necesitaba vender en línea y manejar catálogo, pedidos, pagos y solicitudes de servicio en un solo lugar.',
+      solution: 'Lideré la parte técnica de un equipo de cinco: arquitectura, API, pagos y entrega. Sitio en Next.js, API en NestJS y app nativa en Kotlin.',
+      result: '14/14 criterios de aceptación aprobados por el cliente. 149 endpoints, 69 páginas y más de 2,175 pruebas automatizadas (87% de cobertura).',
+      security: 'Checkout que recalcula precio y stock en el servidor, webhooks de pago con firma verificada, 2FA obligatorio y bitácora de auditoría para el personal.',
       id: 'fisher-aquarium',
       title: 'Fisher Aquarium',
       client: 'Fisher Aquarium & Pet Shop',
@@ -32,6 +37,11 @@
       ]
     },
     {
+      summary: 'Con una foto de la casa de un adulto mayor, genera un plan visual y de bajo costo para prevenir caídas.',
+      problem: 'Las caídas son la segunda causa de muerte por lesiones no intencionales en el mundo, y revisar una casa a ojo pasa por alto riesgos.',
+      solution: 'Proyecto individual: integré Muse Spark para detectar y explicar cada riesgo, y SAM 3.1 para delimitarlo sobre la foto y medir cuánto bloquea el paso. En español, portugués e inglés.',
+      result: 'Probado en 3 hogares reales de El Salvador: 13 riesgos detectados y 8 corregidos. Análisis en unos 20 segundos y 124 pruebas automatizadas.',
+      security: 'La salida del modelo se trata como entrada no confiable y se valida con Zod. Subidas verificadas por tipo y tamaño, límites de uso y las fotos nunca se guardan.',
       id: 'aegis-home',
       title: 'Aegis Home',
       client: 'Meta AI Hackathon 2026',
@@ -51,6 +61,11 @@
       ]
     },
     {
+      summary: 'Sistema web que centraliza todo el ciclo de incubación en viveros de conservación de tortugas marinas.',
+      problem: 'Los viveros llevaban sus registros en papel y hojas de cálculo dispersas, sin forma de detectar a tiempo temperaturas de riesgo.',
+      solution: 'Lideré el desarrollo con React, Express y PostgreSQL: corrales, nidos, temperaturas, eclosiones, exhumaciones y reportes en un solo lugar.',
+      result: 'Las 6 etapas del ciclo, de la siembra a la liberación, en un sistema con alertas automáticas de temperatura y reportes en PDF y Excel.',
+      security: 'JWT en cookie httpOnly, contraseñas con bcrypt, recuperación por código de un solo uso con vencimiento y roles de Administrador y Técnico.',
       id: 'incubase',
       title: 'IncuBase',
       client: 'Conservación de tortugas marinas',

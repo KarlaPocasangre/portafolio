@@ -67,7 +67,7 @@
   }
 
   function playIntro() {
-    clearInterval(introTimer);
+    clearInterval(introTimer); clearTimeout(introTimer);
     document.body.classList.add('is-locked');
     intro.classList.remove('is-out');
     intro.hidden = false;
@@ -87,7 +87,8 @@
         setTitle(CONFIG.introYears);
         skip.textContent = 'Entrar';
         cards.forEach(c => c.classList.remove('is-on'));
-        ring.style.transform = `translateZ(-${radius}px) rotateY(${-(360 / n) * (n - 0.5)}deg)`;
+        // se cierra sola: no bloquea la entrada al sitio
+        introTimer = setTimeout(closeIntro, reduceMotion ? 300 : 900);
         return;
       }
       ring.style.transform = `translateZ(-${radius}px) rotateY(${-(360 / n) * i}deg)`;
@@ -108,7 +109,7 @@
   }
 
   function closeIntro() {
-    clearInterval(introTimer);
+    clearInterval(introTimer); clearTimeout(introTimer);
     intro.classList.add('is-out');
     document.body.classList.remove('is-locked');
     sessionStorage.setItem('introSeen', '1');
@@ -116,7 +117,7 @@
 
   buildIntro();
   $('#introSkip').addEventListener('click', closeIntro);
-  $('#replayIntro').addEventListener('click', playIntro);
+  $('#replayIntro')?.addEventListener('click', playIntro);
   document.addEventListener('keydown', (e) => {
     if (!intro.classList.contains('is-out') && (e.key === 'Escape' || e.key === 'Enter')) closeIntro();
   });
@@ -264,69 +265,39 @@
     $('#clockTime').textContent = tFmt.format(now);
     $('#clockDate').textContent = dFmt.format(now).replace(/\./g, '');
   }
-  tick();
-  setInterval(tick, 1000);
+  if ($('#clockTime')) { tick(); setInterval(tick, 1000); }
   $('#year').textContent = new Date().getFullYear();
 
   // =========================================================
-  // LISTAS DE PROYECTOS
+  // PROYECTOS: casos de estudio
   // =========================================================
-  const featured = P.filter(p => p.featured);
-
-  $('#sideWorks').innerHTML = featured.map((p, i) => `
-    <li><a href="#p/${p.id}" data-open="${p.id}">
-      <span class="n">${pad(i + 1)}</span><span class="y">${p.year}</span>
-      <span class="t">${p.title}</span><span class="r">${p.role}</span>
-    </a></li>`).join('');
-
-  $('#featured').innerHTML = featured.slice(0, 3).map(p => `
-    <a class="f-card" href="#p/${p.id}" data-open="${p.id}">
-      <div class="art" style='background-image:${artBg(p)}'>
-        <span class="ov"><small>Ver proyecto →</small></span>
+  const CV_ICON = (n) => `<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+  const row = (k, v) => v ? `<div class="case-row"><dt>${k}</dt><dd>${v}</dd></div>` : '';
+  $('#cases').innerHTML = P.map((p, i) => {
+    const main = (p.links || [])[0];
+    return `
+    <article class="case">
+      <a class="case-art" href="#p/${p.id}" data-open="${p.id}" aria-label="Ver caso completo de ${p.title}">
+        <div class="art" style='background-image:${artBg(p)}'></div>
+      </a>
+      <div class="case-body">
+        <p class="case-kicker"><span class="mono">${pad(i + 1)}</span> ${p.type} · ${p.year} · ${p.client}</p>
+        <h3 class="case-title">${p.title}</h3>
+        <p class="case-summary">${p.summary || p.text[0]}</p>
+        <dl class="case-rows">
+          ${row('Problema', p.problem)}
+          ${row('Lo que hice', p.solution)}
+          ${row('Resultado', p.result)}
+          ${row('Seguridad', p.security)}
+        </dl>
+        <ul class="case-stack">${p.tools.map(t => `<li>${t}</li>`).join('')}</ul>
+        <div class="case-actions">
+          <a class="pill pill--solid" href="#p/${p.id}" data-open="${p.id}">Ver caso completo</a>
+          ${main ? `<a class="pill" href="${main[1]}" target="_blank" rel="noopener">${main[0]} ${CV_ICON('arrow')}</a>` : ''}
+        </div>
       </div>
-      <span class="f-cap"><b>${p.title}</b><small>${p.type} · ${p.year}</small></span>
-    </a>`).join('');
-
-  $('#totalWorks').textContent = P.length;
-  $('#countShown').textContent = P.length;
-
-  const worksEl = $('#works');
-  worksEl.innerHTML = P.map((p, i) => `
-    <a class="w-item" href="#p/${p.id}" data-open="${p.id}" data-type="${p.type}">
-      ${artEl(p, 0, true)}
-      <div class="w-meta">
-        <span class="num">${pad(i + 1)}</span>
-        <b>${p.title}</b>
-        <span>${p.client}</span>
-        <span class="ty">${p.type}</span>
-        <span class="yr">${p.year}</span>
-        <em>${p.type} · ${p.year}</em>
-      </div>
-    </a>`).join('');
-
-  // Filtros por tipo
-  const types = ['Todos', ...new Set(P.map(p => p.type))];
-  const filtersEl = $('#filters');
-  filtersEl.insertAdjacentHTML('beforeend', types.map((t, i) =>
-    `<button class="chip${i === 0 ? ' is-on' : ''}" data-type="${t}" type="button">${t}</button>`).join(''));
-  filtersEl.addEventListener('click', (e) => {
-    const b = e.target.closest('.chip'); if (!b) return;
-    $$('.chip', filtersEl).forEach(c => c.classList.toggle('is-on', c === b));
-    const t = b.dataset.type;
-    let shown = 0;
-    $$('.w-item', worksEl).forEach(it => {
-      const ok = t === 'Todos' || it.dataset.type === t;
-      it.classList.toggle('is-hidden', !ok);
-      if (ok) shown++;
-    });
-    $('#countShown').textContent = shown;
-  });
-
-  // Vista cuadrícula / lista
-  $$('[data-view]').forEach(b => b.addEventListener('click', () => {
-    $$('[data-view]').forEach(x => x.classList.toggle('is-on', x === b));
-    worksEl.className = `works works--${b.dataset.view}`;
-  }));
+    </article>`;
+  }).join('');
 
   // =========================================================
   // VISTA PREVIA FLOTANTE (palabras clave + filas de lista)
@@ -361,12 +332,6 @@
     });
     kw.addEventListener('mouseleave', hidePeek);
   });
-  worksEl.addEventListener('mouseover', (e) => {
-    if (!worksEl.classList.contains('works--list')) return;
-    const it = e.target.closest('.w-item'); if (!it) return;
-    showPeek([P.find(p => p.id === it.dataset.open)], false);
-  });
-  worksEl.addEventListener('mouseleave', hidePeek);
 
   // =========================================================
   // FICHA DE PROYECTO
@@ -494,6 +459,7 @@
   // ESFERA DE PUNTOS (fondo del hero)
   // =========================================================
   const cv = $('#globe');
+  if (!cv) return;
   const ctx = cv.getContext('2d');
   const N = 900;
   const pts = [];

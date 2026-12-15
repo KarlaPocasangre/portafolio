@@ -873,3 +873,69 @@ body::after {
   .social { font-size: .86rem; }
 }
 @media (min-width: 801px) { .main { padding-right: 64px; } }
+
+/* =========================================================
+   AUDITORÍA: hero claro, proyectos como casos de estudio
+   ========================================================= */
+/* Intro: botón Saltar legible desde el inicio */
+.intro-skip { background: var(--blush); color: var(--ink); border-color: var(--blush); font-weight: 600; padding: .7rem 1.3rem; }
+.intro-skip:hover { background: #fff; color: var(--ink); }
+
+/* Hero */
+.hero-actions { align-items: center; }
+.pill--lg { padding: .85rem 1.4rem; font-size: 1rem; gap: .5rem; display: inline-flex; align-items: center; }
+.pill--lg .ico { width: 1.1em; height: 1.1em; }
+.hero-icons { display: inline-flex; gap: .4rem; margin-left: .35rem; }
+.icon-btn {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  color: var(--accent); border: 1px solid var(--line); background: var(--surface); text-decoration: none;
+  transition: background .25s, color .25s, transform .25s var(--ease), border-color .25s;
+}
+.icon-btn .ico { width: 20px; height: 20px; }
+.icon-btn:hover, .icon-btn:focus-visible { background: var(--gradient); color: #fff; border-color: transparent; transform: translateY(-2px); }
+
+/* Barra lateral */
+.status-cta { display: inline-flex; gap: .35rem; margin-top: .7rem; font-family: var(--font-display); font-weight: 600; color: var(--accent); text-decoration: none; }
+.status-cta:hover span { transform: translateX(3px); }
+.status-cta span { transition: transform .25s var(--ease); }
+.side-loc { margin-top: 1.5rem; }
+
+/* Hito */
+.milestone { display: flex; flex-direction: column; gap: .35rem; margin: .4rem 0 .9rem; }
+.milestone-num { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.8rem, 5vw, 3.6rem); line-height: 1; letter-spacing: -.04em; background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.milestone-txt { font-size: .92rem; color: var(--muted); max-width: 22ch; line-height: 1.35; }
+
+/* Casos de estudio */
+.cases { display: grid; gap: clamp(2.5rem, 5vw, 4.5rem); margin-top: 1rem; }
+.case { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem); align-items: start; }
+.case-art { display: block; position: sticky; top: 90px; text-decoration: none; }
+.case-art .art { aspect-ratio: 3 / 2; border-radius: var(--radius); transition: transform .6s var(--ease); }
+.case-art:hover .art { transform: scale(1.015); }
+.case-kicker { margin: 0 0 .4rem; font-size: .8rem; color: var(--muted); letter-spacing: .02em; }
+.case-kicker .mono { color: var(--accent); margin-right: .3rem; }
+.case-title { margin: 0 0 .6rem; font-family: var(--font-display); font-size: clamp(1.7rem, 3vw, 2.3rem); letter-spacing: -.03em; line-height: 1.05; }
+.case-summary { margin: 0 0 1.2rem; font-size: 1.05rem; line-height: 1.5; }
+.case-rows { margin: 0 0 1.1rem; border-top: 1px solid var(--line); }
+.case-row { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.case-row dt { font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); padding-top: .15rem; }
+.case-row dd { margin: 0; font-size: .94rem; line-height: 1.5; }
+.case-stack { list-style: none; margin: 0 0 1.2rem; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.case-stack li { font-size: .78rem; padding: .3rem .65rem; border-radius: 999px; background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--text); }
+.case-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.case-actions .pill { display: inline-flex; align-items: center; gap: .4rem; }
+.case-actions .ico { width: 1em; height: 1em; }
+#trabajos .more { margin-top: 2.5rem; }
+
+@media (max-width: 900px) {
+  .case { grid-template-columns: 1fr; }
+  .case-art { position: static; }
+}
+@media (max-width: 800px) {
+  .hero-icons { margin-left: 0; }
+  .case-row { grid-template-columns: 1fr; gap: .25rem; }
+}
+@media (max-width: 800px) {
+  .side .status { padding-right: 160px; }
+  .side-loc { display: none; }
+  .hero-icons { display: none; }
+}
