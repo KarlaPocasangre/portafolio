@@ -129,11 +129,130 @@
   // =========================================================
   // TEMA
   // =========================================================
-  $('#themeToggle').addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  // Lámpara colgante: tirar del cordón cambia el tema.
+  // Modo claro = de día, lámpara apagada. Modo oscuro = lámpara encendida.
+  const lamp = $('#lamp');
+  const lampBtn = $('#lampBtn');
+  const cordLine = $('#cordLine');
+  const cordBeads = $('#cordBeads');
+  const cordHandle = $('#cordHandle');
+  const lampLabel = $('#lampLabel');
+  const ANCHOR = { x: 98, y: 112 };   // punto donde nace el cordón (coordenadas del SVG)
+  const REST = 56;                    // largo en reposo
+  const MAX_PULL = 70;                // estiramiento máximo
+  const THRESHOLD = 26;               // cuánto hay que tirar para cambiar
+  let len = REST, ang = 0, vLen = 0, vAng = 0;
+  let dragging = false, startX = 0, startY = 0, pulled = 0, moved = false, raf = null;
+
+  function isDark() { return document.documentElement.dataset.theme === 'dark'; }
+  function syncLamp() {
+    lamp.dataset.on = String(isDark());
+    lampBtn.setAttribute('aria-label', isDark() ? 'Tirar del cordón: apagar la lámpara y cambiar a modo claro' : 'Tirar del cordón: encender la lámpara y cambiar a modo oscuro');
+    lampBtn.title = isDark() ? 'Apagar la lámpara' : 'Encender la lámpara';
+  }
+  function setTheme(next) {
     document.documentElement.dataset.theme = next;
     localStorage.setItem('theme', next);
+    syncLamp();
+    lamp.classList.remove('is-switching');
+    if (next === 'dark') {               // parpadeo solo al encender
+      void lamp.offsetWidth; lamp.classList.add('is-switching');
+      setTimeout(() => lamp.classList.remove('is-switching'), 600);
+    }
+  }
+  function toggleTheme() { setTheme(isDark() ? 'light' : 'dark'); }
+
+  function drawCord() {
+    const ex = ANCHOR.x + Math.sin(ang) * len;
+    const ey = ANCHOR.y + Math.cos(ang) * len;
+    cordLine.setAttribute('d', `M${ANCHOR.x} ${ANCHOR.y} L${ex.toFixed(2)} ${ey.toFixed(2)}`);
+    // cuentas a lo largo del cordón
+    let beads = '';
+    for (let d = 9; d < len - 8; d += 8) {
+      beads += `<circle cx="${(ANCHOR.x + Math.sin(ang) * d).toFixed(2)}" cy="${(ANCHOR.y + Math.cos(ang) * d).toFixed(2)}" r="1.9"/>`;
+    }
+    cordBeads.innerHTML = beads;
+    // tirador: gota redondeada orientada con el cordón
+    const deg = -ang * 180 / Math.PI;
+    cordHandle.setAttribute('d', 'M0 0 C -2 4, -9 12, -9 17 A 9 9 0 0 0 9 17 C 9 12, 2 4, 0 0 Z');
+    cordHandle.setAttribute('transform', `translate(${ex.toFixed(2)} ${ey.toFixed(2)}) rotate(${deg.toFixed(2)})`);
+    // botón y etiqueta siguen al tirador
+    const scale = lamp.getBoundingClientRect().width / 140;
+    const hx = (ex + Math.sin(ang) * 14) * (140 / 140), hy = (ey + Math.cos(ang) * 14);
+    lampBtn.style.transform = `translate(${hx}px, ${hy}px)`;
+    lampLabel.style.transform = `translate(${ex - 10}px, ${ey + 32}px) rotate(${deg}deg)`;
+    lampLabel.style.opacity = dragging ? 0 : 1;
+    return scale;
+  }
+
+  function springLoop() {
+    // resorte amortiguado para el largo y péndulo para el ángulo
+    vLen += (-0.22 * (len - REST)) ; vLen *= 0.72; len += vLen;
+    vAng += (-0.035 * ang); vAng *= 0.94; ang += vAng;
+    drawCord();
+    if (Math.abs(len - REST) > 0.05 || Math.abs(vLen) > 0.05 || Math.abs(ang) > 0.002 || Math.abs(vAng) > 0.002) {
+      raf = requestAnimationFrame(springLoop);
+    } else { len = REST; ang = 0; drawCord(); raf = null; }
+  }
+  function release(kick) {
+    vAng += kick;
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(springLoop);
+  }
+
+  lampBtn.addEventListener('pointerdown', (e) => {
+    dragging = true; moved = false; pulled = 0;
+    startX = e.clientX; startY = e.clientY;
+    cancelAnimationFrame(raf); raf = null;
+    lampBtn.setPointerCapture(e.pointerId);
+    lamp.classList.add('is-hover');
   });
+  lampBtn.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const scale = lamp.getBoundingClientRect().width / 140;
+    const dy = Math.max(0, (e.clientY - startY) / scale);
+    const dx = (e.clientX - startX) / scale;
+    if (Math.abs(dx) + dy > 3) moved = true;
+    pulled = MAX_PULL * (1 - Math.exp(-dy / MAX_PULL));      // resistencia creciente
+    len = REST + pulled;
+    ang = Math.max(-0.5, Math.min(0.5, Math.atan2(dx, len) * 0.7));
+    drawCord();
+  });
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    lamp.classList.remove('is-hover');
+    if (!moved) { pullOnce(); return; }                       // un clic también tira
+    if (pulled >= THRESHOLD) toggleTheme();
+    release(ang * -0.02);
+  }
+  lampBtn.addEventListener('pointerup', endDrag);
+  lampBtn.addEventListener('pointercancel', endDrag);
+  lampBtn.addEventListener('mouseenter', () => lamp.classList.add('is-hover'));
+  lampBtn.addEventListener('mouseleave', () => { if (!dragging) lamp.classList.remove('is-hover'); });
+  lampBtn.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pullOnce(); }
+  });
+  lampBtn.addEventListener('click', (e) => e.preventDefault());
+
+  // Animación de un tirón (clic o teclado)
+  function pullOnce() {
+    cancelAnimationFrame(raf);
+    if (reduceMotion) { toggleTheme(); return; }
+    const from = len, to = REST + 40, t0 = performance.now();
+    (function down(now) {
+      const t = Math.min(1, (now - t0) / 140);
+      len = from + (to - from) * (1 - Math.pow(1 - t, 3));
+      drawCord();
+      if (t < 1) raf = requestAnimationFrame(down);
+      else { toggleTheme(); release(0.05); }
+    })(t0);
+  }
+
+  // Pequeño balanceo de invitación al cargar
+  syncLamp();
+  drawCord();
+  if (!reduceMotion) setTimeout(() => release(0.06), 900);
 
   // =========================================================
   // RELOJ

@@ -197,16 +197,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .topbar-left { display: flex; align-items: center; gap: 10px; }
 .brand { font-weight: 600; text-decoration: none; letter-spacing: -0.01em; }
-.theme-toggle {
-  width: 30px; height: 30px; border-radius: 50%;
-  border: 1px solid var(--line); background: transparent;
-  display: grid; place-items: center;
-  transition: border-color 0.2s, transform 0.4s var(--ease);
-}
-.theme-toggle:hover { border-color: var(--text); transform: rotate(-20deg); }
-.theme-toggle .i-sun { display: none; }
-[data-theme="dark"] .theme-toggle .i-sun { display: block; }
-[data-theme="dark"] .theme-toggle .i-moon { display: none; }
 
 .nav { display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 1.8rem); font-weight: 500; }
 .nav a, .drop-btn {
@@ -524,7 +514,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
    ========================================================= */
 @media (max-width: 1100px) {
   .layout { grid-template-columns: 1fr; }
-  .side { position: static; grid-template-columns: repeat(3, 1fr); }
+  .side { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 620px; }
+  .side-works { display: none; }
   .globe { top: -40px; }
 }
 @media (max-width: 800px) {
@@ -737,3 +728,70 @@ body::after {
   .aurora span { filter: blur(60px); }
 }
 @media (prefers-reduced-motion: reduce) { .aurora span { animation: none; } }
+
+
+/* =========================================================
+   LÁMPARA (cambio de tema)
+   ========================================================= */
+.lamp {
+  position: absolute; top: 0; right: 9vw; z-index: 40;
+  width: 140px; height: 300px;
+  pointer-events: none;
+  transform: scale(1.2); transform-origin: top right;
+  --lamp-stroke: var(--text);
+}
+.lamp-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lamp-svg path, .lamp-svg rect { stroke: var(--lamp-stroke); stroke-linecap: round; stroke-linejoin: round; fill: none; transition: fill .35s, stroke .35s; }
+.lamp-wire { stroke-width: 1.6; }
+.lamp-cap { stroke-width: 2.2; fill: var(--bg) !important; }
+.lamp-shade { stroke-width: 2.6; fill: color-mix(in srgb, var(--bg) 70%, #ffffff) !important; }
+[data-theme="dark"] .lamp-shade { fill: color-mix(in srgb, var(--bg) 85%, #ffffff) !important; }
+.lamp-shine { stroke-width: 2; opacity: .35; }
+.lamp-rim { stroke-width: 3.4; }
+.lamp-bulb { stroke-width: 2.2; fill: var(--bg) !important; }
+.lamp[data-on="true"] .lamp-bulb { fill: url(#bulbGlow) !important; filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px color-mix(in srgb, var(--magenta) 70%, transparent)); }
+.cord-line { stroke-width: 1.6; }
+.cord-beads circle { fill: var(--lamp-stroke); }
+.cord-handle { stroke-width: 2.4; fill: var(--bg) !important; }
+.lamp-btn:hover ~ .lamp-svg .cord-handle, .lamp.is-hover .cord-handle { fill: var(--accent) !important; stroke: var(--accent); }
+
+/* Cono de luz */
+.lamp-cone {
+  position: absolute; top: 112px; left: -90px; width: 320px; height: 360px;
+  clip-path: polygon(41% 0, 59% 0, 100% 100%, 0 100%);
+  background: linear-gradient(to bottom,
+    color-mix(in srgb, var(--lavender) 55%, transparent),
+    color-mix(in srgb, #f2b8d6 30%, transparent) 45%,
+    transparent 85%);
+  filter: blur(8px);
+  opacity: 0; transition: opacity .25s;
+  pointer-events: none;
+}
+.lamp[data-on="true"] .lamp-cone { opacity: .75; }
+.lamp.is-switching .lamp-cone, .lamp.is-switching .lamp-bulb { animation: flicker .55s steps(7, end) both; }
+@keyframes flicker {
+  0% { opacity: .15; } 15% { opacity: .7; } 30% { opacity: .05; } 45% { opacity: .6; }
+  60% { opacity: .2; } 80% { opacity: .7; } 100% { opacity: .75; }
+}
+
+/* Etiqueta y zona táctil */
+.lamp-label {
+  position: absolute; left: 0; top: 0;
+  font-family: var(--font-mono); font-size: .66rem; letter-spacing: .06em; color: var(--muted);
+  transform-origin: center top; white-space: nowrap;
+}
+.lamp-btn {
+  position: absolute; left: 0; top: 0;
+  width: 44px; height: 44px; margin: -22px 0 0 -22px;
+  border: 0; border-radius: 50%; background: transparent;
+  pointer-events: auto; cursor: grab; touch-action: none;
+}
+.lamp-btn:active { cursor: grabbing; }
+.lamp-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+
+@media (max-width: 800px) {
+  .lamp { top: 8px; right: 58px; transform: scale(.72); transform-origin: top right; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lamp.is-switching .lamp-cone, .lamp.is-switching .lamp-bulb { animation: none; }
+}
