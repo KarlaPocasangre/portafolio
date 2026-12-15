@@ -383,7 +383,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .portrait { margin: 0 0 12px; aspect-ratio: 3 / 4; position: relative; border-radius: var(--radius); overflow: hidden; background: var(--ink); }
 .portrait-img {
   position: absolute; inset: 0;
-  background: url("../img/retrato.jpg") center 30% / cover no-repeat;
+  background: url("../img/retrato-editado.webp") center 25% / cover no-repeat;
   transition: filter 0.5s, transform 0.6s var(--ease);
 }
 .portrait-img::after {
