@@ -27,7 +27,7 @@
       featured: true,
       text: [
         'Plataforma de e-commerce para una tienda de mascotas real de Sonsonate: sitio web, panel administrativo, app Android y la API que los conecta. Lideré la parte técnica de un equipo de cinco personas.',
-        'Checkout que no confía en el cliente (la API recalcula precio, stock y envío), pagos con tarjeta vía Wompi, transferencia y Nequi con webhooks verificados, máquina de estados de pedidos y 2FA obligatorio para el personal.',
+        'Diseñé un checkout que no confía en el cliente (la API recalcula precio, stock y envío), pagos con tarjeta vía Wompi, transferencia y Nequi con webhooks verificados, máquina de estados de pedidos y 2FA obligatorio para el personal.',
         '69 páginas, 149 endpoints, 39 modelos de datos y más de 2,175 pruebas automatizadas con 87% de cobertura en el sitio web. El cliente lo aceptó contra 14 criterios en noviembre de 2026.'
       ]
     },
@@ -47,7 +47,7 @@
       featured: true,
       text: [
         'Con una foto de la casa de un adulto mayor, Aegis Home genera un plan visual y priorizado de bajo costo para corregir riesgos de caída, en español, portugués e inglés.',
-        'Muse Spark detecta y explica cada riesgo; SAM 3.1 lo delimita sobre la foto y mide cuánto bloquea el paso. Las fotos nunca se guardan. Lo probamos en tres hogares reales de El Salvador.'
+        'Integré Muse Spark para detectar y explicar cada riesgo, y SAM 3.1 para delimitarlo sobre la foto y medir cuánto bloquea el paso. Las fotos nunca se guardan. Lo probamos en tres hogares reales de El Salvador.'
       ]
     },
     {
@@ -65,8 +65,8 @@
       links: [['Repositorio', 'https://github.com/KarlaPocasangre/IncuBase']],
       featured: true,
       text: [
-        'Sistema web para gestionar viveros de incubación de tortugas marinas: corrales, nidos, temperaturas, eclosiones, exhumaciones y reportes en un solo lugar.',
-        'Autenticación con JWT en cookie httpOnly, roles de Administrador y Técnico, alertas automáticas de temperatura, una tarea diaria con node-cron y reportes exportables a PDF y Excel.'
+        'Construí un sistema web para gestionar viveros de incubación de tortugas marinas: corrales, nidos, temperaturas, eclosiones, exhumaciones y reportes en un solo lugar.',
+        'Implementé autenticación con JWT en cookie httpOnly, roles de Administrador y Técnico, alertas automáticas de temperatura, una tarea diaria con node-cron y reportes exportables a PDF y Excel.'
       ]
     },
     {
@@ -99,8 +99,8 @@
       img: '',
       links: [['Repositorio', 'https://github.com/KarlaPocasangre/MyBookShelf']],
       text: [
-        'Aplicación CRUD full-stack para gestionar una biblioteca personal: crear, editar, marcar como leído o favorito y filtrar por estado.',
-        'Arquitectura por capas en el backend (rutas, controladores, servicios y base de datos) y un frontend modular con hooks y servicios propios.'
+        'Desarrollé una aplicación CRUD full-stack para gestionar una biblioteca personal: crear, editar, marcar como leído o favorito y filtrar por estado.',
+        'Organicé el backend por capas (rutas, controladores, servicios y base de datos) y armé un frontend modular con hooks y servicios propios.'
       ]
     },
     {
@@ -116,7 +116,7 @@
       img: '',
       links: [],
       text: [
-        'App móvil y sistema web para digitalizar procesos del sector farmacéutico, con interfaces pensadas para cada flujo del sistema.',
+        'Desarrollé el frontend de una app móvil y un sistema web para digitalizar procesos del sector farmacéutico, con interfaces pensadas para cada flujo del sistema.',
         'Proyecto finalista de la VIII Competencia Bachiller Emprendedor, organizada por ESEN y SAE.'
       ]
     }
