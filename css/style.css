@@ -939,3 +939,7 @@ body::after {
   .side-loc { display: none; }
   .hero-icons { display: none; }
 }
+
+/* Destino explícito del enlace grande de contacto */
+.contact-via { display: flex; width: fit-content; align-items: center; gap: .45rem; margin: .4rem 0 0; font-family: var(--font-display); font-weight: 500; color: var(--accent); }
+.contact-via .ico { width: 1.15em; height: 1.15em; }
