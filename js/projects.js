@@ -6,9 +6,8 @@
    - featured: true → portada y barra lateral
    ========================================================= */
 (function () {
-  const FISHER = 'https://raw.githubusercontent.com/KarlaPocasangre/fisher-aquarium-case-study/main/assets/screenshots/';
-  const AEGIS = 'https://raw.githubusercontent.com/KarlaPocasangre/aegis-home/main/docs/images/';
-  const INCU = 'https://raw.githubusercontent.com/KarlaPocasangre/IncuBase/main/client/src/assets/';
+  // Galería optimizada en WebP, servida desde el propio sitio
+  const G = 'img/gallery/';
 
   window.PROJECTS = [
     {
@@ -27,7 +26,7 @@
       tools: ['Next.js 16 · React 19', 'NestJS · Prisma', 'PostgreSQL', 'Kotlin · Jetpack Compose', 'Playwright'],
       hue: 200,
       img: 'img/covers/fisher-aquarium.webp',
-      gallery: ['img/covers/fisher-aquarium.webp', FISHER + 'home.png', FISHER + 'catalog.png', FISHER + 'checkout.png', FISHER + 'admin-payments.png', FISHER + 'admin-orders.png'],
+      gallery: ['img/covers/fisher-aquarium.webp', G + 'fisher-home.webp', G + 'fisher-catalog.webp', G + 'fisher-checkout.webp', G + 'fisher-admin-payments.webp', G + 'fisher-admin-orders.webp'],
       links: [['Caso de estudio', 'https://github.com/KarlaPocasangre/fisher-aquarium-case-study']],
       featured: true,
       text: [
@@ -52,7 +51,7 @@
       tools: ['React 19 · TypeScript', 'Express 5 · Prisma 7', 'PostgreSQL', 'Muse Spark · SAM 3.1'],
       hue: 160,
       img: 'img/covers/aegis-home.webp',
-      gallery: ['img/covers/aegis-home.webp', AEGIS + 'hero.jpg', AEGIS + 'home-1-before-after.jpg', AEGIS + 'mobile-plan.jpg', AEGIS + 'mobile-pet.jpg'],
+      gallery: ['img/covers/aegis-home.webp', G + 'aegis-hero.webp', G + 'aegis-before-after.webp', G + 'aegis-mobile-plan.webp', G + 'aegis-mobile-pet.webp'],
       links: [['Demo en vivo', 'https://aegishome.vercel.app'], ['Video (3 min)', 'https://youtu.be/KUdrJavkCFU'], ['Repositorio', 'https://github.com/KarlaPocasangre/aegis-home']],
       featured: true,
       text: [
@@ -76,7 +75,7 @@
       tools: ['React 19 · Vite', 'Express 5', 'Prisma · PostgreSQL', 'Tailwind CSS 4', 'Recharts'],
       hue: 30,
       img: 'img/covers/incubase.webp',
-      gallery: ['img/covers/incubase.webp', INCU + 'baula.jpg', INCU + 'prieta.jpg', INCU + 'carey.webp'],
+      gallery: ['img/covers/incubase.webp', G + 'incubase-baula.webp', G + 'incubase-prieta.webp', G + 'incubase-carey.webp'],
       links: [['Repositorio', 'https://github.com/KarlaPocasangre/IncuBase']],
       featured: true,
       text: [

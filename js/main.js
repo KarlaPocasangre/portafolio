@@ -144,16 +144,19 @@
   const THRESHOLD = 26;               // cuánto hay que tirar para cambiar
   let len = REST, ang = 0, vLen = 0, vAng = 0;
   let dragging = false, startX = 0, startY = 0, pulled = 0, moved = false, raf = null;
+  let hintSeen = localStorage.getItem('lampHint') === '1';   // la pista desaparece tras el primer tirón
 
   function isDark() { return document.documentElement.dataset.theme === 'dark'; }
   function syncLamp() {
     lamp.dataset.on = String(isDark());
     lampBtn.setAttribute('aria-label', isDark() ? 'Tirar del cordón: apagar la lámpara y cambiar a modo claro' : 'Tirar del cordón: encender la lámpara y cambiar a modo oscuro');
     lampBtn.title = isDark() ? 'Apagar la lámpara' : 'Encender la lámpara';
+    lampLabel.textContent = isDark() ? 'tira ↓ modo claro' : 'tira ↓ modo oscuro';
   }
   function setTheme(next) {
     document.documentElement.dataset.theme = next;
     localStorage.setItem('theme', next);
+    if (!hintSeen) { hintSeen = true; localStorage.setItem('lampHint', '1'); }
     syncLamp();
     lamp.classList.remove('is-switching');
     if (next === 'dark') {               // parpadeo solo al encender
@@ -182,7 +185,7 @@
     const hx = (ex + Math.sin(ang) * 14) * (140 / 140), hy = (ey + Math.cos(ang) * 14);
     lampBtn.style.transform = `translate(${hx}px, ${hy}px)`;
     lampLabel.style.transform = `translate(${ex - 10}px, ${ey + 32}px) rotate(${deg}deg)`;
-    lampLabel.style.opacity = dragging ? 0 : 1;
+    lampLabel.style.opacity = (dragging || hintSeen) ? 0 : 1;
     return scale;
   }
 

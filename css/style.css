@@ -963,3 +963,7 @@ body::after {
 
 /* Tecnologías en la bio: énfasis, no enlaces */
 .lead .tech { font-weight: 600; color: var(--accent); }
+
+/* Pista de la lámpara: legible y solo hasta el primer tirón */
+.lamp-label { font-size: .74rem; color: var(--accent); transition: opacity .4s; translate: -32px 0; }
+@media (max-width: 800px) { .lamp-label { display: none; } }
