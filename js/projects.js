@@ -21,8 +21,8 @@
       duration: 'Ago 2026 — hoy',
       tools: ['Next.js 16 · React 19', 'NestJS · Prisma', 'PostgreSQL', 'Kotlin · Jetpack Compose', 'Playwright'],
       hue: 200,
-      img: FISHER + 'home.png',
-      gallery: [FISHER + 'home.png', FISHER + 'catalog.png', FISHER + 'checkout.png', FISHER + 'admin-payments.png', FISHER + 'admin-orders.png'],
+      img: 'img/covers/fisher-aquarium.webp',
+      gallery: ['img/covers/fisher-aquarium.webp', FISHER + 'home.png', FISHER + 'catalog.png', FISHER + 'checkout.png', FISHER + 'admin-payments.png', FISHER + 'admin-orders.png'],
       links: [['Caso de estudio', 'https://github.com/KarlaPocasangre/fisher-aquarium-case-study']],
       featured: true,
       text: [
@@ -41,8 +41,8 @@
       duration: 'Hackathon',
       tools: ['React 19 · TypeScript', 'Express 5 · Prisma 7', 'PostgreSQL', 'Muse Spark · SAM 3.1'],
       hue: 160,
-      img: AEGIS + 'hero.jpg',
-      gallery: [AEGIS + 'hero.jpg', AEGIS + 'home-1-before-after.jpg', AEGIS + 'mobile-plan.jpg', AEGIS + 'mobile-pet.jpg'],
+      img: 'img/covers/aegis-home.webp',
+      gallery: ['img/covers/aegis-home.webp', AEGIS + 'hero.jpg', AEGIS + 'home-1-before-after.jpg', AEGIS + 'mobile-plan.jpg', AEGIS + 'mobile-pet.jpg'],
       links: [['Demo en vivo', 'https://aegishome.vercel.app'], ['Video (3 min)', 'https://youtu.be/KUdrJavkCFU'], ['Repositorio', 'https://github.com/KarlaPocasangre/aegis-home']],
       featured: true,
       text: [
@@ -60,8 +60,8 @@
       duration: 'Proyecto académico',
       tools: ['React 19 · Vite', 'Express 5', 'Prisma · PostgreSQL', 'Tailwind CSS 4', 'Recharts'],
       hue: 30,
-      img: INCU + 'baula.jpg',
-      gallery: [INCU + 'baula.jpg', INCU + 'prieta.jpg', INCU + 'carey.webp'],
+      img: 'img/covers/incubase.webp',
+      gallery: ['img/covers/incubase.webp', INCU + 'baula.jpg', INCU + 'prieta.jpg', INCU + 'carey.webp'],
       links: [['Repositorio', 'https://github.com/KarlaPocasangre/IncuBase']],
       featured: true,
       text: [
