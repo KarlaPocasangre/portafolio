@@ -9,7 +9,7 @@ import { POSTS } from '../js/data/writeups-data.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://karlapocasangre.dev';
-const OG = `${SITE}/img/og-karla.png`;
+const OG = `${SITE}/img/og-karla.png?v=2`;
 const AUTHOR = 'Karla Estefany Hernández Pocasangre';
 
 const T = {

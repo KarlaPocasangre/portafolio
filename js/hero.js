@@ -41,7 +41,7 @@ const T = {
     ph: 'Escribe un comando (prueba «ayuda»)…',
     dragHint: 'arrastra · clic', shortcuts: 'atajos', close: 'cerrar', thisHelp: 'esta ayuda',
     role: 'Full-stack · seguridad de aplicaciones',
-    proof: 'cliente real · 2175 pruebas automatizadas · 5 writeups técnicos · remoto', cv: 'Descargar CV', theme: ['☾ oscuro', '☀ claro'],
+    proof: 'cliente real · 2175 pruebas automatizadas · 5 writeups técnicos', cv: 'Descargar CV', theme: ['☾ oscuro', '☀ claro'],
     awake: 'estado: despierta', asleep: 'estado: durmiendo',
   },
   en: {
@@ -51,7 +51,7 @@ const T = {
     ph: 'Type a command (try “help”)…',
     dragHint: 'drag · click', shortcuts: 'shortcuts', close: 'close', thisHelp: 'this help',
     role: 'Full-stack · application security',
-    proof: 'real client · 2175 automated tests · 5 technical writeups · remote', cv: 'Download CV', theme: ['☾ dark', '☀ light'],
+    proof: 'real client · 2,175 automated tests · 5 technical writeups', cv: 'Download CV', theme: ['☾ dark', '☀ light'],
     awake: 'state: awake', asleep: 'state: sleeping',
   },
 };
