@@ -1,6 +1,6 @@
 // Detalle de proyecto: popup estilo «tmux display-popup» con pestañas readme · interfaces · arquitectura · stack.
 import { logoSvg } from './logos.js';
-import { DETAILS, ARCH, STACK } from './proyectos-detalle-data.js';
+import { DETAILS, ARCH, STACK } from './data/proyectos-detalle-data.js';
 
 const L = {
   es: { tabs: ['readme', 'interfaces', 'arquitectura', 'stack'], client: 'cliente', role: 'rol', time: 'duración', status: 'estado', problem: 'el problema', did: 'qué hice', learned: 'lo que aprendí', results: 'resultados', type: 'tipo', sheet: 'ficha del proyecto', before: 'antes', after: 'cómo lo resolví', repo: 'repositorio ↗', demo: 'demo en vivo ↗', prev: '‹ anterior', next: 'siguiente ›', close: 'Cerrar detalle', hint: '1–4 pestañas · ←/→ proyecto · esc cerrar', pending: 'Caso de estudio de ejemplo pendiente: por ahora solo está la captura de la tarjeta.', noArch: 'Diagrama de arquitectura pendiente.', es: '', layers: 'capas', flow: 'flujo de una petición', why: 'decisiones técnicas', techs: (n, g) => `${n} tecnología${n === 1 ? '' : 's'} · ${g} área${g === 1 ? '' : 's'}`, code: 'código fuente', live: 'demo en vivo', codeSub: 'repositorio en GitHub', liveSub: 'versión desplegada', noLinks: 'Proyecto privado: sin repositorio ni demo públicos.', case: 'caso de estudio', caseSub: 'documentación y capturas', video: 'video demo', videoSub: '3 minutos en YouTube', noLearn: '', zoom: 'Ver captura en grande', zback: '‹ volver al proyecto', zprev: 'captura anterior', znext: 'captura siguiente', zhint: '←/→ captura · esc volver', zfull: 'abrir original ↗' },
@@ -155,7 +155,7 @@ export function openDetail(slug, projects, c, from) {
   }
   paint();
 }
-export function closeDetail() {
+function closeDetail() {
   if (!layer) return;
   zoom = -1;
   removeEventListener('keydown', onKey, true);
@@ -164,4 +164,3 @@ export function closeDetail() {
   const p = list[cur];
   (document.querySelector(`[data-detail="${p?.slug}"]`) ?? back)?.focus({ preventScroll: false });
 }
-export const detailOpen = () => !!layer;

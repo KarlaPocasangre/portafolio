@@ -1,4 +1,4 @@
-// Escenas del footer: una al azar en cada visita (como el puntero). Las comparte la página de opciones.
+// Escenas del footer: una al azar en cada visita (como el puntero).
 import { AWAKE, SLEEP, drawSprite } from './sprite.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -532,7 +532,7 @@ const vSurf = {
 
 
 /* ════════════ catálogo ════════════ */
-export const SCENES = { iglu: vIgloo, fortune: vFortune, paseo: vWalk, pesca: vFish, deploy: vDeploy, 'tux-ascii': vRain, surf: vSurf };
+const SCENES = { iglu: vIgloo, fortune: vFortune, paseo: vWalk, pesca: vFish, deploy: vDeploy, 'tux-ascii': vRain, surf: vSurf };
 
 /** Pinta la escena `name` dentro de `host` (detiene la anterior). */
 export function mountScene(host, name, { lang = 'es', motionOn } = {}) {

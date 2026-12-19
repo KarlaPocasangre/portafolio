@@ -1,4 +1,4 @@
-import { PHOTO, ABOUT } from './sobre-data.js';
+import { PHOTO, ABOUT } from './data/sobre-data.js';
 
 let ctx = null; // { lang, motionOn, cvUrl, go }
 
@@ -22,14 +22,14 @@ const L = {
     pal: 'Paleta', res: 'resolución', enhance: 'enhance',
     hint: 'pulsa «enhance» o arrastra la barra para cambiar la resolución; arriba, la paleta',
     full: 'resolución completa. ya no hay más píxeles que inventar', palLog: (p, n) => `paleta: ${p}${n ? ` (${n} colores, dither bayer 4×4)` : ' (color real)'}`,
-    uptime: (y) => `programando desde ${y} · uptime ${new Date().getFullYear() - y} años`, cv: 'Descargar CV', write: 'Escríbeme', sample: 'textos de ejemplo',
+    uptime: (y) => `programando desde ${y} · uptime ${new Date().getFullYear() - y} años`, cv: 'Descargar CV', write: 'Escríbeme',
   },
   en: {
     title: 'About me', alt: 'Pixel-art portrait of Karla Pocasangre sitting on a sofa, wearing glasses and a pink t-shirt.',
     pal: 'Palette', res: 'resolution', enhance: 'enhance',
     hint: 'press «enhance» or drag the slider to change the resolution; palette up top',
     full: 'full resolution. no more pixels left to invent', palLog: (p, n) => `palette: ${p}${n ? ` (${n} colours, 4×4 bayer dither)` : ' (true colour)'}`,
-    uptime: (y) => `coding since ${y} · uptime ${new Date().getFullYear() - y} years`, cv: 'Download CV', write: 'Write to me', sample: 'sample text',
+    uptime: (y) => `coding since ${y} · uptime ${new Date().getFullYear() - y} years`, cv: 'Download CV', write: 'Write to me',
   },
 };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

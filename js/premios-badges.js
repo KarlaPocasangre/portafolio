@@ -1,5 +1,5 @@
-// Insignias en pixel art de los reconocimientos (motor de ../hero/logos.js). Las usa la sección Reconocimientos y las páginas de opciones.
-import { AWARDS } from './premios-data.js';
+// Insignias en pixel art de los reconocimientos (motor de logos.js). Las usa la sección Reconocimientos.
+import { AWARDS } from './data/premios-data.js';
 import { raster, toSvg } from './logos.js';
 
 const place = (a) => +(/^(\d)\./.exec(a.es.title)?.[1] ?? 0);

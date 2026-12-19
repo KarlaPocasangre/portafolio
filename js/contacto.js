@@ -1,4 +1,4 @@
-import { LINKS, TOPICS } from './contacto-data.js';
+import { LINKS, TOPICS } from './data/contacto-data.js';
 
 let ctx = null; // { lang, motionOn, toast }
 const DRAFT = 'kp-mail-draft';
@@ -16,21 +16,11 @@ const L = {
     svAt: (h) => `${h} en Sonsonate`, up: 'despierta', down: 'durmiendo',
     avail: '¿quieres amigar?', dcSub: 'código, arte o música', dcGo: 'copiar usuario', dcCopied: (u) => `Usuario «${u}» copiado: búscame en Discord › Agregar amigo.`, reply: 'suelo responder en menos de 48 h',
     now: (h) => `en Sonsonate son las ${h}`, awake: 'probablemente estoy despierta', asleep: 'seguro estoy dormida (Tux también)',
-    http: { win: 'httpie — POST /api/contacto', path: '/api/contacto', keys: { name: 'nombre', email: 'correo', topic: 'asunto', body: 'mensaje' }, enumv: { trabajo: 'trabajo', freelance: 'freelance', colaborar: 'colaborar', hola: 'hola' }, send: '▶ Enviar', res: 'Respuesta', idle: '// pulsa ▶ Enviar o ctrl + enter', sending: '// enviando…', errs: 'errores', reply: 'respuesta', thanks: (n) => `¡Gracias, ${n}! Te respondo pronto.`, proto: '// prototipo: este mensaje no se envió de verdad', fail: 'No se pudo enviar. Prueba de nuevo o escríbeme al correo.', net: 'sin conexión con el servidor', mailSubj: (n, tp) => `Portafolio · ${tp} · ${n}` },
+    http: { win: 'httpie — POST /api/contacto', path: '/api/contacto', keys: { name: 'nombre', email: 'correo', topic: 'asunto', body: 'mensaje' }, enumv: { trabajo: 'trabajo', freelance: 'freelance', colaborar: 'colaborar', hola: 'hola' }, send: '▶ Enviar', res: 'Respuesta', idle: '// pulsa ▶ Enviar o ctrl + enter', sending: '// enviando…', errs: 'errores', reply: 'respuesta', thanks: (n) => `¡Gracias, ${n}! Te respondo pronto.`, fail: 'No se pudo enviar. Prueba de nuevo o escríbeme al correo.', net: 'sin conexión con el servidor', mailSubj: (n, tp) => `Portafolio · ${tp} · ${n}` },
     win: 'neomutt — nuevo mensaje', from: 'De', mailF: 'Correo', to: 'Para', subject: 'Asunto', body: 'Mensaje',
     phName: 'Tu nombre', phMail: 'tu@correo.com', phBody: 'Cuéntame en qué estás pensando…',
-    send: ':wq enviar', hint: 'ctrl + enter para enviar', draft: 'borrador guardado', newMsg: 'escribir otro', sample: 'prototipo: el envío es simulado',
+    send: ':wq enviar', hint: 'ctrl + enter para enviar', draft: 'borrador guardado', newMsg: 'escribir otro',
     err: { name: 'de: escribe tu nombre (mínimo 2 letras)', email: 'correo: el formato no es válido', body: (n) => `mensaje: muy corto, faltan ${n} caracteres`, max: 'mensaje: supera el límite de 2000 caracteres' },
-    smtp: (n, e) => [
-      ['c', '$ sendmail -t < mensaje.eml'],
-      ['', '220 karlapocasangre.dev ESMTP listo'],
-      ['', `250 remitente aceptado &lt;${e}&gt;`],
-      ['', '250 destinataria aceptada &lt;karlapocasangre@portafolio&gt;'],
-      ['', '354 enviando datos…'],
-      ['ok', '250 OK: mensaje en cola'],
-      ['ok big', `✓ ¡Gracias, ${n}! Te respondo pronto.`],
-      ['m', '# prototipo: este mensaje no se envió de verdad'],
-    ],
     invalid: (n) => `✗ ${n} error${n === 1 ? '' : 'es'}: revisa los campos marcados`,
   },
   en: {
@@ -44,28 +34,18 @@ const L = {
     svAt: (h) => `${h} in Sonsonate`, up: 'awake', down: 'asleep',
     avail: 'want to be friends?', dcSub: 'code, art or music', dcGo: 'copy username', dcCopied: (u) => `Username “${u}” copied: find me in Discord › Add Friend.`, reply: 'I usually reply within 48 h',
     now: (h) => `it is ${h} in Sonsonate`, awake: "I'm probably awake", asleep: "I'm surely asleep (so is Tux)",
-    http: { win: 'httpie — POST /api/contact', path: '/api/contact', keys: { name: 'name', email: 'email', topic: 'subject', body: 'message' }, enumv: { trabajo: 'job', freelance: 'freelance', colaborar: 'collab', hola: 'hi' }, send: '▶ Send', res: 'Response', idle: '// press ▶ Send or ctrl + enter', sending: '// sending…', errs: 'errors', reply: 'reply', thanks: (n) => `Thanks, ${n}! I'll get back to you soon.`, proto: '// prototype: this message was not really sent', fail: 'Could not send it. Try again or email me.', net: 'could not reach the server', mailSubj: (n, tp) => `Portfolio · ${tp} · ${n}` },
+    http: { win: 'httpie — POST /api/contact', path: '/api/contact', keys: { name: 'name', email: 'email', topic: 'subject', body: 'message' }, enumv: { trabajo: 'job', freelance: 'freelance', colaborar: 'collab', hola: 'hi' }, send: '▶ Send', res: 'Response', idle: '// press ▶ Send or ctrl + enter', sending: '// sending…', errs: 'errors', reply: 'reply', thanks: (n) => `Thanks, ${n}! I'll get back to you soon.`, fail: 'Could not send it. Try again or email me.', net: 'could not reach the server', mailSubj: (n, tp) => `Portfolio · ${tp} · ${n}` },
     win: 'neomutt — new message', from: 'From', mailF: 'Email', to: 'To', subject: 'Subject', body: 'Message',
     phName: 'Your name', phMail: 'you@email.com', phBody: "Tell me what you're thinking about…",
-    send: ':wq send', hint: 'ctrl + enter to send', draft: 'draft saved', newMsg: 'write another', sample: 'prototype: sending is simulated',
+    send: ':wq send', hint: 'ctrl + enter to send', draft: 'draft saved', newMsg: 'write another',
     err: { name: 'from: type your name (at least 2 letters)', email: 'email: invalid format', body: (n) => `message: too short, ${n} more characters`, max: 'message: over the 2000 character limit' },
-    smtp: (n, e) => [
-      ['c', '$ sendmail -t < message.eml'],
-      ['', '220 karlapocasangre.dev ESMTP ready'],
-      ['', `250 sender accepted &lt;${e}&gt;`],
-      ['', '250 recipient accepted &lt;karlapocasangre@portafolio&gt;'],
-      ['', '354 sending data…'],
-      ['ok', '250 OK: message queued'],
-      ['ok big', `✓ Thanks, ${n}! I'll get back to you soon.`],
-      ['m', '# prototype: this message was not really sent'],
-    ],
     invalid: (n) => `✗ ${n} error${n === 1 ? '' : 's'}: check the highlighted fields`,
   },
 };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 // Enlace a Discord: pon aquí la URL de tu perfil o invitación (p. ej. https://discord.com/users/TU_ID)
-// Web3Forms: pega aquí tu access key (https://web3forms.com). Vacía = envío simulado.
+// Web3Forms (https://web3forms.com): el formulario envía los mensajes a tu correo.
 // La clave es pública por diseño: solo sirve para enviar a tu correo.
 const WEB3FORMS_KEY = 'c8a7ab91-0f75-45a9-ace1-d8d862b80f1e';
 
@@ -133,7 +113,6 @@ export function mountContact(section, { lang, motionOn, toast }) {
         </div>
       </form>
     </div>
-    ${WEB3FORMS_KEY ? '' : `<p class="ctc-note tx-comment"># ${t.sample}</p>`}
   </div>`;
 
   const form = section.querySelector('#mailForm');
@@ -323,15 +302,14 @@ function send(form) {
     };
     step();
   };
-  const okLines = (id, real) => [
-    ['ok', `HTTP/1.1 ${real ? '200 OK' : '201 Created'}`],
+  const okLines = (id) => [
+    ['ok', 'HTTP/1.1 200 OK'],
     ['m', `Date: ${new Date().toUTCString()}`],
     ['', '{'],
     ['', '  <span class="k">"ok"</span>: <span class="b">true</span>,'],
     ['', `  <span class="k">"id"</span>: <span class="s">"${esc(id)}"</span>,`],
     ['', `  <span class="k">"${h.reply}"</span>: <span class="s">"${h.thanks(first)}"</span>`],
     ['', '}'],
-    ...(real ? [] : [['m', h.proto]]),
   ];
   const failLines = (status, detail) => [
     ['err', `HTTP/1.1 ${status}`],
@@ -357,12 +335,6 @@ function send(form) {
     log.append(again);
   };
 
-  // sin clave: envío simulado
-  if (!WEB3FORMS_KEY) {
-    setTimeout(() => print(okLines(`msg_${Math.random().toString(36).slice(2, 10)}`, false), () => finish(true)), ctx.motionOn() ? 450 : 0);
-    return;
-  }
-
   // envío real con Web3Forms
   const topicName = h.enumv[topic] || topic;
   fetch('https://api.web3forms.com/submit', {
@@ -378,7 +350,7 @@ function send(form) {
   })
     .then(async (r) => {
       const j = await r.json().catch(() => ({}));
-      if (r.ok && j.success) print(okLines(j.data?.id || `msg_${Date.now().toString(36)}`, true), () => finish(true));
+      if (r.ok && j.success) print(okLines(j.data?.id || `msg_${Date.now().toString(36)}`), () => finish(true));
       else print(failLines(`${r.status} ${r.statusText || 'Error'}`, j.message || h.fail), () => finish(false));
     })
     .catch(() => print(failLines('503 Service Unavailable', h.net), () => finish(false)));

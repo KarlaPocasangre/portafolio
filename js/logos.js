@@ -43,7 +43,7 @@ const dia = (cx, cy, rx, ry) => poly([[cx - rx, cy], [cx, cy - ry], [cx + rx, cy
 const badge = (bg, letters, fg = '#ffffff') => [{ color: bg, draw: rrect(0.5, 0.5, 15, 15, 3) }, text(F35, letters, 8 - (letters.length * 4 - 1) / 2 | 0, 6, fg)];
 const all = (...fs) => (c) => fs.forEach((f) => f(c));
 
-export const LOGOS = {
+const LOGOS = {
   // ── añadidos con el stack real ──
   JavaScript: [
     { color: '#f7df1e', draw: rrect(0, 0, 16, 16, 2) },
@@ -313,19 +313,6 @@ export function toSvg(g) {
 }
 
 /** Terminal: medio bloque ▀ por cada 2 píxeles verticales (como chafa/viu). 16×16 → 16 columnas × 8 filas. */
-export function toBlocks(g) {
-  const rows = [];
-  for (let y = 0; y < N; y += 2) {
-    let s = '';
-    for (let x = 0; x < N; x++) {
-      const t = g[y][x], b = g[y + 1]?.[x] ?? null;
-      if (!t && !b) s += ' ';
-      else s += `<span style="--t:${t || 'transparent'};--b:${b || 'transparent'}">${!t ? '▄' : !b ? '▀' : t === b ? '█' : '▀'}</span>`;
-    }
-    rows.push(s);
-  }
-  return `<pre class="blk" aria-hidden="true">${rows.join('\n')}</pre>`;
-}
 
 LOGOS['React Native'] = LOGOS.React; // mismo átomo
 

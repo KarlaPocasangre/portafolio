@@ -16,13 +16,17 @@ Sitio estático con HTML, CSS y JavaScript (módulos ES), sin frameworks ni paso
 ## Estructura
 
 ```
-├── index.html            # estructura de la página y metadatos
-├── hero.js / hero.css    # inicio, navegación, prompt y atajos
-├── <sección>.js / .css   # una pareja por sección (proyectos, stack, writeups…)
-├── <sección>-data.js     # contenido de cada sección, en español e inglés
-├── cv/es, cv/en          # CV en PDF
-├── cv/src                # fuente LaTeX del CV
-└── img/                  # retrato e imágenes para compartir
+├── index.html          # estructura de la página y metadatos
+├── favicon.ico / .svg  # ícono de la pestaña (Tux)
+├── css/                # un archivo por sección; hero.css tiene los tokens y piezas comunes
+├── js/
+│   ├── hero.js         # entrada: inicio, navegación, prompt y atajos
+│   ├── <sección>.js    # una por sección (proyectos, stack, writeups…)
+│   ├── sprite.js, logos.js, tux-poses.js, tux3d.js…  # pixel art y Tux
+│   └── data/           # contenido de cada sección, en español e inglés
+├── cv/es, cv/en        # CV en PDF
+├── cv/src              # fuente LaTeX del CV
+└── img/                # retrato, ícono para iPhone e imagen para compartir
 ```
 
 ## Ejecutar en local
@@ -35,7 +39,7 @@ Luego abre `http://localhost:5173`.
 
 ## Editar contenido
 
-- **Textos y datos:** los archivos `*-data.js` de cada sección.
+- **Textos y datos:** los archivos de `js/data/`.
 - **CV:** edita `cv/src/cv-es.tex` o `cv/src/cv-en.tex`, compílalo con `pdflatex` y copia el PDF a `cv/es/` o `cv/en/` con el nombre `KarlaEstefanyHernandezPocasangre2026.pdf`.
 
 ## Contacto

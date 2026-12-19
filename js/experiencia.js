@@ -1,7 +1,7 @@
 // Experiencia: «Tux en el ascensor». Un piso por trabajo (el primero abajo, el actual arriba).
 // Tux viaja en el ascensor; al llegar se abren las puertas y la ficha del trabajo aparece al lado.
 // La pestaña «git log --oneline» muestra la misma información como lista de texto.
-import { JOBS } from './experiencia-data.js';
+import { JOBS } from './data/experiencia-data.js';
 import { tuxSvg, pose } from './tux-poses.js';
 import { logoSvg } from './logos.js';
 
@@ -9,7 +9,6 @@ let ctx = null; // { lang, motionOn }
 let oneline = false;
 let cur = JOBS[0].hash;
 let api = null; // { go, stop } del ascensor montado
-let panel = null; // renderizador alternativo del panel (páginas de opciones): { html(j, t, h), after?(el, j, t, h) }
 
 const L = {
   es: {
@@ -17,7 +16,7 @@ const L = {
     tabs: ['ascensor', 'git log --oneline'], view: 'Vista de la experiencia', bld: 'Edificio: un piso por trabajo', floor: 'Piso',
     now: 'hoy', head: 'HEAD', kinds: { empleo: 'empleo', cliente: 'cliente real', freelance: 'freelance', pasantia: 'pasantía' },
     sum: (n, y) => `${n} pisos · ${y}+ años`, hint: 'clic en un piso o <kbd>j</kbd>/<kbd>k</kbd> para subir y bajar', ground: 'PB · Sonsonate',
-    oneHint: 'clic en una línea para ir a ese piso', cv: 'Descargar CV completo', sample: 'contenido de ejemplo', y: 'a', m: 'm',
+    oneHint: 'clic en una línea para ir a ese piso', cv: 'Descargar CV completo', y: 'a', m: 'm',
     months: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
   },
   en: {
@@ -25,7 +24,7 @@ const L = {
     tabs: ['elevator', 'git log --oneline'], view: 'Experience view', bld: 'Building: one floor per job', floor: 'Floor',
     now: 'now', head: 'HEAD', kinds: { empleo: 'job', cliente: 'real client', freelance: 'freelance', pasantia: 'internship' },
     sum: (n, y) => `${n} floors · ${y}+ years`, hint: 'click a floor or press <kbd>j</kbd>/<kbd>k</kbd> to go up and down', ground: 'G · Sonsonate',
-    oneHint: 'click a line to go to that floor', cv: 'Download full CV', sample: 'sample content', y: 'y', m: 'mo',
+    oneHint: 'click a line to go to that floor', cv: 'Download full CV', y: 'y', m: 'mo',
     months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
   },
 };
@@ -109,8 +108,7 @@ function elevator(section, t) {
     floors.forEach((f) => { f.classList.toggle('on', f.dataset.h === h); f.setAttribute('aria-pressed', String(f.dataset.h === h)); });
     section.querySelectorAll('[data-key]').forEach((k) => { k.classList.toggle('on', k.dataset.key === h); k.classList.remove('pending'); });
     const j = JOBS.find((x) => x.hash === h); const el = section.querySelector('#evDet');
-    el.innerHTML = panel ? panel.html(j, t, helpers) : detail(j, t);
-    panel?.after?.(el, j, t, helpers);
+    el.innerHTML = detail(j, t);
   };
   const go = (h) => {
     if (dead) return;
@@ -165,6 +163,3 @@ export function showCommit(prefix, { scroll = false } = {}) {
 }
 export const jobHashes = () => JOBS.map((j) => j.hash);
 
-// para las páginas de opciones: cambiar cómo se dibuja el panel de detalle
-const helpers = { fl: (n) => fl(n), floorOf: (j) => floorOf(j), name: (v) => name(v), dates: (j, t) => dates(j, t), span: (j, t) => span(j, t), lang: () => ctx.lang, motion: () => ctx.motionOn(), total: () => JOBS.length, go: (h) => api?.go(h) };
-export function setPanel(p) { panel = p; api?.go(cur); }

@@ -6,7 +6,7 @@ import { mountFormation, openInventory, ITEM_IDS } from './formacion.js';
 import { mountAwards, showAwardsLog, replayAwards } from './premios.js';
 import { mountAbout, setMode as setPhotoMode, enhance as enhancePhoto } from './sobre.js';
 import { mountContact, focusMail } from './contacto.js';
-import { LINKS } from './contacto-data.js';
+import { LINKS } from './data/contacto-data.js';
 import { mountFooter, playBye, SCENE_KINDS as FOOTERS, setFooterScene, footerScene } from './footer.js';
 import { mountCursor, KINDS as CURSORS } from './cursor.js';
 import { mountWriteups, openPost, openReader, setDir as setWuDir, postSlugs } from './writeups.js';
@@ -42,7 +42,7 @@ const T = {
     ph: 'Escribe un comando o haz clic en una sugerencia…', try: 'prueba:', help: 'ayuda',
     dragHint: 'arrastra · clic', shortcuts: 'atajos', close: 'cerrar', thisHelp: 'esta ayuda',
     roles: ['Full-stack', 'Frontend · React', 'Líder técnica', 'Ciberseguridad'], cv: 'Descargar CV', theme: ['☾ oscuro', '☀ claro'],
-    awake: 'estado: despierta', asleep: 'estado: durmiendo', todo: 'Sección de relleno del prototipo: aquí irá el contenido real.',
+    awake: 'estado: despierta', asleep: 'estado: durmiendo',
   },
   en: {
     skip: 'Skip', motion: 'animations',
@@ -52,7 +52,7 @@ const T = {
     ph: 'Type a command or click a suggestion…', try: 'try:', help: 'help',
     dragHint: 'drag · click', shortcuts: 'shortcuts', close: 'close', thisHelp: 'this help',
     roles: ['Full-stack', 'Frontend · React', 'Tech lead', 'Cybersecurity'], cv: 'Download CV', theme: ['☾ dark', '☀ light'],
-    awake: 'state: awake', asleep: 'state: sleeping', todo: 'Prototype filler section: the real content goes here.',
+    awake: 'state: awake', asleep: 'state: sleeping',
   },
 };
 let lang = localStorage.getItem('kp-lang') === 'en' ? 'en' : 'es';
@@ -159,11 +159,7 @@ function renderNav() {
     [cvUrl(), 'cv', 'CV', lang === 'es' ? 'CV · descargar el PDF' : 'CV · download the PDF'],
   ].map(([href, k, name, tip]) => `<a class="wb-link wb-tip is-${k}" href="${href}" ${k === 'cv' ? `download="${CV_FILE}"` : 'target="_blank" rel="noopener"'} aria-label="${name}" data-tip="${tip}">${NAV_ICO[k]}${k === 'cv' ? '<span>CV</span>' : ''}</a>`).join('');
   $('#workspaces').innerHTML = SECTIONS.map((s, i) => `<a href="#${s.id}" data-ws="${s.id}" data-tip="${s[lang]}" data-kh="${lang === 'es' ? 'tecla' : 'key'} ${i + 1}" aria-label="${i + 1} · ${s[lang]}"><b>${i + 1}</b><span>${s[lang].toLowerCase()}</span></a>`).join('');
-  $('#sections').innerHTML = SECTIONS.map((s, i) => `<section class="stub" id="${s.id}" aria-labelledby="h-${s.id}"><div>
-      <span class="tx-eyebrow"><span class="num">${String(i + 1).padStart(2, '0')} ──</span> ~/${lang === 'en' ? (PATH_EN[s.id] ?? s.id) : s.id}</span>
-      <h2 class="tx-h2" id="h-${s.id}">${s[lang]}</h2>
-      <span class="tx-cmd">${lang === 'en' ? (s.cmdEn ?? s.cmd) : s.cmd}</span>
-      <p class="todo">${t('todo')}</p></div></section>`).join('');
+  $('#sections').innerHTML = SECTIONS.map((s) => `<section id="${s.id}" aria-labelledby="h-${s.id}"></section>`).join('');
   mountProjects($('#proyectos'), { lang, motionOn, toast });
   mountExperience($('#experiencia'), { lang, motionOn, cvUrl: cvUrl(), cvFile: CV_FILE });
   mountStack($('#stack'), { lang, motionOn });

@@ -1,5 +1,5 @@
 // Sección Stack como buscador fzf: lista filtrable a la izquierda y ficha (preview) a la derecha.
-import { CATS, LEVELS, STACK } from './stack-data.js';
+import { CATS, LEVELS, STACK } from './data/stack-data.js';
 import { logoSvg } from './logos.js';
 
 let ctx = null; // { lang, motionOn }
@@ -13,7 +13,7 @@ const L = {
     group: 'Filtrar el stack por área', search: 'Buscar tecnología', ph: 'escribe para filtrar: docker, react…', clear: 'Limpiar búsqueda',
     list: 'Tecnologías', area: 'área', level: 'nivel', since: 'desde', years: (n) => (n < 1 ? 'menos de un año' : `${n} año${n === 1 ? '' : 's'}`),
     proj: 'proyectos', projN: (n) => (n ? `usado en ${n} proyecto${n === 1 ? '' : 's'}` : 'aún sin proyectos publicados'),
-    same: 'misma área', none: (q) => `sin coincidencias para "${q}"`, reset: 'ver todo', sample: 'contenido de ejemplo',
+    same: 'misma área', none: (q) => `sin coincidencias para "${q}"`, reset: 'ver todo',
     keys: 'moverse', esc: 'limpiar', tap: 'toca una tecnología para ver su ficha',
   },
   en: {
@@ -21,7 +21,7 @@ const L = {
     group: 'Filter the stack by area', search: 'Search technology', ph: 'type to filter: docker, react…', clear: 'Clear search',
     list: 'Technologies', area: 'area', level: 'level', since: 'since', years: (n) => (n < 1 ? 'under a year' : `${n} year${n === 1 ? '' : 's'}`),
     proj: 'projects', projN: (n) => (n ? `used in ${n} project${n === 1 ? '' : 's'}` : 'no published projects yet'),
-    same: 'same area', none: (q) => `no matches for "${q}"`, reset: 'show all', sample: 'sample content',
+    same: 'same area', none: (q) => `no matches for "${q}"`, reset: 'show all',
     keys: 'move', esc: 'clear', tap: 'tap a technology to see its card',
   },
 };

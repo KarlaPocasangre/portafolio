@@ -1,5 +1,5 @@
 @charset "UTF-8";
-/* Detalle de proyecto en el hero: popup estilo tmux (display-popup). Comparte las piezas de prototipos/proyectos/detalle.css */
+/* Detalle de proyecto: popup estilo tmux (display-popup) con pestañas readme, interfaces, arquitectura y stack */
 /* capa del detalle */
 .dt-layer { position: absolute; inset: 0; z-index: 20; }
 .dt-scrim { position: absolute; inset: 0; background: color-mix(in srgb, var(--bg) 72%, transparent); backdrop-filter: blur(2px); animation: dtFade .18s ease; }

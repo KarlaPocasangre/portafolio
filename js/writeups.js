@@ -1,4 +1,4 @@
-import { DIRS, POSTS } from './writeups-data.js';
+import { DIRS, POSTS } from './data/writeups-data.js';
 
 let ctx = null; // { lang, motionOn, toast }
 let state = { dir: 'todos', sel: POSTS[0].slug };
@@ -204,7 +204,7 @@ function readerKey(e) {
   else if (k === 'G') { e.preventDefault(); box.scrollTo(0, box.scrollHeight); }
   else if (k === 'Tab') { e.preventDefault(); const f = [box, reader.querySelector('.wr-x')]; (document.activeElement === f[0] ? f[1] : f[0]).focus(); }
 }
-export function closeReader() {
+function closeReader() {
   if (!reader) return;
   removeEventListener('keydown', readerKey, true);
   reader.remove(); reader = null;

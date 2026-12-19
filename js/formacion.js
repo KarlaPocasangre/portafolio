@@ -1,6 +1,6 @@
 // Sección Formación: inventario en una rueda estilo terminal. Los estudios son el equipo y las certificaciones, los objetos.
 // La rueda gira para dejar el elegido bajo el marcador; Tux, al centro, lo mira. Íconos pixel art (wheel-icons.js).
-import { EDUCATION, CERTS } from './formacion-data.js';
+import { EDUCATION, CERTS } from './data/formacion-data.js';
 import { raster } from './logos.js';
 import { AWAKE, drawSprite } from './sprite.js';
 import { pxIcon } from './wheel-icons.js';
@@ -16,7 +16,7 @@ let blinkT = 0;
 const L = {
   es: {
     title: 'Formación y certificaciones', intro: 'Lo que estudié es mi equipo; lo que certifiqué, mi inventario. Haz clic en un objeto para ver sus detalles.',
-    sample: 'contenido de ejemplo', featured: 'destacada', char: 'personaje', equipped: 'equipado', inventory: 'inventario', details: 'detalles',
+    featured: 'destacada', char: 'personaje', equipped: 'equipado', inventory: 'inventario', details: 'detalles',
     lv: 'nv', cls: 'clase', xp: 'xp',
     main: 'estudio principal', slots: ['cabeza', 'torso', 'accesorio', 'mochila'], rar: { mythic: 'mítico ★', legend: 'legendario', epic: 'épico', rare: 'raro', common: 'común' },
     k: { type: 'tipo', fx: 'efecto', life: 'vigencia', forge: 'forja', issuer: 'emisor', serial: 'serie', period: 'periodo', school: 'institución', status: 'estado' },
@@ -34,7 +34,7 @@ const L = {
   },
   en: {
     title: 'Education & certifications', intro: 'What I studied is my gear; what I certified, my inventory. Click an item to see its details.',
-    sample: 'sample content', featured: 'featured', char: 'character', equipped: 'equipped', inventory: 'inventory', details: 'details',
+    featured: 'featured', char: 'character', equipped: 'equipped', inventory: 'inventory', details: 'details',
     lv: 'lv', cls: 'class', xp: 'xp',
     main: 'main degree', slots: ['head', 'body', 'trinket', 'backpack'], rar: { mythic: 'mythic ★', legend: 'legendary', epic: 'epic', rare: 'rare', common: 'common' },
     k: { type: 'type', fx: 'effect', life: 'validity', forge: 'forge', issuer: 'issuer', serial: 'serial', period: 'period', school: 'school', status: 'status' },
@@ -336,10 +336,3 @@ export function openInventory(id, { scroll = true } = {}) {
   return true;
 }
 export const ITEM_IDS = ALL.map((x) => x.id);
-
-/** Piezas del inventario para la página de versiones (../inventario/): mismo modelo, íconos y detalles. */
-export function invKit({ lang = 'es', motionOn = () => true, toast = () => {} } = {}) {
-  ctx = { lang, motionOn, toast };
-  const t = L[lang];
-  return { GEAR, ITEMS, ALL, TUX, t, rarity, art, nameOf, fileOf, tbar, status, details: (x) => details(x, t), verify, scramble };
-}

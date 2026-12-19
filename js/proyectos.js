@@ -1,6 +1,6 @@
 // Sección Proyectos: ventanas flotantes (estilo LazyVim) en una fila con desplazamiento horizontal.
-import { TYPES, PROJECTS } from './proyectos-data.js';
-import { DETAILS } from './proyectos-detalle-data.js';
+import { TYPES, PROJECTS } from './data/proyectos-data.js';
+import { DETAILS } from './data/proyectos-detalle-data.js';
 import { tuxSvg, pose } from './tux-poses.js';
 import { openDetail } from './proyectos-detalle.js';
 
@@ -74,10 +74,6 @@ export function mountProjects(section, { lang, motionOn, toast }) {
     const more = e.target.closest('[data-detail]');
     if (more && !DETAILS[more.dataset.detail]) return ctx.toast(t.pending);
     if (more) return openDetail(more.dataset.detail, PROJECTS.filter((p) => inType(p, state.type)), ctx, more);
-    const a = e.target.closest('a[data-sample]');
-    if (!a) return;
-    e.preventDefault();
-    ctx.toast(t.soon);
   });
   // h / l y ← → recorren la fila (y no cambian el idioma ni otras teclas globales)
   section.addEventListener('keydown', (e) => {
