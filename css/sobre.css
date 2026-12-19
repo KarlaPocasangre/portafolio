@@ -55,5 +55,5 @@
 @media (max-width: 560px) {
   .abt { padding: var(--space-12) var(--space-3); }
   .abt-file { display: none; }
-  .abt-conf pre { font-size: calc(11.5px * var(--fs)); }
+  .abt-conf pre { font-size: calc(11.5px * var(--fs)); white-space: pre-wrap; overflow-wrap: anywhere; } /* en móvil las líneas largas se parten en vez de desplazarse */
 }
