@@ -161,3 +161,5 @@ html[data-motion="off"] .pf-shot-img img { transition: none; transform: none; }
   #proyectos .pf-card.featured { grid-template-columns: minmax(0, 1fr); }
   #proyectos .pf-card.featured .pf-shot-img { height: 160px; min-height: 0; }
 }
+
+.pf-bl .priv { color: var(--comment); font-weight: 400; }

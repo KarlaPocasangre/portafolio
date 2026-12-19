@@ -40,6 +40,7 @@ Luego abre `http://localhost:5173`.
 ## Editar contenido
 
 - **Textos y datos:** los archivos de `js/data/`.
+- **Writeups:** después de editar `js/data/writeups-data.js`, corre `node scripts/gen-writeups.mjs`. Regenera las páginas estáticas de cada writeup (`writeups/<slug>/` y `en/writeups/<slug>/`, para compartir e indexar), `rss.xml`, `en/rss.xml`, `sitemap.xml` y `robots.txt`.
 - **CV:** edita `cv/src/cv-es.tex` o `cv/src/cv-en.tex`, compílalo con `pdflatex` y copia el PDF a `cv/es/` o `cv/en/` con el nombre `KarlaEstefanyHernandezPocasangre2026.pdf`.
 
 ## Contacto

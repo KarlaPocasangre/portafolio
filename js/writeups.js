@@ -31,7 +31,8 @@ const toc = (x) => x.body.filter((b) => b[0] === 'h').map((b) => b[1]);
 let reader = null, readerBack = null;
 // enlace directo: ?writeup=slug en la URL mientras el modal está abierto
 const setParam = (k, v) => { const u = new URL(location.href); if (v) u.searchParams.set(k, v); else u.searchParams.delete(k); history.replaceState(null, '', u); };
-const copyLink = (ok) => navigator.clipboard?.writeText(location.href).then(() => ctx.toast?.(ok), () => {});
+// se copia la página estática del writeup (scripts/gen-writeups.mjs): tiene su propia vista previa al compartir y Google la indexa
+const copyLink = (ok, slug) => navigator.clipboard?.writeText(`${location.origin}${ctx.lang === 'en' ? '/en' : ''}/writeups/${slug}/`).then(() => ctx.toast?.(ok), () => {});
 const inDir = (dir) => POSTS.filter((p) => dir === 'todos' || p.dir === dir);
 
 export function mountWriteups(section, { lang, motionOn, toast }) {
@@ -191,7 +192,7 @@ export function openReader(slug) {
   const box = reader.querySelector('.wr-in');
   const pct = () => { const m = box.scrollHeight - box.clientHeight; reader.querySelector('#wrPct').textContent = `${m > 0 ? Math.round((box.scrollTop / m) * 100) : 100}%`; };
   box.addEventListener('scroll', pct); pct();
-  reader.addEventListener('click', (e) => { if (e.target.closest('[data-wr-copy]')) return copyLink(t.copied); if (e.target.closest('[data-wr-close]')) closeReader(); });
+  reader.addEventListener('click', (e) => { if (e.target.closest('[data-wr-copy]')) return copyLink(t.copied, p.slug); if (e.target.closest('[data-wr-close]')) closeReader(); });
   setParam('writeup', p.slug);
   addEventListener('keydown', readerKey, true);
   box.focus();

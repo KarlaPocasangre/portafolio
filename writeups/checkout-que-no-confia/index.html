@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Un checkout que no confía en el cliente — Karla Pocasangre</title>
+  <meta name="description" content="Precio, stock y envío se recalculan en el servidor; el pago con tarjeta se verifica por firma y con una segunda consulta a la pasarela. Las decisiones de seguridad del checkout de Fisher Aquarium." />
+  <meta name="author" content="Karla Estefany Hernández Pocasangre" />
+  <link rel="canonical" href="https://karlapocasangre.dev/writeups/checkout-que-no-confia/" />
+  <link rel="alternate" hreflang="es" href="https://karlapocasangre.dev/writeups/checkout-que-no-confia/" />
+  <link rel="alternate" hreflang="en" href="https://karlapocasangre.dev/en/writeups/checkout-que-no-confia/" />
+  <link rel="alternate" type="application/rss+xml" title="Writeups de Karla Pocasangre" href="https://karlapocasangre.dev/rss.xml" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Karla Pocasangre" />
+  <meta property="og:title" content="Un checkout que no confía en el cliente" />
+  <meta property="og:description" content="Precio, stock y envío se recalculan en el servidor; el pago con tarjeta se verifica por firma y con una segunda consulta a la pasarela. Las decisiones de seguridad del checkout de Fisher Aquarium." />
+  <meta property="og:url" content="https://karlapocasangre.dev/writeups/checkout-que-no-confia/" />
+  <meta property="og:image" content="https://karlapocasangre.dev/img/og-karla.png" />
+  <meta property="article:published_time" content="2026-12-01" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Un checkout que no confía en el cliente" />
+  <meta name="twitter:description" content="Precio, stock y envío se recalculan en el servidor; el pago con tarjeta se verifica por firma y con una segunda consulta a la pasarela. Las decisiones de seguridad del checkout de Fisher Aquarium." />
+  <meta name="twitter:image" content="https://karlapocasangre.dev/img/og-karla.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #222436; --surface: #1e2030; --line: #3b4261; --fg: #c8d3f5; --muted: #939bd0; --blue: #82aaff; --green: #c3e88d; --yellow: #ffc777; color-scheme: dark; }
+    @media (prefers-color-scheme: light) { :root { --bg: #eef0f7; --surface: #fff; --line: #c9cde0; --fg: #2a3052; --muted: #525a84; --blue: #2a5bc8; --green: #4a6128; --yellow: #7a5814; color-scheme: light; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 400 17px/1.7 Geist, system-ui, sans-serif; }
+    main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+    a { color: var(--blue); }
+    .top { display: flex; justify-content: space-between; gap: 12px; font: 500 13px/1.4 "JetBrains Mono", monospace; }
+    .meta { margin: 28px 0 4px; font: 400 13px/1.5 "JetBrains Mono", monospace; color: var(--muted); }
+    h1 { margin: 0 0 12px; font: 600 30px/1.25 "JetBrains Mono", monospace; }
+    h2 { margin: 36px 0 8px; font: 600 20px/1.3 "JetBrains Mono", monospace; }
+    .lead { font-size: 19px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .tags li { padding: 0 8px; border: 1px solid var(--line); border-radius: 4px; font: 400 12.5px/24px "JetBrains Mono", monospace; color: var(--muted); }
+    code { padding: 1px 5px; border-radius: 4px; background: var(--surface); font: 400 .9em "JetBrains Mono", monospace; }
+    pre { overflow-x: auto; padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--green); font: 400 14px/1.5 "JetBrains Mono", monospace; }
+    .note { padding: 10px 14px; border-left: 3px solid var(--yellow); background: var(--surface); font-size: 15px; }
+    .cta { display: inline-block; margin-top: 32px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; font: 500 14px/1.4 "JetBrains Mono", monospace; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav class="top"><a href="https://karlapocasangre.dev/">← volver al portafolio</a><a href="/en/writeups/checkout-que-no-confia/" hreflang="en">Read in English</a></nav>
+    <article>
+      <p class="meta">diciembre 2026 · 2 min de lectura · del proyecto fisher-aquarium</p>
+      <h1>Un checkout que no confía en el cliente</h1>
+      <ul class="tags"><li>Pagos</li><li>Webhooks</li><li>OWASP</li><li>NestJS</li></ul>
+      <p class="lead">Precio, stock y envío se recalculan en el servidor; el pago con tarjeta se verifica por firma y con una segunda consulta a la pasarela. Las decisiones de seguridad del checkout de Fisher Aquarium.</p>
+      <h2>El principio</h2>
+      <p>Todo lo que viene del navegador o de la app se puede modificar: el precio, la cantidad, el costo de envío. En Fisher Aquarium la regla fue simple: <b>el cliente propone, el servidor decide</b>.</p>
+      <h2>Recalcular todo en el servidor</h2>
+      <p>Al confirmar, la API vuelve a calcular precio, stock y envío con sus propios datos. Si algo cambió desde que el cliente armó el carrito (subió un precio, se agotó un producto), no cobra un monto distinto en silencio: responde <b>409</b> con una nueva cotización para que el cliente la acepte.</p>
+      <pre> POST /checkout
+ ← 409 Conflict
+   { &quot;motivo&quot;: &quot;precio_cambiado&quot;,
+     &quot;cotizacion&quot;: { &quot;total&quot;: 25.50 } }</pre>
+      <p class="note">Ejemplo simplificado para explicar la idea; no es la respuesta exacta de la API.</p>
+      <h2>Pagos con tarjeta: no basta con el webhook</h2>
+      <p>La pasarela (Wompi) avisa del pago con un webhook. Cada aviso pasa tres controles antes de marcar el pedido como pagado:</p>
+      <ul><li><b>Firma:</b> se verifica que el webhook venga de la pasarela.</li><li><b>Segunda consulta:</b> la API vuelve a preguntar a la pasarela por esa transacción.</li><li><b>Monto:</b> se compara con el total del pedido guardado en la base de datos.</li></ul>
+      <p>Las transferencias y Nequi no tienen webhook: pasan por una <b>cola de revisión</b> donde el personal aprueba o rechaza cada comprobante.</p>
+      <h2>La pasarela, fuera de la transacción</h2>
+      <p>La llamada a la pasarela se hace <b>fuera</b> de la transacción de la base de datos. Así un tercero lento nunca retiene una conexión. El costo: si la pasarela falla, el pedido se anula y el stock se devuelve.</p>
+      <h2>Lo que no se puede vender</h2>
+      <p>Vender animales vivos en línea es ilegal. En lugar de esconder un botón, las mascotas <b>no tienen precio ni stock</b> en la base de datos: la venta no se puede registrar aunque alguien manipule la petición.</p>
+      <h2>Qué me llevo</h2>
+      <ul><li>Las reglas de negocio importantes se defienden en el modelo de datos, no solo en la interfaz.</li><li>Un aviso externo es una pista, no una prueba: se verifica.</li><li>Responder 409 con una cotización es más honesto que cobrar otro monto sin avisar.</li></ul>
+    </article>
+    <a class="cta" href="https://karlapocasangre.dev/?writeup=checkout-que-no-confia">Abrir en el portafolio interactivo →</a>
+  </main>
+</body>
+</html>

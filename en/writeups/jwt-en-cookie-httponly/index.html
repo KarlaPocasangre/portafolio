@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JWT sessions in an httpOnly cookie with roles in Express — Karla Pocasangre</title>
+  <meta name="description" content="How we handled sign-in in IncuBase: a JWT in a cookie JavaScript cannot read, bcrypt passwords, recovery by emailed code and role permissions with middlewares." />
+  <meta name="author" content="Karla Estefany Hernández Pocasangre" />
+  <link rel="canonical" href="https://karlapocasangre.dev/en/writeups/jwt-en-cookie-httponly/" />
+  <link rel="alternate" hreflang="en" href="https://karlapocasangre.dev/en/writeups/jwt-en-cookie-httponly/" />
+  <link rel="alternate" hreflang="es" href="https://karlapocasangre.dev/writeups/jwt-en-cookie-httponly/" />
+  <link rel="alternate" type="application/rss+xml" title="Karla Pocasangre’s writeups" href="https://karlapocasangre.dev/en/rss.xml" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Karla Pocasangre" />
+  <meta property="og:title" content="JWT sessions in an httpOnly cookie with roles in Express" />
+  <meta property="og:description" content="How we handled sign-in in IncuBase: a JWT in a cookie JavaScript cannot read, bcrypt passwords, recovery by emailed code and role permissions with middlewares." />
+  <meta property="og:url" content="https://karlapocasangre.dev/en/writeups/jwt-en-cookie-httponly/" />
+  <meta property="og:image" content="https://karlapocasangre.dev/img/og-karla.png" />
+  <meta property="article:published_time" content="2026-06-01" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="JWT sessions in an httpOnly cookie with roles in Express" />
+  <meta name="twitter:description" content="How we handled sign-in in IncuBase: a JWT in a cookie JavaScript cannot read, bcrypt passwords, recovery by emailed code and role permissions with middlewares." />
+  <meta name="twitter:image" content="https://karlapocasangre.dev/img/og-karla.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #222436; --surface: #1e2030; --line: #3b4261; --fg: #c8d3f5; --muted: #939bd0; --blue: #82aaff; --green: #c3e88d; --yellow: #ffc777; color-scheme: dark; }
+    @media (prefers-color-scheme: light) { :root { --bg: #eef0f7; --surface: #fff; --line: #c9cde0; --fg: #2a3052; --muted: #525a84; --blue: #2a5bc8; --green: #4a6128; --yellow: #7a5814; color-scheme: light; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 400 17px/1.7 Geist, system-ui, sans-serif; }
+    main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+    a { color: var(--blue); }
+    .top { display: flex; justify-content: space-between; gap: 12px; font: 500 13px/1.4 "JetBrains Mono", monospace; }
+    .meta { margin: 28px 0 4px; font: 400 13px/1.5 "JetBrains Mono", monospace; color: var(--muted); }
+    h1 { margin: 0 0 12px; font: 600 30px/1.25 "JetBrains Mono", monospace; }
+    h2 { margin: 36px 0 8px; font: 600 20px/1.3 "JetBrains Mono", monospace; }
+    .lead { font-size: 19px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .tags li { padding: 0 8px; border: 1px solid var(--line); border-radius: 4px; font: 400 12.5px/24px "JetBrains Mono", monospace; color: var(--muted); }
+    code { padding: 1px 5px; border-radius: 4px; background: var(--surface); font: 400 .9em "JetBrains Mono", monospace; }
+    pre { overflow-x: auto; padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--green); font: 400 14px/1.5 "JetBrains Mono", monospace; }
+    .note { padding: 10px 14px; border-left: 3px solid var(--yellow); background: var(--surface); font-size: 15px; }
+    .cta { display: inline-block; margin-top: 32px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; font: 500 14px/1.4 "JetBrains Mono", monospace; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav class="top"><a href="https://karlapocasangre.dev/?lang=en">← back to the portfolio</a><a href="/writeups/jwt-en-cookie-httponly/" hreflang="es">Leer en español</a></nav>
+    <article>
+      <p class="meta">June 2026 · 1 min read · from the project incubase</p>
+      <h1>JWT sessions in an httpOnly cookie with roles in Express</h1>
+      <ul class="tags"><li>JWT</li><li>Cookies</li><li>Express</li><li>Roles</li></ul>
+      <p class="lead">How we handled sign-in in IncuBase: a JWT in a cookie JavaScript cannot read, bcrypt passwords, recovery by emailed code and role permissions with middlewares.</p>
+      <h2>The context</h2>
+      <p>IncuBase manages sea turtle hatcheries. It has two roles: <b>Administrator</b> (full access and management) and <b>Technician</b> (field records and monitoring). We built it as a team of 5 for Systems Analysis at USO; I was technical lead and full-stack.</p>
+      <h2>Where to keep the token?</h2>
+      <p>Keeping the JWT in <code>localStorage</code> is convenient, but any script running on the page (through an XSS, for example) can read it. So we put it in an <b>httpOnly cookie</b>: the browser sends it on every request and JavaScript cannot read it.</p>
+      <pre> POST /api/auth/login
+ ← Set-Cookie: token=…; HttpOnly
+
+ GET /api/nidos   (the cookie travels on its own)</pre>
+      <p>On the frontend, Axios uses <code>withCredentials</code> so the cookie is sent to the API.</p>
+      <h2>Roles with middlewares</h2>
+      <p>Every request goes through a fixed chain: <b>routes → middlewares → controllers → services → Prisma</b>. Two middlewares handle access control:</p>
+      <ul><li><code>verificarToken</code>: reads the cookie and validates the JWT.</li><li><code>verificarRol</code>: only lets the roles allowed on that route through. For example, hatching and statistics reports are Administrator-only.</li></ul>
+      <p>On the frontend, <code>PrivateRoute</code> hides views that do not match the role. But the real rule lives in the API: hiding a button is not security.</p>
+      <h2>Passwords and recovery</h2>
+      <ul><li>Passwords are stored with <b>bcrypt</b>, never in plain text.</li><li>Recovery sends a <b>6-digit code</b> by email, valid for <b>10 minutes</b>.</li></ul>
+      <h2>What production still needs</h2>
+      <p>The README lists what has to change before going live: the API URL and the CORS origin are hard-coded for development, and the cookie needs <code>secure: true</code> (plus <code>sameSite: &quot;none&quot;</code> if frontend and API are on different domains), which requires HTTPS.</p>
+      <h2>What I take away</h2>
+      <ul><li>Where you keep the token is a security decision, not a convenience one.</li><li>Permissions are checked on the server; the frontend only follows along.</li><li>Documenting what is pending keeps development settings out of production.</li></ul>
+    </article>
+    <a class="cta" href="https://karlapocasangre.dev/?lang=en&writeup=jwt-en-cookie-httponly">Open in the interactive portfolio →</a>
+  </main>
+</body>
+</html>

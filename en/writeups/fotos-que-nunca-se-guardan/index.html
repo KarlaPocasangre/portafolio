@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Photos that are never stored: privacy by design — Karla Pocasangre</title>
+  <meta name="description" content="Aegis Home receives photos from inside older adults’ homes. The safest way to protect them was not to keep them: how in-memory processing works and which other layers come with it." />
+  <meta name="author" content="Karla Estefany Hernández Pocasangre" />
+  <link rel="canonical" href="https://karlapocasangre.dev/en/writeups/fotos-que-nunca-se-guardan/" />
+  <link rel="alternate" hreflang="en" href="https://karlapocasangre.dev/en/writeups/fotos-que-nunca-se-guardan/" />
+  <link rel="alternate" hreflang="es" href="https://karlapocasangre.dev/writeups/fotos-que-nunca-se-guardan/" />
+  <link rel="alternate" type="application/rss+xml" title="Karla Pocasangre’s writeups" href="https://karlapocasangre.dev/en/rss.xml" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Karla Pocasangre" />
+  <meta property="og:title" content="Photos that are never stored: privacy by design" />
+  <meta property="og:description" content="Aegis Home receives photos from inside older adults’ homes. The safest way to protect them was not to keep them: how in-memory processing works and which other layers come with it." />
+  <meta property="og:url" content="https://karlapocasangre.dev/en/writeups/fotos-que-nunca-se-guardan/" />
+  <meta property="og:image" content="https://karlapocasangre.dev/img/og-karla.png" />
+  <meta property="article:published_time" content="2026-11-01" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Photos that are never stored: privacy by design" />
+  <meta name="twitter:description" content="Aegis Home receives photos from inside older adults’ homes. The safest way to protect them was not to keep them: how in-memory processing works and which other layers come with it." />
+  <meta name="twitter:image" content="https://karlapocasangre.dev/img/og-karla.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #222436; --surface: #1e2030; --line: #3b4261; --fg: #c8d3f5; --muted: #939bd0; --blue: #82aaff; --green: #c3e88d; --yellow: #ffc777; color-scheme: dark; }
+    @media (prefers-color-scheme: light) { :root { --bg: #eef0f7; --surface: #fff; --line: #c9cde0; --fg: #2a3052; --muted: #525a84; --blue: #2a5bc8; --green: #4a6128; --yellow: #7a5814; color-scheme: light; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 400 17px/1.7 Geist, system-ui, sans-serif; }
+    main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+    a { color: var(--blue); }
+    .top { display: flex; justify-content: space-between; gap: 12px; font: 500 13px/1.4 "JetBrains Mono", monospace; }
+    .meta { margin: 28px 0 4px; font: 400 13px/1.5 "JetBrains Mono", monospace; color: var(--muted); }
+    h1 { margin: 0 0 12px; font: 600 30px/1.25 "JetBrains Mono", monospace; }
+    h2 { margin: 36px 0 8px; font: 600 20px/1.3 "JetBrains Mono", monospace; }
+    .lead { font-size: 19px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .tags li { padding: 0 8px; border: 1px solid var(--line); border-radius: 4px; font: 400 12.5px/24px "JetBrains Mono", monospace; color: var(--muted); }
+    code { padding: 1px 5px; border-radius: 4px; background: var(--surface); font: 400 .9em "JetBrains Mono", monospace; }
+    pre { overflow-x: auto; padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--green); font: 400 14px/1.5 "JetBrains Mono", monospace; }
+    .note { padding: 10px 14px; border-left: 3px solid var(--yellow); background: var(--surface); font-size: 15px; }
+    .cta { display: inline-block; margin-top: 32px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; font: 500 14px/1.4 "JetBrains Mono", monospace; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav class="top"><a href="https://karlapocasangre.dev/?lang=en">← back to the portfolio</a><a href="/writeups/fotos-que-nunca-se-guardan/" hreflang="es">Leer en español</a></nav>
+    <article>
+      <p class="meta">November 2026 · 1 min read · from the project aegis-home</p>
+      <h1>Photos that are never stored: privacy by design</h1>
+      <ul class="tags"><li>Privacidad</li><li>EXIF</li><li>sharp</li><li>Express</li></ul>
+      <p class="lead">Aegis Home receives photos from inside older adults’ homes. The safest way to protect them was not to keep them: how in-memory processing works and which other layers come with it.</p>
+      <h2>The risk</h2>
+      <p>A photo of an older person’s bedroom says a lot: what the home is like, what is in it and, if it carries GPS, where they live. For Aegis Home I decided the best protection was <b>not having those photos</b>.</p>
+      <h2>Memory only</h2>
+      <p>The image lives in the server’s RAM for the length of the analysis and is then discarded. Only the <b>hazard text</b> and its <b>normalized regions</b> (0–1) reach the database. There is no object storage to secure and nothing sensitive to leak.</p>
+      <h2>Before it reaches the model</h2>
+      <ul><li>A MIME allow-list and a check of the file’s <b>magic bytes</b>.</li><li>A <b>5 MB</b> limit and a pixel limit against decompression bombs.</li><li>It is re-encoded with <b>sharp</b>, which strips <b>EXIF and GPS</b>, and resized to 1024 px.</li></ul>
+      <p>Both models get the same 1024 px image, so their coordinates line up.</p>
+      <h2>No accounts</h2>
+      <p>There is no sign-up: each household gets a <b>token</b> (a random UUID) sent in a header. Every query is scoped by household, and anything belonging to another household returns <b>404</b>. Family contacts are stored <b>only on the device</b>.</p>
+      <ul><li>Households expire after 30 days and can be deleted with one button.</li><li>Logs never contain request bodies, images, tokens or hazard text.</li><li>The frontend uses a strict CSP, <code>no-referrer</code> and <code>noindex</code>.</li></ul>
+      <h2>Honest limits</h2>
+      <p>Photos do travel to Meta’s Model API for analysis (in Standard mode, which is not used for training). I wrote that down in the README: privacy by design also means stating what you do not control.</p>
+      <h2>What I take away</h2>
+      <ul><li>Data you do not keep cannot leak.</li><li>Validate the real file (bytes, size, pixels), not just its extension.</li><li>Less friction and more privacy can go together: no accounts was better for families.</li></ul>
+    </article>
+    <a class="cta" href="https://karlapocasangre.dev/?lang=en&writeup=fotos-que-nunca-se-guardan">Open in the interactive portfolio →</a>
+  </main>
+</body>
+</html>

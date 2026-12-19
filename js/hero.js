@@ -55,7 +55,9 @@ const T = {
     awake: 'state: awake', asleep: 'state: sleeping',
   },
 };
-let lang = localStorage.getItem('kp-lang') === 'en' ? 'en' : 'es';
+// ?lang=en|es en la URL (enlaces desde las páginas de writeups) gana sobre la preferencia guardada
+const langParam = new URLSearchParams(location.search).get('lang');
+let lang = langParam === 'en' || langParam === 'es' ? langParam : localStorage.getItem('kp-lang') === 'en' ? 'en' : 'es';
 const t = (k) => T[lang][k];
 
 /* ─────────────────────────── nombre ASCII ─────────────────────────── */

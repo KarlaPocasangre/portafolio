@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The same order, five times: concurrency in a real e-commerce store — Karla Pocasangre</title>
+  <meta name="description" content="Auditing Fisher Aquarium, I sent the same order 5 times at once and got 5 orders. How I reproduced it, why it happened, and how it dropped to 1 order and from 28 deadlocks to 0." />
+  <meta name="author" content="Karla Estefany Hernández Pocasangre" />
+  <link rel="canonical" href="https://karlapocasangre.dev/en/writeups/mismo-pedido-cinco-veces/" />
+  <link rel="alternate" hreflang="en" href="https://karlapocasangre.dev/en/writeups/mismo-pedido-cinco-veces/" />
+  <link rel="alternate" hreflang="es" href="https://karlapocasangre.dev/writeups/mismo-pedido-cinco-veces/" />
+  <link rel="alternate" type="application/rss+xml" title="Karla Pocasangre’s writeups" href="https://karlapocasangre.dev/en/rss.xml" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Karla Pocasangre" />
+  <meta property="og:title" content="The same order, five times: concurrency in a real e-commerce store" />
+  <meta property="og:description" content="Auditing Fisher Aquarium, I sent the same order 5 times at once and got 5 orders. How I reproduced it, why it happened, and how it dropped to 1 order and from 28 deadlocks to 0." />
+  <meta property="og:url" content="https://karlapocasangre.dev/en/writeups/mismo-pedido-cinco-veces/" />
+  <meta property="og:image" content="https://karlapocasangre.dev/img/og-karla.png" />
+  <meta property="article:published_time" content="2026-11-01" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The same order, five times: concurrency in a real e-commerce store" />
+  <meta name="twitter:description" content="Auditing Fisher Aquarium, I sent the same order 5 times at once and got 5 orders. How I reproduced it, why it happened, and how it dropped to 1 order and from 28 deadlocks to 0." />
+  <meta name="twitter:image" content="https://karlapocasangre.dev/img/og-karla.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #222436; --surface: #1e2030; --line: #3b4261; --fg: #c8d3f5; --muted: #939bd0; --blue: #82aaff; --green: #c3e88d; --yellow: #ffc777; color-scheme: dark; }
+    @media (prefers-color-scheme: light) { :root { --bg: #eef0f7; --surface: #fff; --line: #c9cde0; --fg: #2a3052; --muted: #525a84; --blue: #2a5bc8; --green: #4a6128; --yellow: #7a5814; color-scheme: light; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 400 17px/1.7 Geist, system-ui, sans-serif; }
+    main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+    a { color: var(--blue); }
+    .top { display: flex; justify-content: space-between; gap: 12px; font: 500 13px/1.4 "JetBrains Mono", monospace; }
+    .meta { margin: 28px 0 4px; font: 400 13px/1.5 "JetBrains Mono", monospace; color: var(--muted); }
+    h1 { margin: 0 0 12px; font: 600 30px/1.25 "JetBrains Mono", monospace; }
+    h2 { margin: 36px 0 8px; font: 600 20px/1.3 "JetBrains Mono", monospace; }
+    .lead { font-size: 19px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .tags li { padding: 0 8px; border: 1px solid var(--line); border-radius: 4px; font: 400 12.5px/24px "JetBrains Mono", monospace; color: var(--muted); }
+    code { padding: 1px 5px; border-radius: 4px; background: var(--surface); font: 400 .9em "JetBrains Mono", monospace; }
+    pre { overflow-x: auto; padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--green); font: 400 14px/1.5 "JetBrains Mono", monospace; }
+    .note { padding: 10px 14px; border-left: 3px solid var(--yellow); background: var(--surface); font-size: 15px; }
+    .cta { display: inline-block; margin-top: 32px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; font: 500 14px/1.4 "JetBrains Mono", monospace; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav class="top"><a href="https://karlapocasangre.dev/?lang=en">← back to the portfolio</a><a href="/writeups/mismo-pedido-cinco-veces/" hreflang="es">Leer en español</a></nav>
+    <article>
+      <p class="meta">November 2026 · 2 min read · from the project fisher-aquarium</p>
+      <h1>The same order, five times: concurrency in a real e-commerce store</h1>
+      <ul class="tags"><li>Concurrencia</li><li>PostgreSQL</li><li>NestJS</li><li>Idempotencia</li></ul>
+      <p class="lead">Auditing Fisher Aquarium, I sent the same order 5 times at once and got 5 orders. How I reproduced it, why it happened, and how it dropped to 1 order and from 28 deadlocks to 0.</p>
+      <h2>The context</h2>
+      <p>Fisher Aquarium &amp; Pet Shop is a real store in Sonsonate: a website, an admin panel and an Android app on one NestJS API with PostgreSQL. Before delivery I ran my own audit: I logged <b>25 issues</b> and reproduced <b>14</b> in an isolated copy, under harsher conditions than normal use.</p>
+      <p>Every normal test passed (2,175 in CI). The problem is that almost no test sends two requests at the same time.</p>
+      <h2>The test: ×5 at once</h2>
+      <p>A customer with a weak signal taps “Pay”, sees nothing and taps again. The app retries. To simulate that I sent <b>the same order 5 times in parallel</b>.</p>
+      <pre> POST /orders  ×5 at once
+ before: ▇▇▇▇▇  5 orders
+ now:    ▇      1 order    ✓</pre>
+      <p>Each request arrived before the previous one finished, so none of them “saw” the others: all five created an order.</p>
+      <h2>The fix: idempotency keys</h2>
+      <p>Every purchase attempt carries an <b>idempotency key</b>: the same identifier on every retry. The API stores it in PostgreSQL with the result. If another request arrives with the same key, it returns the order already created instead of making a new one.</p>
+      <ul><li>The key lives in the database, not in memory: it survives restarts.</li><li>I chose PostgreSQL over Redis to keep infrastructure small for a small store, knowing it assumes a single API instance.</li><li>Stock is reserved with a conditional write inside the same transaction that creates the order: two customers cannot take the last unit.</li></ul>
+      <h2>The deadlocks: 28 → 0</h2>
+      <p>The second test: <b>48 orders</b>, half with their products in reverse order. Two transactions locked products in a different order and each waited for the other. Result: <b>28 deadlock errors</b>.</p>
+      <p>The fix is to always take locks in the same order (for example, by product id). With that, the same 48 orders finished with <b>0 errors</b>.</p>
+      <h2>What I take away</h2>
+      <ul><li>Green tests do not prove concurrency: you have to provoke it on purpose.</li><li>A client retry is normal, not an error: the API has to be designed to receive it.</li><li>Writing down what is still open is part of the job: of the 14 reproduced issues, 9 are fixed and the rest are documented.</li></ul>
+    </article>
+    <a class="cta" href="https://karlapocasangre.dev/?lang=en&writeup=mismo-pedido-cinco-veces">Open in the interactive portfolio →</a>
+  </main>
+</body>
+</html>

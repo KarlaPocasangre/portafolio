@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Writeups de Karla Pocasangre</title>
+    <link>https://karlapocasangre.dev/</link>
+    <description>Lo que aprendí construyendo mis proyectos: seguridad, backend e IA.</description>
+    <language>es</language>
+    <atom:link href="https://karlapocasangre.dev/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Un checkout que no confía en el cliente</title>
+      <link>https://karlapocasangre.dev/writeups/checkout-que-no-confia/</link>
+      <guid>https://karlapocasangre.dev/writeups/checkout-que-no-confia/</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Precio, stock y envío se recalculan en el servidor; el pago con tarjeta se verifica por firma y con una segunda consulta a la pasarela. Las decisiones de seguridad del checkout de Fisher Aquarium.</description>
+    </item>
+    <item>
+      <title>El mismo pedido, cinco veces: concurrencia en un e-commerce real</title>
+      <link>https://karlapocasangre.dev/writeups/mismo-pedido-cinco-veces/</link>
+      <guid>https://karlapocasangre.dev/writeups/mismo-pedido-cinco-veces/</guid>
+      <pubDate>Sun, 01 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Auditando Fisher Aquarium envié el mismo pedido 5 veces al mismo tiempo y se crearon 5 pedidos. Cómo lo reproduje, por qué pasaba y cómo bajó a 1 pedido y de 28 deadlocks a 0.</description>
+    </item>
+    <item>
+      <title>La salida de una IA es entrada no confiable</title>
+      <link>https://karlapocasangre.dev/writeups/salida-de-ia-no-confiable/</link>
+      <guid>https://karlapocasangre.dev/writeups/salida-de-ia-no-confiable/</guid>
+      <pubDate>Sun, 01 Nov 2026 00:00:00 GMT</pubDate>
+      <description>En Aegis Home dos modelos de Meta analizan la foto de una casa. Cómo validé lo que devuelven, me defendí del texto dentro de la imagen y mantuve la app funcionando cuando el modelo falla o se acaba el presupuesto.</description>
+    </item>
+    <item>
+      <title>Fotos que nunca se guardan: privacidad por diseño</title>
+      <link>https://karlapocasangre.dev/writeups/fotos-que-nunca-se-guardan/</link>
+      <guid>https://karlapocasangre.dev/writeups/fotos-que-nunca-se-guardan/</guid>
+      <pubDate>Sun, 01 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Aegis Home recibe fotos del interior de casas de adultos mayores. La forma más segura de proteger esas fotos fue no guardarlas: cómo funciona el procesamiento en memoria y qué otras capas lo acompañan.</description>
+    </item>
+    <item>
+      <title>Sesiones con JWT en cookie httpOnly y roles en Express</title>
+      <link>https://karlapocasangre.dev/writeups/jwt-en-cookie-httponly/</link>
+      <guid>https://karlapocasangre.dev/writeups/jwt-en-cookie-httponly/</guid>
+      <pubDate>Mon, 01 Jun 2026 00:00:00 GMT</pubDate>
+      <description>Cómo resolvimos el inicio de sesión de IncuBase: JWT en una cookie que JavaScript no puede leer, contraseñas con bcrypt, recuperación por código de correo y permisos por rol con middlewares.</description>
+    </item>
+  </channel>
+</rss>

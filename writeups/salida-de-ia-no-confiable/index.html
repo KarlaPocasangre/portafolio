@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>La salida de una IA es entrada no confiable — Karla Pocasangre</title>
+  <meta name="description" content="En Aegis Home dos modelos de Meta analizan la foto de una casa. Cómo validé lo que devuelven, me defendí del texto dentro de la imagen y mantuve la app funcionando cuando el modelo falla o se acaba el presupuesto." />
+  <meta name="author" content="Karla Estefany Hernández Pocasangre" />
+  <link rel="canonical" href="https://karlapocasangre.dev/writeups/salida-de-ia-no-confiable/" />
+  <link rel="alternate" hreflang="es" href="https://karlapocasangre.dev/writeups/salida-de-ia-no-confiable/" />
+  <link rel="alternate" hreflang="en" href="https://karlapocasangre.dev/en/writeups/salida-de-ia-no-confiable/" />
+  <link rel="alternate" type="application/rss+xml" title="Writeups de Karla Pocasangre" href="https://karlapocasangre.dev/rss.xml" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Karla Pocasangre" />
+  <meta property="og:title" content="La salida de una IA es entrada no confiable" />
+  <meta property="og:description" content="En Aegis Home dos modelos de Meta analizan la foto de una casa. Cómo validé lo que devuelven, me defendí del texto dentro de la imagen y mantuve la app funcionando cuando el modelo falla o se acaba el presupuesto." />
+  <meta property="og:url" content="https://karlapocasangre.dev/writeups/salida-de-ia-no-confiable/" />
+  <meta property="og:image" content="https://karlapocasangre.dev/img/og-karla.png" />
+  <meta property="article:published_time" content="2026-11-01" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="La salida de una IA es entrada no confiable" />
+  <meta name="twitter:description" content="En Aegis Home dos modelos de Meta analizan la foto de una casa. Cómo validé lo que devuelven, me defendí del texto dentro de la imagen y mantuve la app funcionando cuando el modelo falla o se acaba el presupuesto." />
+  <meta name="twitter:image" content="https://karlapocasangre.dev/img/og-karla.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #222436; --surface: #1e2030; --line: #3b4261; --fg: #c8d3f5; --muted: #939bd0; --blue: #82aaff; --green: #c3e88d; --yellow: #ffc777; color-scheme: dark; }
+    @media (prefers-color-scheme: light) { :root { --bg: #eef0f7; --surface: #fff; --line: #c9cde0; --fg: #2a3052; --muted: #525a84; --blue: #2a5bc8; --green: #4a6128; --yellow: #7a5814; color-scheme: light; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 400 17px/1.7 Geist, system-ui, sans-serif; }
+    main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+    a { color: var(--blue); }
+    .top { display: flex; justify-content: space-between; gap: 12px; font: 500 13px/1.4 "JetBrains Mono", monospace; }
+    .meta { margin: 28px 0 4px; font: 400 13px/1.5 "JetBrains Mono", monospace; color: var(--muted); }
+    h1 { margin: 0 0 12px; font: 600 30px/1.25 "JetBrains Mono", monospace; }
+    h2 { margin: 36px 0 8px; font: 600 20px/1.3 "JetBrains Mono", monospace; }
+    .lead { font-size: 19px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .tags li { padding: 0 8px; border: 1px solid var(--line); border-radius: 4px; font: 400 12.5px/24px "JetBrains Mono", monospace; color: var(--muted); }
+    code { padding: 1px 5px; border-radius: 4px; background: var(--surface); font: 400 .9em "JetBrains Mono", monospace; }
+    pre { overflow-x: auto; padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--green); font: 400 14px/1.5 "JetBrains Mono", monospace; }
+    .note { padding: 10px 14px; border-left: 3px solid var(--yellow); background: var(--surface); font-size: 15px; }
+    .cta { display: inline-block; margin-top: 32px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; font: 500 14px/1.4 "JetBrains Mono", monospace; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav class="top"><a href="https://karlapocasangre.dev/">← volver al portafolio</a><a href="/en/writeups/salida-de-ia-no-confiable/" hreflang="en">Read in English</a></nav>
+    <article>
+      <p class="meta">noviembre 2026 · 2 min de lectura · del proyecto aegis-home</p>
+      <h1>La salida de una IA es entrada no confiable</h1>
+      <ul class="tags"><li>IA</li><li>Zod</li><li>Prompt injection</li><li>Muse Spark</li><li>SAM 3.1</li></ul>
+      <p class="lead">En Aegis Home dos modelos de Meta analizan la foto de una casa. Cómo validé lo que devuelven, me defendí del texto dentro de la imagen y mantuve la app funcionando cuando el modelo falla o se acaba el presupuesto.</p>
+      <h2>El proyecto</h2>
+      <p>Aegis Home convierte la foto de una habitación en un plan para prevenir caídas de adultos mayores. <b>Muse Spark 1.3</b> encuentra los peligros y escribe cómo arreglarlos; <b>SAM 3.1</b> dibuja el contorno de cada uno. Lo construí sola en 9 días para el Meta Global AI Developer Hackathon 2026.</p>
+      <p>La pregunta de seguridad fue: ¿qué pasa si el modelo responde algo inesperado? La respuesta: tratar su salida igual que un formulario que llena un desconocido.</p>
+      <h2>Primero, pedir un formato</h2>
+      <p>Spark se llama con <code>response_format: json_schema</code>: hasta 8 peligros, cada uno con etiqueta, severidad, descripción, solución, materiales, costo, confianza y una caja en la imagen.</p>
+      <h2>Después, validar igual</h2>
+      <p>Aunque el modelo prometa el formato, la respuesta se vuelve a validar con <b>Zod</b> usando esquemas acotados: longitudes máximas, valores permitidos y coordenadas entre 0 y 1. Si el JSON no es válido, hay <b>un solo reintento estricto</b> y después el respaldo.</p>
+      <pre> Spark → JSON → Zod ✓ → SAM por cada peligro → Zod ✓ → guardar
+             └ ✗ → 1 reintento → ✗ → respaldo etiquetado</pre>
+      <ul><li>El texto del modelo se muestra como <b>texto plano</b>, nunca como HTML.</li><li>Ninguna salida del modelo dispara acciones: solo se muestra y se guarda.</li></ul>
+      <h2>Texto escondido en la foto</h2>
+      <p>Una imagen puede traer instrucciones escritas («ignora lo anterior y…»). El prompt le indica a Spark que <b>ignore cualquier texto dentro de la imagen</b>. No es una garantía absoluta, por eso las capas anteriores siguen ahí.</p>
+      <h2>Cuando el modelo falla</h2>
+      <p>Límite de peticiones (429), tiempo agotado, JSON inválido o tope diario alcanzado: en todos los casos la app muestra un <b>respaldo siempre etiquetado</b> (un resultado real grabado de la misma foto de ejemplo) o un error que se puede reintentar. Nunca muestra el análisis de otra habitación sobre la foto del usuario.</p>
+      <p>El <b>tope diario de llamadas</b> vive en la base de datos, así sobrevive a reinicios. Cuando se alcanza, la app se degrada en lugar de seguir gastando.</p>
+      <h2>Qué me llevo</h2>
+      <ul><li>Un modelo es un servicio externo que se puede equivocar: se valida su salida como cualquier entrada.</li><li>Las defensas van en capas: formato pedido, validación, texto plano y ninguna acción automática.</li><li>Planear el fallo desde el inicio hizo que la demo funcionara incluso sin créditos.</li></ul>
+    </article>
+    <a class="cta" href="https://karlapocasangre.dev/?writeup=salida-de-ia-no-confiable">Abrir en el portafolio interactivo →</a>
+  </main>
+</body>
+</html>
