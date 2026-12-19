@@ -9,7 +9,7 @@ export const CATS = [
   { id: 'backend', es: 'Backend', en: 'Backend' },
   { id: 'movil', es: 'Móvil', en: 'Mobile' },
   { id: 'devops', es: 'DevOps / Cloud', en: 'DevOps / Cloud' },
-  { id: 'seguridad', es: 'Ciberseguridad', en: 'Cybersecurity' },
+  { id: 'seguridad', es: 'Seguridad de aplicaciones', en: 'Application security' },
   { id: 'herramientas', es: 'Herramientas', en: 'Tools' },
 ];
 
@@ -47,7 +47,12 @@ export const STACK = [
   { name: 'Vercel', mono: 'Vc', cat: 'devops', level: 3, since: 2025, projects: 2 },
   { name: 'Railway', mono: 'Rw', cat: 'devops', level: 2, since: 2026, projects: 1 },
   { name: 'Linux', mono: 'Lx', cat: 'devops', level: 2, since: 2022, projects: 5 },
-  // seguridad
+  // seguridad (prácticas AppSec usadas en los proyectos; cada una está documentada en un writeup o en el detalle del proyecto)
+  { name: 'Zod', mono: 'Zd', cat: 'seguridad', level: 2, since: 2026, projects: 1 },
+  { name: 'JWT (httpOnly)', mono: 'JW', cat: 'seguridad', level: 2, since: 2026, projects: 1 },
+  { name: 'bcrypt', mono: 'Bc', cat: 'seguridad', level: 2, since: 2026, projects: 1 },
+  { name: 'Webhook signature', mono: 'Wh', cat: 'seguridad', level: 2, since: 2026, projects: 1 },
+  { name: 'Helmet · CSP · rate limiting', mono: 'Hm', cat: 'seguridad', level: 2, since: 2026, projects: 1 },
   { name: 'Packet Tracer', mono: 'PT', cat: 'seguridad', level: 2, since: 2024, projects: 1 },
   // herramientas
   { name: 'Vitest', mono: 'Vt', cat: 'herramientas', level: 2, since: 2026, projects: 1 },

@@ -40,7 +40,8 @@ const T = {
     hello: 'Construyo aplicaciones web de punta a punta (React, Node.js y PostgreSQL) y las diseño pensando en la seguridad desde el inicio.',
     ph: 'Escribe un comando (prueba «ayuda»)…',
     dragHint: 'arrastra · clic', shortcuts: 'atajos', close: 'cerrar', thisHelp: 'esta ayuda',
-    roles: ['Full-stack', 'Frontend · React', 'Líder técnica', 'Ciberseguridad'], cv: 'Descargar CV', theme: ['☾ oscuro', '☀ claro'],
+    role: 'Full-stack · seguridad de aplicaciones',
+    proof: 'cliente real · 2175 pruebas automatizadas · 5 writeups técnicos · remoto', cv: 'Descargar CV', theme: ['☾ oscuro', '☀ claro'],
     awake: 'estado: despierta', asleep: 'estado: durmiendo',
   },
   en: {
@@ -49,7 +50,8 @@ const T = {
     hello: 'I build web applications end to end (React, Node.js and PostgreSQL) and design them with security in mind from day one.',
     ph: 'Type a command (try “help”)…',
     dragHint: 'drag · click', shortcuts: 'shortcuts', close: 'close', thisHelp: 'this help',
-    roles: ['Full-stack', 'Frontend · React', 'Tech lead', 'Cybersecurity'], cv: 'Download CV', theme: ['☾ dark', '☀ light'],
+    role: 'Full-stack · application security',
+    proof: 'real client · 2175 automated tests · 5 technical writeups · remote', cv: 'Download CV', theme: ['☾ dark', '☀ light'],
     awake: 'state: awake', asleep: 'state: sleeping',
   },
 };
@@ -86,30 +88,10 @@ function decrypt(el, text) {
   requestAnimationFrame(frame);
 }
 
-/* ─────────────────────────── roles que se reescriben ─────────────────────────── */
-let roleTimer;
+/* ─────────────────────────── rol fijo ─────────────────────────── */
+// Un solo rol, sin rotación: quien mira 3 segundos debe leer siempre lo mismo.
 function startRoles() {
-  clearTimeout(roleTimer);
-  const el = $('#role');
-  let i = 0;
-  el.textContent = t('roles')[0];
-  if (!motionOn()) return;
-  const next = () => {
-    const from = el.textContent;
-    const to = t('roles')[(i = (i + 1) % t('roles').length)];
-    let s = from;
-    const del = () => {
-      if (s.length) { s = s.slice(0, -1); el.textContent = s; roleTimer = setTimeout(del, 45); }
-      else typ(0);
-    };
-    const typ = (n) => {
-      el.textContent = to.slice(0, n);
-      if (n < to.length) roleTimer = setTimeout(() => typ(n + 1), 70);
-      else roleTimer = setTimeout(next, 2600);
-    };
-    del();
-  };
-  roleTimer = setTimeout(next, 2600);
+  $('#role').textContent = t('role');
 }
 
 /* ─────────────────────────── letras que esquivan el cursor ─────────────────────────── */

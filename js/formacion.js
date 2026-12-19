@@ -12,10 +12,12 @@ let booted = false; // la animación de arranque solo corre una vez
 let scrambleTimer = 0;
 let rot = 0; // giro acumulado de la rueda (se conserva al cambiar de idioma)
 let blinkT = 0;
+let wheelOpen = false; // la rueda arranca plegada; se recuerda al cambiar de idioma
 
 const L = {
   es: {
-    title: 'Formación y certificaciones', intro: 'Lo que estudié es mi equipo; lo que certifiqué, mi inventario. Haz clic en un objeto para ver sus detalles.',
+    title: 'Formación y certificaciones', intro: 'Estudios y certificaciones, con la ciberseguridad primero. Cada certificación enlaza a su credencial en LinkedIn.',
+    listEdu: 'estudios', listCerts: 'certificaciones', listSec: 'seguridad', wheelToggle: 'ver como inventario (rueda interactiva)',
     featured: 'destacada', char: 'personaje', equipped: 'equipado', inventory: 'inventario', details: 'detalles',
     lv: 'nv', cls: 'clase', xp: 'xp',
     main: 'estudio principal', slots: ['cabeza', 'torso', 'accesorio', 'mochila'], rar: { mythic: 'mítico ★', legend: 'legendario', epic: 'épico', rare: 'raro', common: 'común' },
@@ -33,7 +35,8 @@ const L = {
     months: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
   },
   en: {
-    title: 'Education & certifications', intro: 'What I studied is my gear; what I certified, my inventory. Click an item to see its details.',
+    title: 'Education & certifications', intro: 'Degrees and certifications, cybersecurity first. Each certification links to its credential on LinkedIn.',
+    listEdu: 'education', listCerts: 'certifications', listSec: 'security', wheelToggle: 'view as inventory (interactive wheel)',
     featured: 'featured', char: 'character', equipped: 'equipped', inventory: 'inventory', details: 'details',
     lv: 'lv', cls: 'class', xp: 'xp',
     main: 'main degree', slots: ['head', 'body', 'trinket', 'backpack'], rar: { mythic: 'mythic ★', legend: 'legendary', epic: 'epic', rare: 'rare', common: 'common' },
@@ -152,6 +155,30 @@ const SEG = 360 / ALL.length;
 const pad = (n) => String(n).padStart(2, '0');
 const stOf = (x, t) => (x.kind === 'edu' ? [t.st.edu, 'ok'] : [x.st === 'progress' ? `${t.st.progress} ${x.c.progress}%` : t.st[x.st], x.st]);
 
+
+/* ── lista en texto plano: se lee sin interactuar (la rueda queda como extra opcional) ── */
+const EDU_ORDER = ['tsu-ciberseguridad', 'ingenieria-sistemas', 'bachillerato-software', 'irsi-ciberseguridad'];
+const AREA_ORDER = ['seguridad', 'cloud', 'dev', 'gestion', 'redes'];
+const eduSorted = () => [...EDUCATION].sort((a, b) => (EDU_ORDER.indexOf(a.id) + 99) % 99 - (EDU_ORDER.indexOf(b.id) + 99) % 99);
+const certSorted = () => [...CERTS].sort((a, b) => AREA_ORDER.indexOf(a.area) - AREA_ORDER.indexOf(b.area) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || b.issued.localeCompare(a.issued));
+function plainList(t) {
+  const f = FL[ctx.lang];
+  const edu = eduSorted().map((e) => {
+    const c = e[ctx.lang];
+    const when = e.start > NOW.getFullYear() ? `${f.starts} ${e.start}` : `${e.start} — ${e.end ?? t.now}`;
+    return `<li class="fl-row"><span class="fl-name">${esc(c.title)}</span><span class="fl-meta">${esc(e.schoolFull || e.school)} · ${esc(when)} · ${esc(c.status)}</span></li>`;
+  }).join('');
+  const certs = certSorted().map((c) => {
+    const name = c.li ? `<a href="${esc(c.li)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name);
+    const tag = c.area === 'seguridad' ? ` <span class="fl-tag">${t.listSec}</span>` : '';
+    return `<li class="fl-row"><span class="fl-name">${name}${tag}</span><span class="fl-meta">${esc(c.issuer)} · ${esc(fmt(c.issued, t))}</span></li>`;
+  }).join('');
+  return `<div class="frm-list">
+      <section class="fl-col" aria-labelledby="fl-edu"><h3 class="fl-h" id="fl-edu"><span class="tx-comment">$</span> ls -l ~/${t.listEdu}</h3><ul class="fl-ul">${edu}</ul></section>
+      <section class="fl-col" aria-labelledby="fl-certs"><h3 class="fl-h" id="fl-certs"><span class="tx-comment">$</span> ls -l ~/${t.listCerts} <span class="tx-comment">(${CERTS.length})</span></h3><ul class="fl-ul">${certs}</ul></section>
+    </div>`;
+}
+
 export function mountFormation(section, { lang, motionOn, toast }) {
   ctx = { lang, motionOn, toast };
   const t = L[lang];
@@ -163,6 +190,9 @@ export function mountFormation(section, { lang, motionOn, toast }) {
       <h2 class="tx-h2" id="h-formacion">${t.title}</h2>
       <p class="frm-intro">${t.intro}</p>
     </header>
+    ${plainList(t)}
+    <details class="frm-wheel"${wheelOpen ? ' open' : ''}>
+    <summary class="frm-wheel-sum">${t.wheelToggle}</summary>
     <div class="inv-wrap">
       <div class="inv-head"><p class="frm-cmd"><span class="tx-cmd" id="invCmd">inventory --wheel</span><span class="inv-caret" aria-hidden="true"></span></p></div>
       <div class="inv-win">
@@ -186,8 +216,10 @@ export function mountFormation(section, { lang, motionOn, toast }) {
         </div>
       </div>
     </div>
+    </details>
   </div>`;
   hist.length = 0;
+  section.querySelector('.frm-wheel').addEventListener('toggle', (e) => { wheelOpen = e.target.open; });
   drawSprite(section.querySelector('.wh-tux'), LOOK_UP);
   select(selId, { fx: false });
 
@@ -330,6 +362,8 @@ export function openInventory(id, { scroll = true } = {}) {
   if (id) {
     const x = ALL.find((y) => y.id === id || y.id.startsWith(id));
     if (!x) return false;
+    const w = sec?.querySelector('.frm-wheel');
+    if (w) { w.open = true; wheelOpen = true; }
     select(x.id);
   }
   if (scroll) sec?.scrollIntoView({ behavior: ctx.motionOn() ? 'smooth' : 'auto' });
