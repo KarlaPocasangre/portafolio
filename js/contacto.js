@@ -44,7 +44,6 @@ const L = {
 };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-// Enlace a Discord: pon aquí la URL de tu perfil o invitación (p. ej. https://discord.com/users/TU_ID)
 // Web3Forms (https://web3forms.com): el formulario envía los mensajes a tu correo.
 // La clave es pública por diseño: solo sirve para enviar a tu correo.
 const WEB3FORMS_KEY = 'c8a7ab91-0f75-45a9-ace1-d8d862b80f1e';
