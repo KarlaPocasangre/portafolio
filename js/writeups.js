@@ -29,6 +29,9 @@ const minutes = (p) => Math.max(1, Math.round(words(p[ctx.lang]) / 200));
 const size = (p) => `${(new Blob([p.es.body.map(plain).join('\n')]).size / 1024).toFixed(1)}K`;
 const toc = (x) => x.body.filter((b) => b[0] === 'h').map((b) => b[1]);
 let reader = null, readerBack = null;
+// historial: abrir el lector agrega una entrada, así el botón «atrás» del teléfono lo cierra en vez de salir del sitio
+let pushed = false;
+const urlWith = (k, v) => { const u = new URL(location.href); u.searchParams.set(k, v); return u; };
 // enlace directo: ?writeup=slug en la URL mientras el modal está abierto
 const setParam = (k, v) => { const u = new URL(location.href); if (v) u.searchParams.set(k, v); else u.searchParams.delete(k); history.replaceState(null, '', u); };
 // se copia la página estática del writeup (scripts/gen-writeups.mjs): tiene su propia vista previa al compartir y Google la indexa
@@ -166,14 +169,16 @@ function blocks(x) {
     return `<p>${md(b[1])}</p>`;
   }).join('');
 }
-export function openReader(slug) {
+export function openReader(slug, { fromHistory = false } = {}) {
   const p = POSTS.find((x) => x.slug === slug);
   if (!p) return;
+  const wasOpen = !!reader;
   const t = L[ctx.lang], x = p[ctx.lang];
   readerBack = document.activeElement;
   reader?.remove();
   reader = document.createElement('div');
   reader.className = 'wr-layer';
+  reader.dataset.slug = p.slug;
   reader.innerHTML = `<div class="wr-scrim" data-wr-close></div>
     <article class="wr" role="dialog" aria-modal="true" aria-labelledby="wrT">
       <div class="wr-bar"><span class="wr-file">less ~/writeups/${p.dir}/<b>${p.slug}.md</b></span><span class="wr-acts"><button type="button" class="wr-x" data-wr-copy>${t.copy}</button><button type="button" class="wr-x" data-wr-close aria-label="${t.close}">${t.back}</button></span></div>
@@ -193,7 +198,9 @@ export function openReader(slug) {
   const pct = () => { const m = box.scrollHeight - box.clientHeight; reader.querySelector('#wrPct').textContent = `${m > 0 ? Math.round((box.scrollTop / m) * 100) : 100}%`; };
   box.addEventListener('scroll', pct); pct();
   reader.addEventListener('click', (e) => { if (e.target.closest('[data-wr-copy]')) return copyLink(t.copied, p.slug); if (e.target.closest('[data-wr-close]')) closeReader(); });
-  setParam('writeup', p.slug);
+  if (fromHistory) pushed = true;
+  else if (!wasOpen) { history.pushState({ kp: 'writeup' }, '', urlWith('writeup', p.slug)); pushed = true; }
+  else setParam('writeup', p.slug);
   addEventListener('keydown', readerKey, true);
   box.focus();
 }
@@ -214,11 +221,20 @@ function readerKey(e) {
     f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
   }
 }
-function closeReader() {
+function closeReader({ fromHistory = false } = {}) {
   if (!reader) return;
   removeEventListener('keydown', readerKey, true);
   reader.remove(); reader = null;
-  setParam('writeup', null);
+  if (fromHistory) pushed = false;
+  else if (pushed) { pushed = false; history.back(); } // vuelve a la entrada sin ?writeup
+  else setParam('writeup', null);
   document.documentElement.classList.remove('pj-lock');
   readerBack?.focus({ preventScroll: true });
 }
+
+// «atrás» / «adelante» del navegador o del teléfono
+addEventListener('popstate', () => {
+  const slug = new URLSearchParams(location.search).get('writeup');
+  if (!slug && reader) closeReader({ fromHistory: true });
+  else if (slug && ctx && reader?.dataset.slug !== slug) openReader(slug, { fromHistory: true });
+});

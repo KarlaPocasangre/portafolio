@@ -12,7 +12,8 @@ let ctx = null, list = [], cur = -1, tab = 0, back = null, layer = null;
 // enlace directo: ?proyecto=slug en la URL mientras el modal está abierto
 const setParam = (k, v) => { const u = new URL(location.href); if (v) u.searchParams.set(k, v); else u.searchParams.delete(k); history.replaceState(null, '', u); };
 const copyLink = (ok) => navigator.clipboard?.writeText(location.href).then(() => ctx.toast?.(ok), () => {});
-let shots = [], zoom = -1; // capturas del proyecto abierto y la que se ve en grande (-1: ninguna)
+let shots = [], zoom = -1;
+let pushed = false; // ver writeups.js: «atrás» cierra el detalle en vez de salir del sitio // capturas del proyecto abierto y la que se ve en grande (-1: ninguna)
 const pick = (es, en) => (ctx.lang === 'es' ? es : en);
 const get = (tbl, slug) => tbl[slug]?.(pick);
 
@@ -149,9 +150,11 @@ function onClick(e) {
 function step(d) { const n = cur + d; if (n < 0 || n >= list.length) return; cur = n; tab = 0; paint('[data-go="' + d + '"]:not([disabled])'); }
 
 /** Abre el detalle de `slug`. `projects` es la lista visible (respeta el filtro) para ←/→. */
-export function openDetail(slug, projects, c, from) {
+export function openDetail(slug, projects, c, from, { fromHistory = false } = {}) {
   ctx = c; list = projects; cur = Math.max(0, list.findIndex((p) => p.slug === slug)); tab = 0; back = from ?? document.activeElement;
   if (!layer) {
+    if (fromHistory) pushed = true;
+    else { const u = new URL(location.href); u.searchParams.set('proyecto', slug); history.pushState({ kp: 'proyecto' }, '', u); pushed = true; }
     layer = document.createElement('div');
     layer.className = 'dt-layer pj-pop';
     layer.addEventListener('click', onClick);
@@ -161,13 +164,22 @@ export function openDetail(slug, projects, c, from) {
   }
   paint();
 }
-function closeDetail() {
+function closeDetail({ fromHistory = false } = {}) {
   if (!layer) return;
   zoom = -1;
   removeEventListener('keydown', onKey, true);
   layer.remove(); layer = null;
-  setParam('proyecto', null);
+  if (fromHistory) pushed = false;
+  else if (pushed) { pushed = false; history.back(); } // vuelve a la entrada sin ?proyecto
+  else setParam('proyecto', null);
   document.documentElement.classList.remove('pj-lock');
   const p = list[cur];
   (document.querySelector(`[data-detail="${p?.slug}"]`) ?? back)?.focus({ preventScroll: false });
 }
+
+// «atrás» / «adelante» del navegador o del teléfono
+addEventListener('popstate', () => {
+  const slug = new URLSearchParams(location.search).get('proyecto');
+  if (!slug && layer) closeDetail({ fromHistory: true });
+  else if (slug && !layer && ctx && list.some((p) => p.slug === slug)) openDetail(slug, list, ctx, null, { fromHistory: true });
+});

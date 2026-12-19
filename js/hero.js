@@ -579,6 +579,12 @@ decrypt($('#asciiName'), NAME);
 /* enlaces directos: ?writeup=<slug> o ?proyecto=<slug> abren su ventana al cargar */
 {
   const q = new URLSearchParams(location.search);
-  if (q.get('writeup') && postSlugs().includes(q.get('writeup'))) openReader(q.get('writeup'));
-  else if (q.get('proyecto')) openProject(q.get('proyecto'));
+  const wr = q.get('writeup'), pj = q.get('proyecto');
+  if (wr || pj) {
+    // la entrada base queda sin el parámetro y la ventana se abre encima: «atrás» la cierra y deja ver el portafolio
+    const u = new URL(location.href); u.searchParams.delete('writeup'); u.searchParams.delete('proyecto');
+    history.replaceState(null, '', u);
+  }
+  if (wr && postSlugs().includes(wr)) openReader(wr);
+  else if (pj) openProject(pj);
 }
