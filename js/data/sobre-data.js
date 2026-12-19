@@ -15,7 +15,7 @@ export const ABOUT = {
     config: [
       ['ubicacion', '"Sonsonate, El Salvador"'],
       ['zona_horaria', '"UTC−6"'],
-      ['idiomas', '["español", "inglés básico"]'],
+      ['idiomas', '["español (nativo)", "inglés técnico de lectura y escritura; conversación en progreso"]'],
       ['ahora_mismo', '"aprendiendo Ubuntu Server"'],
       ['busco', '"full-stack con enfoque en seguridad (AppSec) · remoto"'],
       ['voluntariado', '"socorrista · Cruz Roja Salvadoreña"'],
@@ -31,7 +31,7 @@ export const ABOUT = {
     config: [
       ['location', '"Sonsonate, El Salvador"'],
       ['timezone', '"UTC−6"'],
-      ['languages', '["Spanish", "basic English"]'],
+      ['languages', '["Spanish (native)", "technical English for reading and writing; conversation in progress"]'],
       ['right_now', '"learning Ubuntu Server"'],
       ['looking_for', '"full-stack with a security focus (AppSec) · remote"'],
       ['volunteering', '"first aider · Salvadoran Red Cross"'],
