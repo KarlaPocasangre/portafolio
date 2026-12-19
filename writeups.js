@@ -37,7 +37,7 @@ export function mountWriteups(section, { lang, motionOn, toast }) {
   section.className = 'wu';
   section.innerHTML = `<div class="wu-in">
     <header class="tx-sec-head">
-      <span class="tx-eyebrow"><span class="num">06 ──</span> ~/writeups</span>
+      <span class="tx-eyebrow"><span class="num">07 ──</span> ~/writeups</span>
       <h2 class="tx-h2" id="h-writeups">${t.title}</h2>
       <p class="wu-intro">${t.intro}</p>
     </header>

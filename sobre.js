@@ -43,7 +43,7 @@ export function mountAbout(section, { lang, motionOn, cvUrl, cvFile, go }) {
   section.className = 'abt';
   section.innerHTML = `<div class="abt-in">
     <header class="tx-sec-head">
-      <span class="tx-eyebrow"><span class="num">07 ──</span> ~/${lang === 'en' ? 'about' : 'sobre-mi'}</span>
+      <span class="tx-eyebrow"><span class="num">06 ──</span> ~/${lang === 'en' ? 'about' : 'sobre-mi'}</span>
       <h2 class="tx-h2" id="h-sobre-mi">${t.title}</h2>
     </header>
     <div class="abt-body">

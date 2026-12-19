@@ -28,8 +28,8 @@ const SECTIONS = [
   { id: 'stack', key: 's', icon: 'layers', es: 'Stack', en: 'Stack', cmd: 'cat stack.yml', c: 'teal' },
   { id: 'formacion', key: 'f', icon: 'grad', es: 'Formación', en: 'Education', cmd: 'inventory --wheel', c: 'magenta' },
   { id: 'premios', key: 'r', icon: 'award', es: 'Reconocimientos', en: 'Awards', cmd: 'journalctl -b ~/premios', cmdEn: 'journalctl -b ~/awards', c: 'yellow' },
-  { id: 'writeups', key: 'w', icon: 'pen', es: 'Writeups', en: 'Writeups', cmd: 'ls ~/writeups | head -3', c: 'magenta' },
   { id: 'sobre-mi', key: 'a', icon: 'user', es: 'Sobre mí', en: 'About', cmd: 'finger karla', c: 'cyan' },
+  { id: 'writeups', key: 'w', icon: 'pen', es: 'Writeups', en: 'Writeups', cmd: 'ls ~/writeups | head -3', c: 'magenta' },
   { id: 'contacto', key: 'c', icon: 'mail', es: 'Escríbeme', en: 'Contact', cmd: 'mail karla', c: 'pink' },
 ];
 
