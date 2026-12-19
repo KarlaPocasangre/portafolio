@@ -41,6 +41,9 @@ Luego abre `http://localhost:5173`.
 
 - **Textos y datos:** los archivos de `js/data/`.
 - **Writeups:** después de editar `js/data/writeups-data.js`, corre `node scripts/gen-writeups.mjs`. Regenera las páginas estáticas de cada writeup (`writeups/<slug>/` y `en/writeups/<slug>/`, para compartir e indexar), `rss.xml`, `en/rss.xml`, `sitemap.xml` y `robots.txt`.
+- **Cabeceras de seguridad:** están en `vercel.json`. La CSP permite los dos `<script>` en línea de `index.html` (tema y `importmap`) por su hash: si editas cualquiera de los dos, recalcula los hashes y reemplázalos en `script-src`, o el navegador los bloqueará. Para recalcularlos:
+  `python3 -c "import re,hashlib,base64;[print(\"'sha256-\"+base64.b64encode(hashlib.sha256(m.encode()).digest()).decode()+\"'\") for m in re.findall(r'<script(?![^>]*src=)[^>]*>(.*?)</script>',open('index.html',encoding='utf-8').read(),re.S)]"`
+  Si agregas imágenes, fuentes o APIs de otro dominio, añade ese dominio a la directiva que corresponda (`img-src`, `font-src`, `connect-src`).
 - **CV:** edita `cv/src/cv-es.tex` o `cv/src/cv-en.tex`, compílalo con `pdflatex` y copia el PDF a `cv/es/` o `cv/en/` con el nombre `KarlaEstefanyHernandezPocasangre2026.pdf`.
 
 ## Contacto
