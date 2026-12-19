@@ -207,7 +207,12 @@ function readerKey(e) {
   else if (k === 'k') { e.preventDefault(); box.scrollBy(0, -40); }
   else if (k === 'g') { e.preventDefault(); box.scrollTo(0, 0); }
   else if (k === 'G') { e.preventDefault(); box.scrollTo(0, box.scrollHeight); }
-  else if (k === 'Tab') { e.preventDefault(); const f = [box, reader.querySelector('[data-wr-close]')]; (document.activeElement === f[0] ? f[1] : f[0]).focus(); }
+  else if (k === 'Tab') { // el foco recorre texto → copiar enlace → volver, sin salir del lector
+    e.preventDefault();
+    const f = [box, reader.querySelector('button[data-wr-copy]'), reader.querySelector('button[data-wr-close]')];
+    const i = f.indexOf(document.activeElement);
+    f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+  }
 }
 function closeReader() {
   if (!reader) return;

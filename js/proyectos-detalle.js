@@ -87,7 +87,8 @@ function paint(focusSel) {
       <div class="dt-pop-f"><span>${TYPE[ctx.lang][p.type]} · ${p.year} · ${t.hint}</span><div class="dt-pn"><button type="button" data-go="-1" ${cur === 0 ? 'disabled' : ''}>${t.prev}</button><span>${cur + 1}/${list.length}</span><button type="button" data-go="1" ${cur === list.length - 1 ? 'disabled' : ''}>${t.next}</button></div></div>
     </div>`;
   setParam('proyecto', p.slug);
-  (layer.querySelector(focusSel) ?? layer.querySelector('[data-close]')).focus();
+  // el fondo (.dt-scrim) también lleva data-close pero no recibe foco: se apunta al botón
+  (layer.querySelector(focusSel) ?? layer.querySelector('button[data-close]')).focus();
 }
 
 /* visor de capturas: se pinta encima del popup; Esc o «volver» regresa al proyecto */
