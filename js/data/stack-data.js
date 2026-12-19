@@ -47,13 +47,8 @@ export const STACK = [
   { name: 'Vercel', mono: 'Vc', cat: 'devops', level: 3, since: 2025, projects: 2 },
   { name: 'Railway', mono: 'Rw', cat: 'devops', level: 2, since: 2026, projects: 1 },
   { name: 'Linux', mono: 'Lx', cat: 'devops', level: 2, since: 2022, projects: 5 },
-  { name: 'AWS', mono: 'Aw', cat: 'devops', level: 1, since: 2026, projects: 0 },
   // seguridad
-  { name: 'Defensa de redes', mono: 'Df', cat: 'seguridad', level: 2, since: 2024, projects: 1 },
-  { name: 'Gestión de riesgos', mono: 'GR', cat: 'seguridad', level: 2, since: 2024, projects: 1 },
-  { name: 'Análisis de vulnerabilidades', mono: 'AV', cat: 'seguridad', level: 2, since: 2024, projects: 1 },
   { name: 'Packet Tracer', mono: 'PT', cat: 'seguridad', level: 2, since: 2024, projects: 1 },
-  { name: 'Seguridad de terminales', mono: 'ST', cat: 'seguridad', level: 1, since: 2026, projects: 0 },
   // herramientas
   { name: 'Vitest', mono: 'Vt', cat: 'herramientas', level: 2, since: 2026, projects: 1 },
   { name: 'Playwright', mono: 'Pw', cat: 'herramientas', level: 2, since: 2026, projects: 1 },
