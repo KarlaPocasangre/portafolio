@@ -208,13 +208,6 @@ html[lang="es"] .tx-lang b[data-l="es"], html[lang="en"] .tx-lang b[data-l="en"]
 .tx-wk-foot { margin-top: var(--space-3); text-align: center; color: var(--fg-muted); }
 
 /* ── arranque ── */
-.boot { position: fixed; inset: 0; z-index: 80; display: grid; align-content: center; justify-items: start; padding: 10vh 10vw; background: var(--bg); }
-.boot[hidden] { display: none; }
-.boot-log { font: 400 calc(14px * var(--fs))/calc(24px * var(--fs)) var(--font-mono); color: var(--fg); white-space: pre-wrap; }
-.boot-log .ok { color: var(--green); }
-.boot-log .tux { color: var(--blue); }
-.boot-skip { position: fixed; right: var(--space-6); bottom: var(--space-6); }
-.boot.out { opacity: 0; transition: opacity .35s; }
 
 /* ── movimiento apagado ── */
 [data-motion="off"] .tx-caret, [data-motion="off"] .zzz span { animation: none; opacity: 1; }

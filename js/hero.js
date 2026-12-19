@@ -35,7 +35,7 @@ const SECTIONS = [
 
 const T = {
   es: {
-    skip: 'Saltar', motion: 'animaciones',
+    motion: 'animaciones',
     motionTip: ['Animaciones activadas: clic para pausarlas (Tux, cursor, transiciones). Útil si te marean o el equipo va lento.', 'Animaciones pausadas: clic para activarlas de nuevo.'], commands: 'comandos', rolePrefix: 'rol --actual',
     hello: 'Construyo aplicaciones web de punta a punta (React, Node.js y PostgreSQL) y las diseño pensando en la seguridad desde el inicio.',
     ph: 'Escribe un comando (prueba «ayuda»)…',
@@ -44,7 +44,7 @@ const T = {
     awake: 'estado: despierta', asleep: 'estado: durmiendo',
   },
   en: {
-    skip: 'Skip', motion: 'animations',
+    motion: 'animations',
     motionTip: ['Animations on: click to pause them (Tux, cursor, transitions). Handy if motion bothers you or your device is slow.', 'Animations paused: click to turn them back on.'], commands: 'commands', rolePrefix: 'role --current',
     hello: 'I build web applications end to end (React, Node.js and PostgreSQL) and design them with security in mind from day one.',
     ph: 'Type a command (try “help”)…',
@@ -544,7 +544,7 @@ $('.tx-titlebar').addEventListener('click', (e) => {
 let lastG = 0;
 addEventListener('keydown', (e) => {
   const typing = e.target.closest?.('input, textarea, [contenteditable]');
-  if (e.key === 'Escape') { if (!$('#boot').hidden) return endBoot(); closeWK(); return; }
+  if (e.key === 'Escape') { closeWK(); return; }
   if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
   const wkOpen = !$('#wkBackdrop').hidden;
   const k = e.key;
@@ -560,39 +560,6 @@ addEventListener('keydown', (e) => {
   if (k === 'g') { if (performance.now() - lastG < 500) go('inicio'); lastG = performance.now(); }
   if (k === 'G') go(SECTIONS.at(-1).id);
 });
-
-/* ─────────────────────────── arranque ─────────────────────────── */
-let bootTimer;
-function endBoot() {
-  clearTimeout(bootTimer);
-  const b = $('#boot');
-  if (b.hidden) return;
-  b.classList.add('out');
-  setTimeout(() => { b.hidden = true; b.classList.remove('out'); }, 350);
-  try { sessionStorage.setItem('kp-booted', '1'); } catch {}
-  decrypt($('#asciiName'), NAME);
-}
-function boot() {
-  let seen = false;
-  try { seen = sessionStorage.getItem('kp-booted') === '1'; } catch {}
-  if (seen || !motionOn()) { decrypt($('#asciiName'), NAME); return; }
-  const lines = [
-    '<span class="tux">tux-boot</span> 1.0 · karlapocasangre@portafolio',
-    '[ <span class="ok">OK</span> ] Montando /proyectos',
-    '[ <span class="ok">OK</span> ] Cargando tema tokyonight-moon',
-    '[ <span class="ok">OK</span> ] Iniciando tux.service',
-    '[ <span class="ok">OK</span> ] Abriendo terminal…',
-  ];
-  const b = $('#boot');
-  b.hidden = false;
-  let i = 0;
-  const step = () => {
-    $('#bootLog').innerHTML = lines.slice(0, ++i).join('\n');
-    bootTimer = setTimeout(i < lines.length ? step : endBoot, i < lines.length ? 230 : 380);
-  };
-  step();
-}
-$('#bootSkip').addEventListener('click', endBoot);
 
 /* ─────────────────────────── letras que esquivan y puntero aleatorio ─────────────────────────── */
 const hero = $('.hero');
@@ -616,4 +583,4 @@ if (hasWebGL()) {
 /* ─────────────────────────── inicio ─────────────────────────── */
 applyLang();
 updatePct();
-boot();
+decrypt($('#asciiName'), NAME);
