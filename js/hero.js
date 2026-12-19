@@ -257,6 +257,9 @@ $('#motionBtn').setAttribute('aria-pressed', String(motionOn()));
 let lastFocus = null;
 function openWK() {
   lastFocus = document.activeElement;
+  // quien abre la ayuda de atajos quiere verlos: desde ahí se muestran también en las secciones
+  root.dataset.keys = 'on';
+  try { localStorage.setItem('kp-keys', 'on'); } catch {}
   $('#wkBackdrop').hidden = false;
   $('#wkGrid button')?.focus();
 }

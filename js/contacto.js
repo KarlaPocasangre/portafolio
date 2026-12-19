@@ -14,7 +14,7 @@ const L = {
       help: 'dentro del panel, o tras <kbd>\\</kbd> en cualquier parte',
     },
     svAt: (h) => `${h} en Sonsonate`, up: 'despierta', down: 'durmiendo',
-    avail: '¿quieres amigar?', dcSub: 'código, arte o música', dcGo: 'copiar usuario', dcCopied: (u) => `Usuario «${u}» copiado: búscame en Discord › Agregar amigo.`, reply: 'suelo responder en menos de 48 h',
+    formNote: 'Es un formulario normal: escribe tu nombre, tu correo y el mensaje, y pulsa Enviar.', reply: 'suelo responder en menos de 48 h',
     now: (h) => `en Sonsonate son las ${h}`, awake: 'probablemente estoy despierta', asleep: 'seguro estoy dormida (Tux también)',
     http: { win: 'httpie — POST /api/contacto', path: '/api/contacto', keys: { name: 'nombre', email: 'correo', topic: 'asunto', body: 'mensaje' }, enumv: { trabajo: 'trabajo', freelance: 'freelance', colaborar: 'colaborar', hola: 'hola' }, send: '▶ Enviar', res: 'Respuesta', idle: '// pulsa ▶ Enviar o ctrl + enter', sending: '// enviando…', errs: 'errores', reply: 'respuesta', thanks: (n) => `¡Gracias, ${n}! Te respondo pronto.`, fail: 'No se pudo enviar. Prueba de nuevo o escríbeme al correo.', net: 'sin conexión con el servidor', mailSubj: (n, tp) => `Portafolio · ${tp} · ${n}` },
     win: 'neomutt — nuevo mensaje', from: 'De', mailF: 'Correo', to: 'Para', subject: 'Asunto', body: 'Mensaje',
@@ -32,7 +32,7 @@ const L = {
       help: 'inside the panel, or after <kbd>\\</kbd> anywhere',
     },
     svAt: (h) => `${h} in Sonsonate`, up: 'awake', down: 'asleep',
-    avail: 'want to be friends?', dcSub: 'code, art or music', dcGo: 'copy username', dcCopied: (u) => `Username “${u}” copied: find me in Discord › Add Friend.`, reply: 'I usually reply within 48 h',
+    formNote: "It's a regular form: type your name, your email and the message, then press Send.", reply: 'I usually reply within 48 h',
     now: (h) => `it is ${h} in Sonsonate`, awake: "I'm probably awake", asleep: "I'm surely asleep (so is Tux)",
     http: { win: 'httpie — POST /api/contact', path: '/api/contact', keys: { name: 'name', email: 'email', topic: 'subject', body: 'message' }, enumv: { trabajo: 'job', freelance: 'freelance', colaborar: 'collab', hola: 'hi' }, send: '▶ Send', res: 'Response', idle: '// press ▶ Send or ctrl + enter', sending: '// sending…', errs: 'errors', reply: 'reply', thanks: (n) => `Thanks, ${n}! I'll get back to you soon.`, fail: 'Could not send it. Try again or email me.', net: 'could not reach the server', mailSubj: (n, tp) => `Portfolio · ${tp} · ${n}` },
     win: 'neomutt — new message', from: 'From', mailF: 'Email', to: 'To', subject: 'Subject', body: 'Message',
@@ -49,9 +49,6 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 // La clave es pública por diseño: solo sirve para enviar a tu correo.
 const WEB3FORMS_KEY = 'c8a7ab91-0f75-45a9-ace1-d8d862b80f1e';
 
-const DISCORD = 'haruse8818'; // usuario de Discord (se copia al portapapeles: Discord no tiene enlace público por usuario)
-// logo de Discord (Simple Icons)
-const DC_PATH = 'M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.211.375-.445.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.1.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z';
 
 export function mountContact(section, { lang, motionOn, toast }) {
   ctx = { lang, motionOn, toast };
@@ -81,11 +78,6 @@ export function mountContact(section, { lang, motionOn, toast }) {
           <p class="wkp-help">${t.wk.help}</p>
         </div>
         <p class="wkp-status">
-          <button type="button" class="seg dc" data-dc aria-label="${t.avail} Discord: ${DISCORD}. ${t.dcGo}">
-            <span class="dc-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="${DC_PATH}"/></svg></span>
-            <span class="dc-txt"><b>${t.avail}</b><small><span class="tx-comment">@</span>${DISCORD} <span class="dc-sep">·</span> ${t.dcSub}</small></span>
-            <span class="dc-go">${t.dcGo} <span aria-hidden="true">⧉</span></span>
-          </button>
           <span class="seg">${t.reply}</span>
           <span class="seg" id="ctcClock"></span>
         </p>
@@ -93,6 +85,7 @@ export function mountContact(section, { lang, motionOn, toast }) {
 
       <form class="mutt http" id="mailForm" novalidate>
         <div class="mutt-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="mutt-title">${t.http.win}</span></div>
+        <p class="ht-note">${t.formNote}</p>
         <p class="ht-req"><span class="ht-m">POST</span><span class="ht-u">https://karlapocasangre.dev${t.http.path}</span><button type="submit" class="ht-send" id="mailSend">${t.http.send}</button></p>
         <div class="ht-body">
           <p class="ht-h"><span class="k">Content-Type</span>: application/json</p>
@@ -140,10 +133,6 @@ export function mountContact(section, { lang, motionOn, toast }) {
   });
   form.addEventListener('submit', (e) => { e.preventDefault(); send(form); });
 
-  section.querySelector('[data-dc]')?.addEventListener('click', async () => {
-    const msg = L[ctx.lang].dcCopied(DISCORD);
-    try { await navigator.clipboard.writeText(DISCORD); ctx.toast(msg); } catch { ctx.toast(`Discord: ${DISCORD}`); }
-  });
   section.querySelector('#wkPanel').addEventListener('click', (e) => {
     const a = e.target.closest('[data-wk]');
     if (!a) return;

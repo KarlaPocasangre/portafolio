@@ -32,6 +32,7 @@
       try {
         var t = localStorage.getItem('kp-theme');
         if (t === 'light') document.documentElement.dataset.theme = 'light';
+        if (localStorage.getItem('kp-keys') === 'on') document.documentElement.dataset.keys = 'on';
         var m = localStorage.getItem('kp-motion');
         if (m === 'off' || (m === null && matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.dataset.motion = 'off';
       } catch (e) {}

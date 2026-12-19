@@ -82,17 +82,9 @@ export function mountAwards(section, { lang, motionOn, openProjects }) {
     });
   }
 
-  // sin animación (movimiento apagado o navegador sin IntersectionObserver) la pantalla ya sale cargada
-  if (!motionOn() || !('IntersectionObserver' in window)) played = true;
+  // la pantalla sale ya cargada: el contenido se lee sin esperar. El arranque animado queda para «repetir el arranque» (r).
+  played = true;
   render();
-  if (played || verbose) { played = true; return; }
-  // el arranque empieza cuando la pantalla entra a la vista
-  const io = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return;
-    io.disconnect();
-    run();
-  }, { threshold: 0.35 });
-  io.observe(section.querySelector('#awdScreen'));
 }
 
 function render() {

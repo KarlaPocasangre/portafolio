@@ -245,20 +245,6 @@ html:not([data-motion="off"]) .wkp-list li { animation: wkp-in .3s var(--ease) b
   .ht-u { font-size: calc(11.5px * var(--fs)); }
   .ht-res { padding: 10px; }
 }
-/* tarjeta de Discord dentro del estado */
-.wkp-status .seg.dc { grid-column: 1 / -1; width: 100%; border: 0; text-align: left; cursor: pointer; font: inherit; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 12px; border-right: 0; border-bottom: 1px solid var(--line); color: var(--fg); text-decoration: none; background: color-mix(in srgb, #5865f2 7%, transparent); transition: background .2s; }
-.wkp-status .seg.dc:hover { background: color-mix(in srgb, #5865f2 14%, transparent); }
-.wkp-status .seg.dc:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
-.dc-logo { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: color-mix(in srgb, #5865f2 78%, var(--bg)); color: #fff; }
-.dc-logo svg { width: 20px; height: 20px; }
-.dc-txt { display: grid; min-width: 0; gap: 1px; }
-.dc-txt b { font: 600 calc(13px * var(--fs))/1.35 var(--font-mono); color: var(--fg); }
-.dc-txt small { font: 400 calc(11.5px * var(--fs))/1.4 var(--font-mono); color: var(--fg-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.dc-sep { color: var(--comment); }
-.dc-go { padding: 4px 10px; border: 1px solid color-mix(in srgb, #8b95f7 55%, transparent); border-radius: 6px; color: #9aa3fa; font: 600 calc(11.5px * var(--fs))/1.4 var(--font-mono); white-space: nowrap; transition: background .2s, color .2s; }
-.wkp-status .seg.dc:hover .dc-go { background: color-mix(in srgb, #5865f2 80%, var(--bg)); border-color: transparent; color: #fff; }
-:root[data-theme="light"] .dc-go { color: #4752c4; border-color: color-mix(in srgb, #5865f2 45%, transparent); }
-@media (max-width: 400px) { .wkp-status .seg.dc { grid-template-columns: auto minmax(0, 1fr); } .dc-go { grid-column: 1 / -1; justify-self: start; } }
 
 /* El formulario nunca más ancho que la pantalla: la columna de la rejilla puede encogerse
    y la lista de asuntos se parte en varias líneas. Sin esto, en móvil el contenido medía más
@@ -266,3 +252,5 @@ html:not([data-motion="off"]) .wkp-list li { animation: wkp-in .3s var(--ease) b
 .mutt { grid-template-columns: minmax(0, 1fr); }
 .ht-json .kv > * { min-width: 0; }
 .ht-enum { flex: 1 1 0; min-width: 0; }
+
+.ht-note { margin: 0; padding: 10px 14px; border-bottom: 1px solid var(--line); font: 400 calc(14px * var(--fs))/calc(21px * var(--fs)) var(--font-sans); color: var(--fg-muted); }
