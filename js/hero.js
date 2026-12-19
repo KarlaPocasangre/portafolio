@@ -253,7 +253,6 @@ function applyLang() {
   buildHello();
   chars = [];
   renderNav();
-  tick();
   startRoles();
   syncLabels();
   if ($('#winPath')) setActive(activeId); // la ruta de la ventana también cambia de idioma
@@ -266,8 +265,7 @@ function syncLabels() {
   $('#statusLang').textContent = lang;
   $('#statusTheme').textContent = t('theme')[root.dataset.theme === 'light' ? 1 : 0];
   const light = root.dataset.theme === 'light';
-  $('#themeBtn').setAttribute('aria-checked', String(light));
-  $('#themeBtn').setAttribute('aria-label', lang === 'es' ? 'Luz (tema claro)' : 'Lights (light theme)');
+  $('#themeBtn').setAttribute('aria-label', lang === 'es' ? `Cambiar a tema ${light ? 'oscuro' : 'claro'}` : `Switch to ${light ? 'dark' : 'light'} theme`);
   $('#motionTip').textContent = t('motionTip')[motionOn() ? 0 : 1];
 }
 $('#themeBtn').addEventListener('click', toggleTheme);
@@ -564,14 +562,6 @@ addEventListener('keydown', (e) => {
   if (k === 'g') { if (performance.now() - lastG < 500) go('inicio'); lastG = performance.now(); }
   if (k === 'G') go(SECTIONS.at(-1).id);
 });
-
-/* ─────────────────────────── reloj ─────────────────────────── */
-function tick() {
-  $('#clock').textContent = new Intl.DateTimeFormat('es-SV', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/El_Salvador' }).format(new Date());
-  $('#clockDate').textContent = new Intl.DateTimeFormat(lang === 'es' ? 'es' : 'en', { day: '2-digit', month: 'short', timeZone: 'America/El_Salvador' }).format(new Date()).replace('.', '');
-}
-tick();
-setInterval(tick, 15000);
 
 /* ─────────────────────────── arranque ─────────────────────────── */
 let bootTimer;

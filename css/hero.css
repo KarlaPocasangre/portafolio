@@ -73,7 +73,6 @@ button { font: inherit; color: inherit; }
 .tx-lang { height: 30px; padding: 0 6px; border: 0; background: none; color: var(--comment); cursor: pointer; }
 .tx-lang b { font-weight: 600; }
 html[lang="es"] .tx-lang b[data-l="es"], html[lang="en"] .tx-lang b[data-l="en"] { color: var(--fg); }
-.clock { color: var(--fg); font-variant-numeric: tabular-nums; }
 
 /* ── hero ── */
 .hero { position: relative; padding: var(--space-8) var(--space-6) var(--space-12); background-image: radial-gradient(var(--line) 1.2px, transparent 1.3px); background-size: 24px 24px; background-position: 12px 12px; }
@@ -232,7 +231,7 @@ html[lang="es"] .tx-lang b[data-l="es"], html[lang="en"] .tx-lang b[data-l="en"]
 @media (max-width: 960px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .stage { height: 300px; min-height: 0; }
-  .tx-ws, #motionBtn .mlbl, .clock { display: none; }
+  .tx-ws, #motionBtn .mlbl { display: none; }
   .tx-dash { grid-template-columns: minmax(0, 1fr); }
   .tx-dash a { min-height: 46px; }
 }
@@ -271,22 +270,6 @@ html[lang="es"] .tx-lang b[data-l="es"], html[lang="en"] .tx-lang b[data-l="en"]
 .tx-ws:hover a:focus-visible:not(:hover)::after, .tx-ws:hover a:focus-visible:not(:hover)::before { opacity: 0; visibility: hidden; transition: none; }
 
 /* interruptor de tema retro: OFF = oscuro, ON = claro (luz encendida). Palanca deslizante con LED. */
-.tx-switch { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px 0 9px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--fg-muted); font: 700 calc(9.5px * var(--fs))/1 var(--font-mono); letter-spacing: .08em; cursor: pointer; box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 6%, transparent), inset 0 -2px 0 rgba(0, 0, 0, .25); }
-.tx-switch:hover { border-color: var(--border); color: var(--fg); }
-.tx-switch:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-.sw-lbl { transition: color .2s; }
-.tx-switch[aria-checked="false"] .sw-lbl.off { color: var(--fg); }
-.tx-switch[aria-checked="true"] .sw-lbl.on { color: var(--fg); }
-.sw-track { position: relative; width: 34px; height: 16px; border-radius: 3px; background: repeating-linear-gradient(90deg, #11121a 0 2px, #191a26 2px 4px); border: 1px solid #0b0c12; box-shadow: inset 0 2px 3px rgba(0, 0, 0, .6); }
-.sw-knob { position: absolute; top: 1px; left: 1px; width: 15px; height: 12px; border-radius: 2px; background: linear-gradient(#d9dbe6, #9aa0b8); border: 1px solid #5b6079; box-shadow: 0 1px 0 rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .7); transition: transform .18s cubic-bezier(.3, 1.4, .5, 1); }
-.sw-knob::before { content: ''; position: absolute; inset: 3px 6px; border-left: 1px solid #6b7089; border-right: 1px solid #6b7089; }
-.tx-switch[aria-checked="true"] .sw-knob { transform: translateX(16px); }
-.sw-led { width: 6px; height: 6px; border-radius: 50%; background: #3a2f22; box-shadow: inset 0 1px 1px rgba(0, 0, 0, .6); transition: background .2s, box-shadow .2s; }
-.tx-switch[aria-checked="true"] .sw-led { background: #ffc777; box-shadow: 0 0 6px #ffc777, 0 0 2px #ffb547; }
-.tx-switch:active .sw-knob { filter: brightness(.92); }
-[data-theme="light"] .tx-switch { background: color-mix(in srgb, var(--surface) 70%, #fff); }
-[data-motion="off"] .sw-knob, [data-motion="off"] .sw-led, [data-motion="off"] .sw-lbl { transition: none; }
-@media (max-width: 560px) { .sw-lbl { display: none; } .tx-switch { gap: 5px; padding: 0 6px; } }
 
 /* ── navbar Waybar flotante: tres píldoras (secciones · perfiles · controles) separadas del borde ── */
 .tx-top.wb { justify-content: space-between; height: var(--top); padding: 6px 10px 0; background: none; backdrop-filter: none; border-bottom: 0; pointer-events: none; }
@@ -316,12 +299,8 @@ html[lang="es"] .tx-lang b[data-l="es"], html[lang="en"] .tx-lang b[data-l="en"]
 .wb-r .tx-toggle:hover { background: var(--surface-hi); border-color: transparent; }
 .wb-r #motionBtn[aria-pressed="true"] { border-color: transparent; color: var(--fg); }
 .wb-r #motionBtn[aria-pressed="false"] { border-color: var(--line); }
-.wb-r .tx-switch { height: 28px; border-radius: 7px; }
 .wb-r .tx-lang { height: 28px; border-radius: 7px; }
 .wb-r .tx-lang:hover { background: var(--surface-hi); }
-.wb .clock { display: inline-flex; gap: 6px; padding: 0 8px 0 4px; }
-.wb-date { color: var(--fg-muted); }
-.wb-date::before { content: '·'; margin-right: 6px; color: var(--comment); }
 /* tooltip CSS para Tux y los enlaces del centro */
 .wb-tip { position: relative; }
 .wb-tip::after { content: attr(data-tip); position: absolute; top: calc(100% + 10px); left: 50%; z-index: 60; width: max-content; padding: 5px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--fg); font: 400 calc(12px * var(--fs))/calc(18px * var(--fs)) var(--font-mono); white-space: nowrap; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); opacity: 0; visibility: hidden; transform: translate(-50%, -4px); transition: opacity .15s, transform .15s, visibility 0s linear .15s; pointer-events: none; }
@@ -329,16 +308,13 @@ html[lang="es"] .tx-lang b[data-l="es"], html[lang="en"] .tx-lang b[data-l="en"]
 .wb-tip:hover::after, .wb-tip:focus-visible::after { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: .2s, .2s, 0s; }
 .wb .top-home.wb-tip:is(:hover, :focus-visible)::after { transform: none; }
 [data-motion="off"] .wb-tip::after { transition: none; }
-@media (max-width: 1180px) { .wb-date { display: none; } }
 @media (max-width: 960px) {
-  .wb .clock { display: none; }
   .wb-link.is-cv span { display: none; }
 }
 @media (max-width: 560px) {
   .tx-top.wb { padding: 6px 6px 0; gap: 6px; }
   .wb-g { padding: 0 3px; gap: 2px; }
   .wb-link { padding: 0 6px; min-width: 28px; }
-  .wb-r .tx-switch .sw-lbl { display: none; }
   .wb-r #cmdBtn .tx-key { display: none; }
 }
 
@@ -359,7 +335,6 @@ html { scroll-padding-top: 66px; }
 .wb-r .tx-lang { padding: 0 6px; }
 .wb-r #cmdBtn { gap: 7px; }
 .wb-r #cmdBtn .tx-key { margin-left: 2px; }
-.wb-r .clock { padding-left: 2px; }
 @media (max-width: 760px) { .wb-r { gap: 2px; padding: 0 3px; } .wb-r > * + *::before { display: none; } }
 
 /* ── barra de scroll con la temática del sitio: carril con guía punteada y «cursor» de bloque azul ── */
