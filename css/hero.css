@@ -114,9 +114,6 @@ html[lang="es"] .tx-lang b[data-l="es"], html[lang="en"] .tx-lang b[data-l="en"]
 .tx-dash a:hover, .tx-dash a:focus-visible { background: var(--surface-hi); }
 .tx-dash a:hover { box-shadow: inset 2px 0 0 var(--blue); }
 .tx-dash a.is-cv { color: var(--fg); }
-.tx-dash-foot { padding-left: var(--space-3); font: 400 calc(13px * var(--fs))/calc(20px * var(--fs)) var(--font-mono); color: var(--fg-muted); }
-.tx-dash-foot .y { color: var(--yellow); }
-.tx-dash-foot .n { color: var(--pink); }
 
 /* prompt */
 .tx-prompt { display: grid; gap: var(--space-3); padding-top: var(--space-3); border-top: 1px dashed var(--line); }
@@ -140,7 +137,6 @@ html[lang="es"] .tx-lang b[data-l="es"], html[lang="en"] .tx-lang b[data-l="en"]
 .suggest li { display: flex; justify-content: space-between; gap: var(--space-4); padding: 6px 10px; border-radius: var(--radius-sm); cursor: pointer; color: var(--cyan); }
 .suggest li span { color: var(--magenta); }
 .suggest li[aria-selected="true"], .suggest li:hover { background: var(--surface-hi); }
-.tx-chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font: 400 calc(12px * var(--fs))/calc(16px * var(--fs)) var(--font-mono); color: var(--fg-muted); }
 .tx-chip { display: inline-flex; align-items: center; height: 30px; padding: 0 10px; border: 1px dashed var(--line); border-radius: var(--radius-sm); color: var(--cyan); background: transparent; font: 500 calc(13px * var(--fs))/1 var(--font-mono); cursor: pointer; }
 .tx-chip:hover { border-style: solid; border-color: var(--border); background: var(--surface-hi); }
 

@@ -38,8 +38,7 @@ const T = {
     skip: 'Saltar', motion: 'animaciones',
     motionTip: ['Animaciones activadas: clic para pausarlas (Tux, cursor, transiciones). Útil si te marean o el equipo va lento.', 'Animaciones pausadas: clic para activarlas de nuevo.'], commands: 'comandos', rolePrefix: 'rol --actual',
     hello: 'Construyo aplicaciones web de punta a punta (React, Node.js y PostgreSQL) y las diseño pensando en la seguridad desde el inicio.',
-    loaded: 'portafolio cargado en', projects: 'proyectos', place: 'Sonsonate, SV · UTC−6',
-    ph: 'Escribe un comando o haz clic en una sugerencia…', try: 'prueba:', help: 'ayuda',
+    ph: 'Escribe un comando (prueba «ayuda»)…',
     dragHint: 'arrastra · clic', shortcuts: 'atajos', close: 'cerrar', thisHelp: 'esta ayuda',
     roles: ['Full-stack', 'Frontend · React', 'Líder técnica', 'Ciberseguridad'], cv: 'Descargar CV', theme: ['☾ oscuro', '☀ claro'],
     awake: 'estado: despierta', asleep: 'estado: durmiendo',
@@ -48,8 +47,7 @@ const T = {
     skip: 'Skip', motion: 'animations',
     motionTip: ['Animations on: click to pause them (Tux, cursor, transitions). Handy if motion bothers you or your device is slow.', 'Animations paused: click to turn them back on.'], commands: 'commands', rolePrefix: 'role --current',
     hello: 'I build web applications end to end (React, Node.js and PostgreSQL) and design them with security in mind from day one.',
-    loaded: 'portfolio loaded in', projects: 'projects', place: 'Sonsonate, SV · UTC−6',
-    ph: 'Type a command or click a suggestion…', try: 'try:', help: 'help',
+    ph: 'Type a command (try “help”)…',
     dragHint: 'drag · click', shortcuts: 'shortcuts', close: 'close', thisHelp: 'this help',
     roles: ['Full-stack', 'Frontend · React', 'Tech lead', 'Cybersecurity'], cv: 'Download CV', theme: ['☾ dark', '☀ light'],
     awake: 'state: awake', asleep: 'state: sleeping',
@@ -619,4 +617,3 @@ if (hasWebGL()) {
 applyLang();
 updatePct();
 boot();
-addEventListener('load', () => { $('#loadMs').textContent = Math.round(performance.now()); });
