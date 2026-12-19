@@ -8,14 +8,14 @@ const L = {
     title: 'Writeups', intro: 'Lo que aprendí construyendo mis proyectos, por escrito: seguridad, backend e IA, con los problemas reales y cómo los resolví. Navega como en un gestor de archivos o con clic.',
     dirs: 'Carpetas', files: 'Writeups', preview: 'Vista previa', toc: 'contenido', read: 'leer writeup', min: 'min de lectura',
     level: { easy: 'fácil', medium: 'media', hard: 'difícil' }, hint: '↑↓ / j k mover · ← → / h l cambiar de columna · enter abrir',
-    empty: 'carpeta vacía', from: 'del proyecto', close: 'Cerrar writeup', back: 'q volver', pager: 'q / esc salir · ↑↓ / j k desplazar · espacio página',
+    empty: 'carpeta vacía', from: 'del proyecto', close: 'Cerrar writeup', back: 'q volver', copy: 'copiar enlace', copied: 'Enlace del writeup copiado.', pager: 'q / esc salir · ↑↓ / j k desplazar · espacio página',
     months: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
   },
   en: {
     title: 'Writeups', intro: 'What I learned building my projects, written down: security, backend and AI, with the real problems and how I solved them. Browse it like a file manager or just click.',
     dirs: 'Folders', files: 'Writeups', preview: 'Preview', toc: 'contents', read: 'read writeup', min: 'min read',
     level: { easy: 'easy', medium: 'medium', hard: 'hard' }, hint: '↑↓ / j k move · ← → / h l switch column · enter open',
-    empty: 'empty folder', from: 'from the project', close: 'Close writeup', back: 'q back', pager: 'q / esc quit · ↑↓ / j k scroll · space page',
+    empty: 'empty folder', from: 'from the project', close: 'Close writeup', back: 'q back', copy: 'copy link', copied: 'Writeup link copied.', pager: 'q / esc quit · ↑↓ / j k scroll · space page',
     months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
   },
 };
@@ -29,6 +29,9 @@ const minutes = (p) => Math.max(1, Math.round(words(p[ctx.lang]) / 200));
 const size = (p) => `${(new Blob([p.es.body.map(plain).join('\n')]).size / 1024).toFixed(1)}K`;
 const toc = (x) => x.body.filter((b) => b[0] === 'h').map((b) => b[1]);
 let reader = null, readerBack = null;
+// enlace directo: ?writeup=slug en la URL mientras el modal está abierto
+const setParam = (k, v) => { const u = new URL(location.href); if (v) u.searchParams.set(k, v); else u.searchParams.delete(k); history.replaceState(null, '', u); };
+const copyLink = (ok) => navigator.clipboard?.writeText(location.href).then(() => ctx.toast?.(ok), () => {});
 const inDir = (dir) => POSTS.filter((p) => dir === 'todos' || p.dir === dir);
 
 export function mountWriteups(section, { lang, motionOn, toast }) {
@@ -172,7 +175,7 @@ export function openReader(slug) {
   reader.className = 'wr-layer';
   reader.innerHTML = `<div class="wr-scrim" data-wr-close></div>
     <article class="wr" role="dialog" aria-modal="true" aria-labelledby="wrT">
-      <div class="wr-bar"><span class="wr-file">less ~/writeups/${p.dir}/<b>${p.slug}.md</b></span><button type="button" class="wr-x" data-wr-close aria-label="${t.close}">${t.back}</button></div>
+      <div class="wr-bar"><span class="wr-file">less ~/writeups/${p.dir}/<b>${p.slug}.md</b></span><span class="wr-acts"><button type="button" class="wr-x" data-wr-copy>${t.copy}</button><button type="button" class="wr-x" data-wr-close aria-label="${t.close}">${t.back}</button></span></div>
       <div class="wr-in" tabindex="0">
         <p class="wr-meta"><span>${date(p.date, t)}</span><span>${minutes(p)} ${t.min}</span><span>${t.from} ${p.project}</span></p>
         <h3 id="wrT">${esc(x.title)}</h3>
@@ -188,7 +191,8 @@ export function openReader(slug) {
   const box = reader.querySelector('.wr-in');
   const pct = () => { const m = box.scrollHeight - box.clientHeight; reader.querySelector('#wrPct').textContent = `${m > 0 ? Math.round((box.scrollTop / m) * 100) : 100}%`; };
   box.addEventListener('scroll', pct); pct();
-  reader.addEventListener('click', (e) => { if (e.target.closest('[data-wr-close]')) closeReader(); });
+  reader.addEventListener('click', (e) => { if (e.target.closest('[data-wr-copy]')) return copyLink(t.copied); if (e.target.closest('[data-wr-close]')) closeReader(); });
+  setParam('writeup', p.slug);
   addEventListener('keydown', readerKey, true);
   box.focus();
 }
@@ -202,12 +206,13 @@ function readerKey(e) {
   else if (k === 'k') { e.preventDefault(); box.scrollBy(0, -40); }
   else if (k === 'g') { e.preventDefault(); box.scrollTo(0, 0); }
   else if (k === 'G') { e.preventDefault(); box.scrollTo(0, box.scrollHeight); }
-  else if (k === 'Tab') { e.preventDefault(); const f = [box, reader.querySelector('.wr-x')]; (document.activeElement === f[0] ? f[1] : f[0]).focus(); }
+  else if (k === 'Tab') { e.preventDefault(); const f = [box, reader.querySelector('[data-wr-close]')]; (document.activeElement === f[0] ? f[1] : f[0]).focus(); }
 }
 function closeReader() {
   if (!reader) return;
   removeEventListener('keydown', readerKey, true);
   reader.remove(); reader = null;
+  setParam('writeup', null);
   document.documentElement.classList.remove('pj-lock');
   readerBack?.focus({ preventScroll: true });
 }

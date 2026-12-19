@@ -76,7 +76,7 @@ html[lang="es"] .tx-lang b[data-l="es"], html[lang="en"] .tx-lang b[data-l="en"]
 
 /* ── hero ── */
 .hero { position: relative; padding: var(--space-8) var(--space-6) var(--space-12); background-image: radial-gradient(var(--line) 1.2px, transparent 1.3px); background-size: 24px 24px; background-position: 12px 12px; }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: var(--space-8); align-items: center; max-width: 1280px; margin: 0 auto; min-height: calc(100svh - var(--top) - 80px); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: var(--space-8); align-items: center; max-width: 1280px; margin: 0 auto; min-height: calc(100svh - var(--top) - 80px); }
 
 /* ventana */
 .tx-window { position: relative; z-index: 2; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg); box-shadow: var(--shadow-window); overflow: hidden; transition: box-shadow .3s; }
@@ -153,7 +153,7 @@ html[lang="es"] .tx-lang b[data-l="es"], html[lang="en"] .tx-lang b[data-l="en"]
 .tx-status .pct { min-width: 52px; text-align: center; background: var(--blue); color: var(--on-accent); }
 
 /* ── escena 3D ── */
-.stage { position: relative; height: min(620px, 72svh); min-height: 380px; }
+.stage { position: relative; height: min(480px, 62svh); min-height: 320px; }
 .stage-grid { position: absolute; inset: 8% 6%; border: 1px dashed var(--line); border-radius: 50%; opacity: .7; }
 .stage-grid::before, .stage-grid::after { content: ''; position: absolute; background: var(--line); }
 .stage-grid::before { left: 50%; top: -6%; bottom: -6%; width: 1px; }

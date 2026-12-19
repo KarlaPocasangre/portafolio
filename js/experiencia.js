@@ -1,28 +1,28 @@
 // Experiencia: «Tux en el ascensor». Un piso por trabajo (el primero abajo, el actual arriba).
 // Tux viaja en el ascensor; al llegar se abren las puertas y la ficha del trabajo aparece al lado.
-// La pestaña «git log --oneline» muestra la misma información como lista de texto.
+// La pestaña «git log» (por defecto) muestra todos los trabajos completos como lista de texto.
 import { JOBS } from './data/experiencia-data.js';
 import { tuxSvg, pose } from './tux-poses.js';
 import { logoSvg } from './logos.js';
 
 let ctx = null; // { lang, motionOn }
-let oneline = false;
+let view = 'log'; // 'log' (lista completa, por defecto) | 'ev' (ascensor)
 let cur = JOBS[0].hash;
 let api = null; // { go, stop } del ascensor montado
 
 const L = {
   es: {
-    title: 'Experiencia', intro: 'Mi recorrido como un edificio: cada piso es un trabajo, el más reciente arriba. Elige un piso y Tux te lleva en el ascensor.',
-    tabs: ['ascensor', 'git log --oneline'], view: 'Vista de la experiencia', bld: 'Edificio: un piso por trabajo', floor: 'Piso',
-    now: 'hoy', head: 'HEAD', kinds: { empleo: 'empleo', cliente: 'cliente real', freelance: 'freelance', pasantia: 'pasantía' },
+    title: 'Experiencia', intro: 'Mis dos experiencias, la más reciente primero. Si prefieres algo más lúdico, cambia a la vista de ascensor.',
+    tabs: ['git log', 'ascensor'], view: 'Vista de la experiencia', bld: 'Edificio: un piso por trabajo', floor: 'Piso',
+    now: 'hoy', head: 'HEAD', kinds: { empleo: 'empleo', cliente: 'cliente real · universidad', freelance: 'freelance', pasantia: 'pasantía' },
     sum: (n, y) => `${n} pisos · ${y}+ años`, hint: 'clic en un piso o <kbd>j</kbd>/<kbd>k</kbd> para subir y bajar', ground: 'PB · Sonsonate',
     oneHint: 'clic en una línea para ir a ese piso', cv: 'Descargar CV completo', y: 'a', m: 'm',
     months: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
   },
   en: {
-    title: 'Experience', intro: 'My path as a building: every floor is a job, the most recent on top. Pick a floor and Tux takes you there in the elevator.',
-    tabs: ['elevator', 'git log --oneline'], view: 'Experience view', bld: 'Building: one floor per job', floor: 'Floor',
-    now: 'now', head: 'HEAD', kinds: { empleo: 'job', cliente: 'real client', freelance: 'freelance', pasantia: 'internship' },
+    title: 'Experience', intro: 'My two roles, most recent first. For something more playful, switch to the elevator view.',
+    tabs: ['git log', 'elevator'], view: 'Experience view', bld: 'Building: one floor per job', floor: 'Floor',
+    now: 'now', head: 'HEAD', kinds: { empleo: 'job', cliente: 'real client · university', freelance: 'freelance', pasantia: 'internship' },
     sum: (n, y) => `${n} floors · ${y}+ years`, hint: 'click a floor or press <kbd>j</kbd>/<kbd>k</kbd> to go up and down', ground: 'G · Sonsonate',
     oneHint: 'click a line to go to that floor', cv: 'Download full CV', y: 'y', m: 'mo',
     months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
@@ -68,8 +68,8 @@ export function mountExperience(section, { lang, motionOn, cvUrl, cvFile }) {
     </header>
     <div class="exp-bar">
       <div class="exp-seg tm-tabs" data-tm="experiencia" role="group" aria-label="${t.view}">
-        <button type="button" data-view="ev">${t.tabs[0]}</button>
-        <button type="button" data-view="oneline">${t.tabs[1]}</button>
+        <button type="button" data-view="log">${t.tabs[0]}</button>
+        <button type="button" data-view="ev">${t.tabs[1]}</button>
       </div>
     </div>
     <div class="ev" id="expEv">
@@ -84,16 +84,14 @@ export function mountExperience(section, { lang, motionOn, cvUrl, cvFile }) {
       <div class="ev-side"><p class="ev-panel" aria-hidden="true">${JOBS.map((j) => `<span data-key="${j.hash}">${floorOf(j)}</span>`).join('')}</p><div id="evDet" aria-live="polite"></div><p class="tx-comment ev-hint">${t.hint}</p></div>
     </div>
     <div class="exp-one" id="expOne" hidden>
-      <ol class="ev-one">${JOBS.map((j) => `<li><button type="button" data-h="${j.hash}"><span class="hash">${j.hash}</span> ${j.end ? `<span class="rf k-${j.kind}">(tag: ${t.kinds[j.kind]})</span>` : '<span class="rf hd">(HEAD → main)</span>'} ${j[lang].role} <span class="tx-comment">@ ${name(j.company)} · ${dates(j, t)}</span></button></li>`).join('')}</ol>
-      <p class="tx-comment ev-hint">${t.oneHint}</p>
+      <ol class="ev-log">${JOBS.map((j) => `<li class="ev-log-item" data-log="${j.hash}">${detail(j, t)}</li>`).join('')}</ol>
     </div>
     <div class="exp-end"><a class="tx-btn" href="${cvUrl}" download="${cvFile}"><svg class="tx-ico" aria-hidden="true"><use href="#i-download"/></svg>${t.cv}</a></div>
   </div>`;
 
-  section.querySelector('.exp-seg').addEventListener('click', (e) => { const b = e.target.closest('[data-view]'); if (b) setOneline(b.dataset.view === 'oneline'); });
-  section.querySelector('#expOne').addEventListener('click', (e) => { const b = e.target.closest('[data-h]'); if (b) showCommit(b.dataset.h); });
-  api = elevator(section, t);
-  setOneline(oneline);
+  section.querySelector('.exp-seg').addEventListener('click', (e) => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view); });
+    api = elevator(section, t);
+  setView(view);
 }
 
 function elevator(section, t) {
@@ -142,21 +140,25 @@ function elevator(section, t) {
   return { go, stop: () => { dead = true; clearTimeout(busy); timers.forEach(clearInterval); ro.disconnect(); } };
 }
 
-export function setOneline(v) {
-  oneline = !!v;
+export function setView(v) {
+  view = v === 'ev' ? 'ev' : 'log';
   const sec = document.getElementById('experiencia');
   if (!sec?.querySelector('#expEv')) return;
-  sec.querySelector('#expEv').hidden = oneline;
-  sec.querySelector('#expOne').hidden = !oneline;
-  sec.querySelectorAll('.exp-seg button').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.view === 'oneline') === oneline)));
-  if (!oneline) requestAnimationFrame(() => api && document.getElementById('evCab') && api.go(cur));
+  sec.querySelector('#expEv').hidden = view !== 'ev';
+  sec.querySelector('#expOne').hidden = view !== 'log';
+  sec.querySelectorAll('.exp-seg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+  if (view === 'ev') requestAnimationFrame(() => api && document.getElementById('evCab') && api.go(cur));
 }
 
 /** Va al piso de un trabajo (desde el prompt: git show <hash>). Acepta el hash completo o su inicio. */
 export function showCommit(prefix, { scroll = false } = {}) {
   const job = JOBS.find((j) => j.hash.startsWith(String(prefix).toLowerCase()));
   if (!job) return null;
-  if (oneline) setOneline(false);
+  if (view === 'log') {
+    const el = document.querySelector(`#expOne [data-log="${job.hash}"]`);
+    if (scroll) el?.scrollIntoView({ behavior: ctx.motionOn() ? 'smooth' : 'auto', block: 'center' });
+    return job;
+  }
   api?.go(job.hash);
   if (scroll) document.getElementById('expEv')?.scrollIntoView({ behavior: ctx.motionOn() ? 'smooth' : 'auto', block: 'center' });
   return job;

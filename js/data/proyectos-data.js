@@ -20,6 +20,11 @@ export const PROJECTS = [
     es: { title: 'Fisher Aquarium & Pet Shop', out: 'E-commerce web, panel y app Android para una tienda real: <b>2175</b> pruebas automatizadas y aceptado por el cliente.' },
     en: { title: 'Fisher Aquarium & Pet Shop', out: 'Web store, admin panel and Android app for a real shop: <b>2,175</b> automated tests and accepted by the client.' },
     tags: ['Next.js', 'NestJS', 'PostgreSQL', 'Kotlin'],
+    featured: true,
+    metrics: {
+      es: [['2175', 'pruebas automatizadas en CI'], ['87 %', 'de cobertura en el sitio'], ['28 → 0', 'errores por interbloqueo'], ['5 → 1', 'pedidos al enviar el mismo 5 veces']],
+      en: [['2,175', 'automated tests in CI'], ['87%', 'coverage on the website'], ['28 → 0', 'deadlock errors'], ['5 → 1', 'orders when the same one is sent 5 times']],
+    },
     links: { case: `${GH}/fisher-aquarium-case-study` },
     img: { src: 'https://raw.githubusercontent.com/KarlaPocasangre/fisher-aquarium-case-study/main/assets/screenshots/catalog.png', es: 'Catálogo de la tienda', en: 'Store catalog' },
     shot: [

@@ -1,6 +1,6 @@
 import { AWAKE, drawSprite } from './sprite.js';
-import { mountProjects, setFilter, normType } from './proyectos.js';
-import { mountExperience, setOneline, showCommit, jobHashes } from './experiencia.js';
+import { mountProjects, setFilter, normType, openProject } from './proyectos.js';
+import { mountExperience, setView, showCommit, jobHashes } from './experiencia.js';
 import { mountStack, setCat, setQuery, normCat, focusStack } from './stack.js';
 import { mountFormation, openInventory, ITEM_IDS } from './formacion.js';
 import { mountAwards, showAwardsLog, replayAwards } from './premios.js';
@@ -326,12 +326,12 @@ function filterCmd(arg = '') {
   setFilter(type, { scroll: true });
   print(`<span class="ok">→</span> ls ~/proyectos --tipo=${type}`);
 }
-// experiencia: "git log", "git log --oneline", "git show <hash>"
+// experiencia: "git log" (lista), "git show <hash>"; el ascensor se elige con su pestaña
 function gitCmd(arg = '') {
   const [sub, ...rest] = arg.trim().split(/\s+/);
   if (sub === 'log') {
     const one = rest.includes('--oneline');
-    setOneline(one);
+    setView('log');
     print(`<span class="ok">→</span> git log${one ? ' --oneline' : ''}`);
     return go('experiencia');
   }
@@ -555,14 +555,25 @@ drawSprite($('#tuxFallback'), AWAKE);
 function hasWebGL() {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; }
 }
+// El Tux 3D (Three.js por CDN) se carga después de que la página terminó de pintarse,
+// para que no compita con el texto del inicio. Mientras tanto se ve el Tux en pixel art.
+$('#stage').classList.add('no-3d');
 if (hasWebGL()) {
-  import('./tux3d.js').then((m) => m.mountTux({ canvas: $('#tux3d'), stage: $('#stage'), motionOn, t }))
-    .catch((err) => { console.warn('Tux 3D no disponible:', err); $('#stage').classList.add('no-3d'); });
-} else {
-  $('#stage').classList.add('no-3d');
+  const load3d = () => import('./tux3d.js')
+    .then((m) => { m.mountTux({ canvas: $('#tux3d'), stage: $('#stage'), motionOn, t }); $('#stage').classList.remove('no-3d'); })
+    .catch((err) => { console.warn('Tux 3D no disponible:', err); });
+  const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(load3d, { timeout: 2500 }) : setTimeout(load3d, 600));
+  if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
 }
 
 /* ─────────────────────────── inicio ─────────────────────────── */
 applyLang();
 updatePct();
 decrypt($('#asciiName'), NAME);
+
+/* enlaces directos: ?writeup=<slug> o ?proyecto=<slug> abren su ventana al cargar */
+{
+  const q = new URLSearchParams(location.search);
+  if (q.get('writeup') && postSlugs().includes(q.get('writeup'))) openReader(q.get('writeup'));
+  else if (q.get('proyecto')) openProject(q.get('proyecto'));
+}

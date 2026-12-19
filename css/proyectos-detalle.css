@@ -317,3 +317,5 @@ button.dt-img:hover .dt-zi, button.dt-img:focus-visible .dt-zi { opacity: 1; }
   .mx-reg p > :nth-child(3) { grid-area: lv; } .mx-reg p > :nth-child(5) { grid-area: lv; margin-left: 110px; }
   .mx-reg p > :nth-child(5)::before { content: '→ '; margin-left: -22px; color: var(--comment); }
 }
+
+.dt-acts { display: inline-flex; gap: 6px; }

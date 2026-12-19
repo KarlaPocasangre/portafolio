@@ -122,3 +122,5 @@
   .wr { height: 100%; border-radius: 0; border: 0; }
   .wr-sl .h { display: none; }
 }
+
+.wr-acts { display: inline-flex; gap: 6px; }

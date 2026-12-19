@@ -3,12 +3,15 @@ import { logoSvg } from './logos.js';
 import { DETAILS, ARCH, STACK } from './data/proyectos-detalle-data.js';
 
 const L = {
-  es: { tabs: ['readme', 'interfaces', 'arquitectura', 'stack'], client: 'cliente', role: 'rol', time: 'duración', status: 'estado', problem: 'el problema', did: 'qué hice', learned: 'lo que aprendí', results: 'resultados', type: 'tipo', sheet: 'ficha del proyecto', before: 'antes', after: 'cómo lo resolví', repo: 'repositorio ↗', demo: 'demo en vivo ↗', prev: '‹ anterior', next: 'siguiente ›', close: 'Cerrar detalle', hint: '1–4 pestañas · ←/→ proyecto · esc cerrar', pending: 'Caso de estudio de ejemplo pendiente: por ahora solo está la captura de la tarjeta.', noArch: 'Diagrama de arquitectura pendiente.', es: '', layers: 'capas', flow: 'flujo de una petición', why: 'decisiones técnicas', techs: (n, g) => `${n} tecnología${n === 1 ? '' : 's'} · ${g} área${g === 1 ? '' : 's'}`, code: 'código fuente', live: 'demo en vivo', codeSub: 'repositorio en GitHub', liveSub: 'versión desplegada', noLinks: 'Proyecto privado: sin repositorio ni demo públicos.', case: 'caso de estudio', caseSub: 'documentación y capturas', video: 'video demo', videoSub: '3 minutos en YouTube', noLearn: '', zoom: 'Ver captura en grande', zback: '‹ volver al proyecto', zprev: 'captura anterior', znext: 'captura siguiente', zhint: '←/→ captura · esc volver', zfull: 'abrir original ↗' },
-  en: { tabs: ['readme', 'screens', 'architecture', 'stack'], client: 'client', role: 'role', time: 'duration', status: 'status', problem: 'the problem', did: 'what I did', learned: 'what I learned', results: 'results', type: 'type', sheet: 'project sheet', before: 'before', after: 'how I solved it', repo: 'repository ↗', demo: 'live demo ↗', prev: '‹ previous', next: 'next ›', close: 'Close details', hint: '1–4 tabs · ←/→ project · esc close', pending: 'Sample case study still to write: for now there is only the card screenshot.', noArch: 'Architecture diagram still to come.', es: 'Sample case study, written in Spanish for now.', layers: 'layers', flow: 'request flow', why: 'technical decisions', techs: (n, g) => `${n} technolog${n === 1 ? 'y' : 'ies'} · ${g} area${g === 1 ? '' : 's'}`, code: 'source code', live: 'live demo', codeSub: 'GitHub repository', liveSub: 'deployed version', noLinks: 'Private project: no public repository or demo.', case: 'case study', caseSub: 'documentation and screenshots', video: 'demo video', videoSub: '3 minutes on YouTube', noLearn: '', zoom: 'View screenshot full size', zback: '‹ back to the project', zprev: 'previous screenshot', znext: 'next screenshot', zhint: '←/→ screenshot · esc back', zfull: 'open original ↗' },
+  es: { tabs: ['readme', 'interfaces', 'arquitectura', 'stack'], client: 'cliente', role: 'rol', time: 'duración', status: 'estado', problem: 'el problema', did: 'qué hice', learned: 'lo que aprendí', results: 'resultados', type: 'tipo', sheet: 'ficha del proyecto', before: 'antes', after: 'cómo lo resolví', repo: 'repositorio ↗', demo: 'demo en vivo ↗', prev: '‹ anterior', next: 'siguiente ›', close: 'Cerrar detalle', copy: 'copiar enlace', copied: 'Enlace del proyecto copiado.', hint: '1–4 pestañas · ←/→ proyecto · esc cerrar', pending: 'Caso de estudio de ejemplo pendiente: por ahora solo está la captura de la tarjeta.', noArch: 'Diagrama de arquitectura pendiente.', es: '', layers: 'capas', flow: 'flujo de una petición', why: 'decisiones técnicas', techs: (n, g) => `${n} tecnología${n === 1 ? '' : 's'} · ${g} área${g === 1 ? '' : 's'}`, code: 'código fuente', live: 'demo en vivo', codeSub: 'repositorio en GitHub', liveSub: 'versión desplegada', noLinks: 'Proyecto privado: sin repositorio ni demo públicos.', case: 'caso de estudio', caseSub: 'documentación y capturas', video: 'video demo', videoSub: '3 minutos en YouTube', noLearn: '', zoom: 'Ver captura en grande', zback: '‹ volver al proyecto', zprev: 'captura anterior', znext: 'captura siguiente', zhint: '←/→ captura · esc volver', zfull: 'abrir original ↗' },
+  en: { tabs: ['readme', 'screens', 'architecture', 'stack'], client: 'client', role: 'role', time: 'duration', status: 'status', problem: 'the problem', did: 'what I did', learned: 'what I learned', results: 'results', type: 'type', sheet: 'project sheet', before: 'before', after: 'how I solved it', repo: 'repository ↗', demo: 'live demo ↗', prev: '‹ previous', next: 'next ›', close: 'Close details', copy: 'copy link', copied: 'Project link copied.', hint: '1–4 tabs · ←/→ project · esc close', pending: 'Sample case study still to write: for now there is only the card screenshot.', noArch: 'Architecture diagram still to come.', es: 'Sample case study, written in Spanish for now.', layers: 'layers', flow: 'request flow', why: 'technical decisions', techs: (n, g) => `${n} technolog${n === 1 ? 'y' : 'ies'} · ${g} area${g === 1 ? '' : 's'}`, code: 'source code', live: 'live demo', codeSub: 'GitHub repository', liveSub: 'deployed version', noLinks: 'Private project: no public repository or demo.', case: 'case study', caseSub: 'documentation and screenshots', video: 'demo video', videoSub: '3 minutes on YouTube', noLearn: '', zoom: 'View screenshot full size', zback: '‹ back to the project', zprev: 'previous screenshot', znext: 'next screenshot', zhint: '←/→ screenshot · esc back', zfull: 'open original ↗' },
 };
 const TYPE = { es: { cliente: 'cliente real', freelance: 'freelance', academico: 'académico', personal: 'personal', hackaton: 'hackatón' }, en: { cliente: 'real client', freelance: 'freelance', academico: 'academic', personal: 'personal', hackaton: 'hackathon' } };
 
 let ctx = null, list = [], cur = -1, tab = 0, back = null, layer = null;
+// enlace directo: ?proyecto=slug en la URL mientras el modal está abierto
+const setParam = (k, v) => { const u = new URL(location.href); if (v) u.searchParams.set(k, v); else u.searchParams.delete(k); history.replaceState(null, '', u); };
+const copyLink = (ok) => navigator.clipboard?.writeText(location.href).then(() => ctx.toast?.(ok), () => {});
 let shots = [], zoom = -1; // capturas del proyecto abierto y la que se ve en grande (-1: ninguna)
 const pick = (es, en) => (ctx.lang === 'es' ? es : en);
 const get = (tbl, slug) => tbl[slug]?.(pick);
@@ -78,12 +81,13 @@ function paint(focusSel) {
   const p = list[cur], d = get(DETAILS, p.slug), t = L[ctx.lang];
   layer.innerHTML = `<div class="dt-scrim" data-close></div>
     <div class="dt-pop ${p.type}" role="dialog" aria-modal="true" aria-labelledby="pjT">
-      <div class="dt-pop-b"><span class="ttl" id="pjT"> ${p.slug} — ${p[ctx.lang].title} </span><button type="button" class="dt-x" data-close aria-label="${t.close}">q <kbd>esc</kbd></button></div>
+      <div class="dt-pop-b"><span class="ttl" id="pjT"> ${p.slug} — ${p[ctx.lang].title} </span><span class="dt-acts"><button type="button" class="dt-x" data-copy>${t.copy}</button><button type="button" class="dt-x" data-close aria-label="${t.close}">q <kbd>esc</kbd></button></span></div>
       <div class="dt-tabs" role="tablist" aria-label="${p[ctx.lang].title}">${t.tabs.map((x, k) => `<button type="button" role="tab" id="pjTab${k}" aria-controls="pjPanel" data-tab="${k}" aria-selected="${k === tab}" tabindex="${k === tab ? 0 : -1}"><b>${k + 1}</b>:${x}${k === tab ? '*' : ''}</button>`).join('')}</div>
       <div class="dt-pop-in" role="tabpanel" id="pjPanel" aria-labelledby="pjTab${tab}" tabindex="0">${body(p, d, t)}</div>
       <div class="dt-pop-f"><span>${TYPE[ctx.lang][p.type]} · ${p.year} · ${t.hint}</span><div class="dt-pn"><button type="button" data-go="-1" ${cur === 0 ? 'disabled' : ''}>${t.prev}</button><span>${cur + 1}/${list.length}</span><button type="button" data-go="1" ${cur === list.length - 1 ? 'disabled' : ''}>${t.next}</button></div></div>
     </div>`;
-  (layer.querySelector(focusSel) ?? layer.querySelector('.dt-x')).focus();
+  setParam('proyecto', p.slug);
+  (layer.querySelector(focusSel) ?? layer.querySelector('[data-close]')).focus();
 }
 
 /* visor de capturas: se pinta encima del popup; Esc o «volver» regresa al proyecto */
@@ -136,6 +140,7 @@ function onClick(e) {
     return;
   }
   const z = e.target.closest('[data-zoom]'); if (z) return openZoom(+z.dataset.zoom);
+  if (e.target.closest('[data-copy]')) return copyLink(L[ctx.lang].copied);
   if (e.target.closest('[data-close]')) return closeDetail();
   const g = e.target.closest('[data-go]'); if (g) return step(+g.dataset.go);
   const b = e.target.closest('[data-tab]'); if (b) { tab = +b.dataset.tab; paint(`#pjTab${tab}`); }
@@ -160,6 +165,7 @@ function closeDetail() {
   zoom = -1;
   removeEventListener('keydown', onKey, true);
   layer.remove(); layer = null;
+  setParam('proyecto', null);
   document.documentElement.classList.remove('pj-lock');
   const p = list[cur];
   (document.querySelector(`[data-detail="${p?.slug}"]`) ?? back)?.focus({ preventScroll: false });
