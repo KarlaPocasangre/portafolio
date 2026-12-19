@@ -1,0 +1,24 @@
+% Plantilla Harvard clásica: una columna, sin tablas, íconos ni gráficos. Texto seleccionable y legible por ATS.
+\documentclass[10pt]{article}
+\usepackage[letterpaper,top=0.45in,bottom=0.45in,left=0.55in,right=0.55in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}            % Times: tipografía clásica
+\usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1  % texto copiable y legible por ATS
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\raggedright
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\titleformat{\section}{\bfseries\large}{}{0pt}{\MakeUppercase}[\vspace{-6pt}\rule{\linewidth}{0.5pt}]
+\titlespacing*{\section}{0pt}{5pt}{2pt}
+\setlist[itemize]{leftmargin=14pt,itemsep=0pt,topsep=1pt,parsep=0pt,label=\textbullet}
+% \entry{organización}{lugar}{puesto}{fechas}. Todo en línea, sin alinear a la derecha:
+% los ATS que leen por columnas confunden el texto alineado a la derecha con una tabla.
+\newcommand{\entry}[4]{\textbf{#1}, #2\\\textit{#3}, #4\par}
+\newcommand{\gap}{\vspace{2pt}}
+% \edu{título}{institución}{fechas}: una línea por estudio
+\newcommand{\edu}[3]{\textbf{#1}, #2, #3\par}

@@ -1,326 +1,190 @@
-<!DOCTYPE html>
-<html lang="es" data-theme="light">
+<!doctype html>
+<html lang="es" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Karla Pocasangre — Desarrolladora web full-stack</title>
-  <meta name="description" content="Soy Karla Pocasangre, desarrolladora web full-stack en El Salvador. Trabajo con React, Next.js, Node.js, NestJS, PostgreSQL y ciberseguridad." />
-  <meta name="theme-color" content="#15063f" />
+  <title>Karla Pocasangre — Desarrolladora full-stack y ciberseguridad</title>
+  <meta name="description" content="Soy Karla Estefany Hernández Pocasangre, desarrolladora full-stack con formación en ciberseguridad en El Salvador. React, TypeScript, Node.js, NestJS y PostgreSQL." />
+  <meta name="theme-color" content="#222436" />
   <link rel="canonical" href="https://karlapocasangre.dev/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" href="favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png" />
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
 
-  <!-- Vista previa al compartir (LinkedIn, WhatsApp, X…). -->
+  <!-- Vista previa al compartir (LinkedIn, WhatsApp, X…) -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_SV" />
   <meta property="og:site_name" content="Karla Pocasangre" />
-  <meta property="og:title" content="Karla Pocasangre — Desarrolladora web full-stack" />
-  <meta property="og:description" content="Construyo plataformas web seguras de punta a punta, del checkout al panel de administración. React, Next.js, Node.js, PostgreSQL y ciberseguridad." />
+  <meta property="og:title" content="Karla Pocasangre — Desarrolladora full-stack y ciberseguridad" />
+  <meta property="og:description" content="Construyo aplicaciones web de punta a punta y las diseño pensando en su seguridad. React, Node.js, PostgreSQL y ciberseguridad." />
   <meta property="og:url" content="https://karlapocasangre.dev/" />
   <meta property="og:image" content="https://karlapocasangre.dev/img/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Karla Pocasangre, desarrolladora web full-stack y estudiante de ciberseguridad" />
+  <meta property="og:image:alt" content="Karla Pocasangre, desarrolladora full-stack con formación en ciberseguridad" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Karla Pocasangre — Desarrolladora web full-stack" />
-  <meta name="twitter:description" content="Construyo plataformas web seguras de punta a punta, del checkout al panel de administración." />
+  <meta name="twitter:title" content="Karla Pocasangre — Desarrolladora full-stack y ciberseguridad" />
+  <meta name="twitter:description" content="Construyo aplicaciones web de punta a punta y las diseño pensando en su seguridad." />
   <meta name="twitter:image" content="https://karlapocasangre.dev/img/og.png" />
+  <script>
+    // Tema y movimiento guardados, antes del primer pintado (oscuro por defecto)
+    (function () {
+      try {
+        var t = localStorage.getItem('kp-theme');
+        if (t === 'light') document.documentElement.dataset.theme = 'light';
+        var m = localStorage.getItem('kp-motion');
+        if (m === 'off' || (m === null && matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.dataset.motion = 'off';
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Sora:wght@400;600&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
-  <script>
-    // Aplica el tema guardado antes de pintar, para evitar parpadeo
-    (function () {
-      var t = localStorage.getItem('theme');
-      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      document.documentElement.dataset.theme = t;
-    })();
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="hero.css" />
+  <link rel="stylesheet" href="proyectos.css" />
+  <link rel="stylesheet" href="proyectos-detalle.css" />
+  <link rel="stylesheet" href="experiencia.css" />
+  <link rel="stylesheet" href="stack.css" />
+  <link rel="stylesheet" href="formacion.css" />
+  <link rel="stylesheet" href="premios.css" />
+  <link rel="stylesheet" href="writeups.css" />
+  <link rel="stylesheet" href="sobre.css" />
+  <link rel="stylesheet" href="contacto.css" />
+  <link rel="stylesheet" href="footer.css" />
+  <link rel="stylesheet" href="cursor.css" />
+  <link rel="stylesheet" href="tmux-tabs.css" />
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
   </script>
 </head>
 <body>
-  <!-- Íconos -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
-    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="4.5"/><path d="M8 11v6"/><path d="M12 17v-6"/><path d="M12 13.6c0-1.6 1.1-2.6 2.5-2.6S17 12 17 13.6V17"/><circle cx="8" cy="7.7" r=".4" fill="currentColor"/></symbol>
-    <symbol id="i-cv" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
-    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.2 8.6c.2-.5.5-.6.8-.6h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .5-.1.6l-.5.6c.5 1 1.3 1.8 2.3 2.3l.6-.5c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.5c0 .3-.1.6-.6.8-.9.4-2.2.2-3.7-.8a9 9 0 0 1-2.7-2.7c-1-1.5-1.2-2.8-.8-3.7Z"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+    <symbol id="i-grad" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-motion" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+    <!-- animaciones: pelota con líneas de velocidad (encendidas) / pelota quieta tachada (apagadas) -->
+    <symbol id="i-motion-on" viewBox="0 0 24 24"><circle cx="16" cy="12" r="5"/><path d="M2 8h6M4 12h4M2 16h6"/></symbol>
+    <symbol id="i-motion-off" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M4 4l16 16"/></symbol>
+    <symbol id="i-cmd" viewBox="0 0 24 24"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
   </svg>
 
-  <!-- Accesos rápidos a redes, siempre visibles -->
-  <nav class="dock" aria-label="Redes y contacto">
-    <a class="dock-a" href="https://github.com/KarlaPocasangre" target="_blank" rel="noopener" data-tip="GitHub" aria-label="GitHub"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg></a>
-    <a class="dock-a" href="https://www.linkedin.com/in/karlapocasangre/" target="_blank" rel="noopener" data-tip="LinkedIn" aria-label="LinkedIn"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
-    <a class="dock-a" href="https://drive.google.com/file/d/1qfkL7IaxUfuCKQCUbr5L1iqc6sjeIJza/view" target="_blank" rel="noopener" data-tip="CV (PDF)" aria-label="CV en PDF"><svg class="ico" aria-hidden="true"><use href="#i-cv"/></svg></a>
-    <a class="dock-a" href="mailto:karlahernandezpocasangre@gmail.com" data-tip="Correo" aria-label="Enviar correo"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></a>
-  </nav>
-  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
 
-  <!-- ============ INTRO / REEL ============ -->
-  <div class="intro" id="intro" role="dialog" aria-label="Intro">
-    <p class="intro-brand">Karla.Pocasangre©</p>
-    <p class="intro-count" aria-live="polite"><span id="introNum">01</span><span class="slash">/</span><span id="introTotal">03</span></p>
-    <ol class="intro-list" id="introList"></ol>
-    <div class="intro-stage"><div class="intro-ring" id="introRing"></div></div>
-    <p class="intro-title" id="introTitle">&nbsp;</p>
-    <button class="intro-skip pill pill--ghost-dark" id="introSkip" type="button">Saltar</button>
-    <div class="intro-progress"><span id="introBar"></span></div>
+  <!-- ── Arranque (una vez por sesión, se puede saltar) ── -->
+  <div class="boot" id="boot" hidden>
+    <pre class="boot-log" id="bootLog" aria-live="polite"></pre>
+    <button class="tx-btn tx-btn--ghost boot-skip" id="bootSkip" type="button"><span data-i18n="skip">Saltar</span> <span class="tx-key">esc</span></button>
   </div>
 
-  <!-- ============ CABECERA ============ -->
-  <header class="topbar">
-    <div class="topbar-left">
-      <a href="#inicio" class="brand">Karla.Pocasangre©</a>
-      <button class="lang-btn" id="langBtn" type="button" data-lang="es" aria-label="Switch to English" title="Switch to English"><span data-l="es">ES</span><span data-l="en">EN</span></button>
+  <!-- ── TopBar (waybar) ── -->
+  <header class="tx-top wb" id="top">
+    <div class="wb-g wb-l">
+      <a class="top-home wb-tip" href="#inicio" aria-label="Inicio · karlapocasangre@portafolio" data-tip="karlapocasangre@portafolio">
+        <svg class="tx-tux" id="tuxMini" viewBox="0 0 18 19" width="22" height="23" aria-hidden="true"></svg>
+      </a>
+      <nav class="tx-ws" id="workspaces" aria-label="Secciones"></nav>
     </div>
-    <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
-    <nav class="nav" id="nav">
-      <a href="#sobre-mi">Sobre mí</a>
-      <a href="#trabajos">Proyectos</a>
-      <a href="#experiencia">Experiencia</a>
-      <a href="#contacto">Contacto</a>
-      <div class="drop">
-        <button type="button" class="drop-btn" aria-expanded="false">Redes</button>
-        <div class="drop-menu">
-          <a href="https://github.com/KarlaPocasangre" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
-          <a href="https://www.linkedin.com/in/karlapocasangre/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
-          <a href="https://drive.google.com/file/d/1qfkL7IaxUfuCKQCUbr5L1iqc6sjeIJza/view" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-cv"/></svg>CV (PDF)</a>
-          <a href="mailto:karlahernandezpocasangre@gmail.com"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Correo</a>
-        </div>
-      </div>
-    </nav>
+    <nav class="wb-g wb-c" id="wbLinks" aria-label="Perfiles y CV"></nav>
+    <div class="wb-g wb-r">
+      <button class="tx-toggle tx-has-tip" id="motionBtn" type="button" aria-pressed="true" aria-describedby="motionTip"><svg class="tx-ico ico-mon"><use href="#i-motion-on"/></svg><svg class="tx-ico ico-moff"><use href="#i-motion-off"/></svg><span class="mlbl" data-i18n="motion">animaciones</span><span class="tx-tip" role="tooltip" id="motionTip"></span></button>
+      <button class="tx-switch" id="themeBtn" type="button" role="switch" aria-checked="false" aria-label="Luz (tema claro)"><span class="sw-lbl off" aria-hidden="true">OFF</span><span class="sw-track" aria-hidden="true"><span class="sw-knob"></span></span><span class="sw-lbl on" aria-hidden="true">ON</span><span class="sw-led" aria-hidden="true"></span></button>
+      <button class="tx-lang" id="langBtn" type="button" aria-label="Switch to English"><b data-l="es">ES</b> · <b data-l="en">EN</b></button>
+      <button class="tx-toggle wb-m" id="cmdBtn" type="button"><svg class="tx-ico"><use href="#i-cmd"/></svg><span class="cmd-label" data-i18n="commands">comandos</span><span class="tx-key">?</span></button>
+      <span class="clock"><span id="clock">--:--</span><span class="wb-date" id="clockDate"></span></span>
+    </div>
   </header>
 
-  <!-- Lámpara: tira del cordón para cambiar de tema -->
-  <div class="lamp" id="lamp" data-on="true">
-    <div class="lamp-cone" aria-hidden="true"></div>
-    <svg class="lamp-svg" viewBox="0 0 140 300" aria-hidden="true">
-      <defs>
-        <filter id="sketch" x="-10%" y="-10%" width="120%" height="120%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n" />
-          <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-        <radialGradient id="bulbGlow" cx="50%" cy="40%" r="60%">
-          <stop offset="0%" stop-color="#ffffff" />
-          <stop offset="55%" stop-color="#fde9f3" />
-          <stop offset="100%" stop-color="#d9c8f5" />
-        </radialGradient>
-      </defs>
-      <g filter="url(#sketch)">
-        <path class="lamp-wire" d="M70 0 V76" />
-        <rect class="lamp-cap" x="63" y="72" width="14" height="9" rx="3" />
-        <path class="lamp-bulb" d="M60 112 A10 10 0 0 0 80 112" />
-        <path class="lamp-shade" d="M70 81 C 44 81, 27 94, 22 112 L 118 112 C 113 94, 96 81, 70 81 Z" />
-        <path class="lamp-shine" d="M38 104 C 42 96, 50 91, 58 89" />
-        <path class="lamp-rim" d="M18 112.5 L 122 112.5" />
-      </g>
-      <g class="lamp-cord" id="lampCord">
-        <path class="cord-line" id="cordLine" d="M98 112 L98 168" />
-        <g id="cordBeads"></g>
-        <path class="cord-handle" id="cordHandle" d="" />
-      </g>
-    </svg>
-    <span class="lamp-label" id="lampLabel" aria-hidden="true">tira ↓ modo oscuro</span>
-    <button class="lamp-btn" id="lampBtn" type="button" aria-label="Tirar del cordón: cambiar a modo oscuro"></button>
-  </div>
-
-  <!-- ============ CUERPO ============ -->
-  <div class="layout" id="inicio">
-
-    <!-- Barra lateral fija -->
-    <aside class="side">
-      <div class="status">
-        <p class="label"><span class="dot dot--live"></span>Disponible</p>
-        <p class="status-text">Estoy abierta a roles remotos frontend / full-stack y a colaboraciones.</p>
-        <a class="status-cta" href="#contacto">Hablemos <span aria-hidden="true">→</span></a>
-      </div>
-      <p class="side-loc label">Sonsonate, El Salvador · UTC−6</p>
-    </aside>
-
-    <main class="main">
-
-      <!-- Hero -->
-      <section class="hero">
-        <p class="hero-kicker"><span class="dot dot--live"></span>Full-stack · React · Node.js · Ciberseguridad</p>
-        <h1 class="hero-name">Karla <span class="grad">Pocasangre</span></h1>
-        <p class="hero-statement">
-          Construyo plataformas web seguras de punta a punta, del checkout al panel de administración.
-          Desarrolladora full-stack y estudiante de ciberseguridad.
-        </p>
-        <div class="hero-actions">
-          <a class="pill pill--solid pill--lg" href="#trabajos">Ver proyectos <span aria-hidden="true">↓</span></a>
-          <a class="pill pill--lg" href="https://drive.google.com/file/d/1qfkL7IaxUfuCKQCUbr5L1iqc6sjeIJza/view" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-cv"/></svg>Descargar CV</a>
-        </div>
-      </section>
-
-      <!-- Proyectos: casos de estudio -->
-      <section class="block reveal" id="trabajos">
-        <div class="sec-head">
-          <h2 class="h-big"><span class="idx">01</span>Proyectos</h2>
-          <p class="label">Casos de estudio</p>
-        </div>
-        <div class="cases" id="cases"></div>
-        <p class="more"><a class="pill" href="https://github.com/KarlaPocasangre?tab=repositories" target="_blank" rel="noopener">Todos mis repositorios en GitHub ↗</a></p>
-      </section>
-
-      <!-- Último hito + en curso -->
-      <section class="block split reveal">
-        <div>
-          <p class="label">Último hito</p>
-          <p class="milestone"><span class="milestone-num">14/14</span><span class="milestone-txt">criterios de aceptación aprobados por el cliente</span></p>
-          <p class="cal-title">Fisher Aquarium entregado</p>
-          <p class="cal-sub">Noviembre 2026 · cliente real</p>
-        </div>
-        <div>
-          <p class="label">En curso</p>
-          <ol class="builds">
-            <li><span class="num mono">01</span><b>Certificación en Ciberseguridad — IRSI</b><em><span class="dot dot--live"></span>Becada · en curso</em></li>
-            <li><span class="num mono">02</span><b>Técnica Superior Universitaria en Ciberseguridad — ESIT</b><em>En proceso de graduación</em></li>
-            <li><span class="num mono">03</span><b>Ingeniería en Sistemas Computacionales — Universidad de Sonsonate</b><em>2023 — hoy</em></li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- Sobre mí -->
-      <section class="block about reveal" id="sobre-mi">
-        <div class="about-left">
-          <h2 class="h-sec"><span class="idx">02</span>Sobre mí</h2>
-          <figure class="portrait" id="portrait" data-filter="duo">
-            <div class="portrait-img" role="img" aria-label="Retrato de Karla Pocasangre"></div>
-          </figure>
-          <div class="chips chips--sm" role="group" aria-label="Filtro de retrato">
-            <span class="label">Filtro</span>
-            <button class="chip is-on" data-pf="duo" type="button">Duotono</button>
-            <button class="chip" data-pf="original" type="button">Original</button>
-            <button class="chip" data-pf="dot" type="button">Puntos</button>
+  <main id="contenido">
+    <!-- ── HERO ── -->
+    <section class="hero" id="inicio" aria-labelledby="heroName">
+      <div class="hero-grid">
+        <section class="tx-window" id="win" aria-label="Terminal">
+          <div class="tx-titlebar">
+            <button class="dot" data-win="close" type="button" aria-label="Cerrar ventana"></button>
+            <button class="dot" data-win="min" type="button" aria-label="Minimizar ventana"></button>
+            <button class="dot" data-win="max" type="button" aria-label="Maximizar ventana"></button>
+            <span class="win-title">karlapocasangre@portafolio: <b id="winPath">~</b></span>
           </div>
-          <p class="based">Vivo en Sonsonate, El Salvador, y estoy disponible para trabajo remoto.</p>
-          <p class="label label--mt">Idiomas</p>
-          <p class="based">Español — nativo<br>Inglés — básico</p>
-        </div>
-        <div class="about-right">
-          <p class="label">Bio</p>
-          <p class="lead">Soy Karla Estefany Hernández Pocasangre, desarrolladora web full-stack: construyo productos con <b class="tech">React</b>, <b class="tech">Next.js</b>, <b class="tech">Node.js</b> y <b class="tech">PostgreSQL</b>, con la seguridad como punto de partida.</p>
-          <p>Estudio Ingeniería en Sistemas Computacionales en la <a href="https://usonsonate.edu.sv" target="_blank" rel="noopener">Universidad de Sonsonate</a> y estoy por graduarme como Técnica Superior Universitaria en Ciberseguridad en ESIT. Colaboré en <a href="https://liliapptecuida.com" target="_blank" rel="noopener">Lili App</a>, una plataforma de salud en producción. En 2026 lideré la parte técnica de Fisher Aquarium, un e-commerce para un cliente real.</p>
-          <p>Me interesa el desarrollo web seguro desde el diseño, la arquitectura de software, el código limpio con buenas pruebas y documentación, y aplicar la ciberseguridad a prevenir el fraude y proteger a las personas en entornos digitales.</p>
 
-          <p class="label label--mt">Lo que hago</p>
-          <ul class="services">
-            <li><span>✦ Interfaces web responsivas y accesibles</span><em>Frontend</em></li>
-            <li><span>✦ APIs REST, autenticación y pagos</span><em>Backend</em></li>
-            <li><span>✦ Modelado de datos y migraciones</span><em>Datos</em></li>
-            <li><span>✦ Pruebas unitarias, de integración y E2E</span><em>QA</em></li>
-            <li><span>✦ Análisis de riesgos y seguridad aplicada</span><em>Seguridad</em></li>
-            <li><span>✦ Requerimientos y documentación técnica</span><em>Análisis</em></li>
-          </ul>
+          <div class="tx-window-body" id="winBody">
+            <pre class="tx-ascii" id="asciiName" aria-hidden="true"></pre>
+            <h1 class="hero-fullname" id="heroName"><span class="tx-comment" aria-hidden="true">#</span> Karla Estefany Hernández Pocasangre</h1>
+            <p class="tx-roles"><span class="tx-comment">$</span> <span data-i18n="rolePrefix">rol --actual</span> <span class="role-out"><b id="role">Full-stack</b><span class="tx-caret" aria-hidden="true"></span></span></p>
+            <p class="hero-hello" id="hello" data-i18n="hello">Construyo aplicaciones web de punta a punta (React, Node.js y PostgreSQL) y las diseño pensando en la seguridad desde el inicio.</p>
 
-          <p class="label label--mt">Stack</p>
-          <div class="tags">
-            <span>React</span><span>Next.js</span><span>TypeScript</span><span>JavaScript</span><span>Tailwind CSS</span>
-            <span>Node.js</span><span>Express</span><span>NestJS</span><span>Prisma</span>
-            <span>PostgreSQL</span><span>MySQL</span><span>SQL Server</span>
-            <span>Kotlin</span><span>Jetpack Compose</span>
-            <span>Vitest</span><span>Playwright</span><span>Postman</span>
-            <span>Git</span><span>Figma</span><span>Linux</span><span>Ubuntu Server</span><span>Kali Linux</span><span>AWS</span>
+            <nav class="tx-dash" id="dash" aria-label="Menú principal"></nav>
+            <p class="tx-dash-foot"><span class="y">⚡</span> <span data-i18n="loaded">portafolio cargado en</span> <span class="n" id="loadMs">--</span><span class="n">ms</span> · <span class="n">5</span> <span data-i18n="projects">proyectos</span> · <span data-i18n="place">Sonsonate, SV · UTC−6</span></p>
+
+            <div class="tx-prompt">
+              <div class="tx-out" id="out" aria-live="polite"></div>
+              <form class="tx-input" id="promptForm" autocomplete="off">
+                <label class="p" for="prompt">&gt;</label>
+                <input id="prompt" type="text" spellcheck="false" data-i18n-ph="ph" placeholder="Escribe un comando o haz clic en una sugerencia…" />
+                <ul class="suggest" id="suggest" role="listbox" hidden></ul>
+              </form>
+              <div class="tx-chips"><span data-i18n="try">prueba:</span>
+                <button class="tx-chip" type="button" data-cmd="proyectos">proyectos</button>
+                <button class="tx-chip" type="button" data-cmd="cv">cv</button>
+                <button class="tx-chip" type="button" data-cmd="whoami">whoami</button>
+                <button class="tx-chip" type="button" data-cmd="ayuda" data-i18n="help">ayuda</button>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
 
-      <!-- Experiencia -->
-      <section class="block reveal" id="experiencia">
-        <h2 class="h-sec"><span class="idx">03</span>Experiencia</h2>
-        <ol class="timeline">
-          <li><span class="mono">Jul — Dic 2026</span><b>Líder técnica full-stack · Fisher Aquarium</b><em>Proyecto universitario con cliente real</em></li>
-          <li><span class="mono">2023 — 2024</span><b>Desarrolladora frontend · Lili App</b><em>Jornada parcial · remoto · sector salud</em></li>
-          <li><span class="mono">2022</span><b>Desarrolladora frontend · Cyber Med</b><em>Finalista VII Bachiller Emprendedor</em></li>
-        </ol>
+          <div class="tx-status" id="status">
+            <span class="mode" id="mode">NORMAL</span>
+            <span class="path" id="statusPath">~/inicio</span>
+            <span class="sp"></span>
+            <span id="statusLang">es</span>
+            <span id="statusTheme">☾ oscuro</span>
+            <span class="pct" id="pct">top</span>
+          </div>
+        </section>
 
-        <h2 class="h-sec h-sec--mt">Formación</h2>
-        <ol class="timeline">
-          <li><span class="mono">2024 — 2026</span><b>Técnica Superior Universitaria en Ciberseguridad</b><em>ESIT · San Salvador</em></li>
-          <li><span class="mono">2023 — hoy</span><b>Ingeniería en Sistemas Computacionales</b><em>Universidad de Sonsonate</em></li>
-          <li><span class="mono">2020 — 2022</span><b>Bachillerato Técnico en Desarrollo de Software</b><em>Instituto Nacional de Sonzacate</em></li>
-        </ol>
-
-        <h2 class="h-sec h-sec--mt">Certificaciones</h2>
-        <ol class="timeline">
-          <li><span class="mono">En curso</span><b>Programa de Certificación en Ciberseguridad (becada)</b><em>IRSI</em></li>
-          <li><span class="mono">Feb 2026</span><b>Cisco: Intro a la Ciberseguridad, Defensa de Red, Seguridad de Terminales, Gestión de Amenazas</b><em>Cisco Networking Academy · ESIT</em></li>
-          <li><span class="mono">Feb 2026</span><b>Introducción a la Infraestructura en la Nube con AWS</b><em>ESIT / AECID</em></li>
-          <li><span class="mono">Feb 2026</span><b>Gobernanza de TI (ITIL)</b><em>ESIT / AECID</em></li>
-          <li><span class="mono">Nov 2023</span><b>Java con Acceso a Datos, JSP, JSF y PrimeFaces</b><em>INSAFORP</em></li>
-        </ol>
-      </section>
-
-      <!-- Contacto -->
-      <section class="block contact reveal" id="contacto">
-        <canvas class="globe globe--contact" id="globe" aria-hidden="true"></canvas>
-        <h2 class="h-sec"><span class="idx">04</span>Contacto</h2>
-        <a class="contact-big" href="https://wa.me/50361179198?text=Hola%20Karla%2C%20vi%20tu%20portafolio" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp al +503 6117-9198">Escríbeme <span class="arrow">↗</span></a>
-        <p class="contact-via"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>Abre un chat de WhatsApp · +503 6117-9198</p>
-        <p class="contact-sub">Estoy abierta a trabajo remoto y colaboraciones. Escríbeme por el medio que prefieras; respondo rápido.</p>
-        <ul class="contact-cards">
-          <li><a class="c-card" href="https://wa.me/50361179198" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg><b>WhatsApp</b><span>+503 6117-9198</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a class="c-card" href="mailto:karlahernandezpocasangre@gmail.com"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><b>Correo</b><span>karlahernandezpocasangre@gmail.com</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a class="c-card" href="https://www.linkedin.com/in/karlapocasangre/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg><b>LinkedIn</b><span>/in/karlapocasangre</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a class="c-card" href="https://github.com/KarlaPocasangre" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg><b>GitHub</b><span>@KarlaPocasangre</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a class="c-card" href="https://drive.google.com/file/d/1qfkL7IaxUfuCKQCUbr5L1iqc6sjeIJza/view" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-cv"/></svg><b>Currículum</b><span>Descargar CV en PDF</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-        </ul>
-      </section>
-
-    </main>
-  </div>
-
-  <!-- Pie -->
-  <footer class="footer">
-    <div>
-      <p class="label">Karla Pocasangre</p>
-      <p>Desarrolladora web full-stack</p>
-    </div>
-    <div>
-      <p class="label">Contacto</p>
-      <p><a class="f-link" href="mailto:karlahernandezpocasangre@gmail.com"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>karlahernandezpocasangre@gmail.com</a></p>
-      <p class="label label--mt">Zona horaria</p>
-      <p>El Salvador · UTC−6</p>
-    </div>
-    <div>
-      <p class="label">Redes</p>
-      <p class="f-links"><a class="f-link" href="https://github.com/KarlaPocasangre" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a> <a class="f-link" href="https://www.linkedin.com/in/karlapocasangre/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a> <a class="f-link" href="https://drive.google.com/file/d/1qfkL7IaxUfuCKQCUbr5L1iqc6sjeIJza/view" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-cv"/></svg>CV</a></p>
-    </div>
-    <p class="wordmark" aria-hidden="true">Karla Pocasangre</p>
-    <p class="footer-legal">© <span id="year">2026</span> Karla Pocasangre · <a href="#inicio">Volver arriba ↑</a></p>
-  </footer>
-
-  <!-- Vista previa flotante (palabras clave y lista) -->
-
-  <!-- Ficha de proyecto -->
-  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
-    <div class="sheet-panel">
-      <button class="pill sheet-close" id="sheetClose" type="button">Cerrar ✕</button>
-      <p class="label" id="sheetKicker"></p>
-      <h2 class="sheet-title" id="sheetTitle"></h2>
-      <div class="sheet-body">
-        <div class="sheet-text">
-          <div id="sheetText"></div>
-          <div class="sheet-links" id="sheetLinks"></div>
-        </div>
-        <dl class="meta" id="sheetMeta"></dl>
+        <!-- Escena 3D -->
+        <figure class="stage" id="stage">
+          <div class="stage-grid" aria-hidden="true"></div>
+          <canvas id="tux3d" aria-label="Tux en 3D. Arrástralo para girarlo, haz clic para que salte." role="img"></canvas>
+          <svg class="tx-tux stage-fallback" id="tuxFallback" viewBox="0 0 18 19" aria-hidden="true"></svg>
+          <div class="zzz" id="zzz" aria-hidden="true"><span>z</span><span>z</span><span>Z</span></div>
+          <figcaption class="notes" aria-hidden="true">
+            <span class="note n-tl">fig. 01 · tux.voxel</span>
+            <span class="note n-tr" id="coords">x 0.00 · y 0.00</span>
+            <span class="note n-bl" id="tuxState">estado: despierto</span>
+            <span class="note n-br" data-i18n="dragHint">arrastra · clic</span>
+            <i class="tick t1"></i><i class="tick t2"></i><i class="tick t3"></i><i class="tick t4"></i>
+          </figcaption>
+        </figure>
       </div>
-      <p class="label label--mt">Imágenes</p>
-      <div class="sheet-gallery" id="sheetGallery"></div>
-      <div class="sheet-nav">
-        <button class="pill" id="sheetPrev" type="button">← Anterior</button>
-        <button class="pill" id="sheetNext" type="button">Siguiente →</button>
-      </div>
+    </section>
+
+    <!-- Secciones de relleno para probar la navegación -->
+    <div id="sections"></div>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <!-- ── WhichKey ── -->
+  <div class="wk-backdrop" id="wkBackdrop" hidden>
+    <div class="tx-wk" id="wk" role="dialog" aria-modal="true" aria-labelledby="wkTitle">
+      <span class="tx-wk-title" id="wkTitle" data-i18n="shortcuts">atajos</span>
+      <div class="wk-grid" id="wkGrid"></div>
+      <p class="tx-wk-foot"><span class="tx-key">esc</span> <span data-i18n="close">cerrar</span> · <span class="tx-key">?</span> <span data-i18n="thisHelp">esta ayuda</span></p>
     </div>
   </div>
 
-  <script src="js/projects.js"></script>
-  <script src="js/i18n.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/stars.js"></script>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="hero.js"></script>
 </body>
 </html>

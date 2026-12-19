@@ -1,0 +1,26 @@
+@charset "UTF-8";
+/* Pestañas estilo tmux para todos los filtros y selectores de vista.
+   Uso: añadir .tm-tabs al contenedor de botones (con aria-pressed) y, opcional, data-tm="nombre"
+   para la "sesión" verde de la izquierda. Cada botón puede definir --c para el color de su número.
+   Se carga al final para ganar a .tx-pill, .exp-seg y .abt-seg. */
+
+.tm-tabs { display: inline-flex; flex-wrap: wrap; align-items: stretch; gap: 0; height: auto; padding: 0 4px 0 0; border: 0; border-radius: 3px; background: var(--surface); counter-reset: tmw; font: 500 calc(13px * var(--fs))/calc(20px * var(--fs)) var(--font-mono); }
+.tm-tabs[data-tm]::before { content: '[' attr(data-tm) ']'; display: flex; align-items: center; padding: 0 10px; border-radius: 3px 0 0 3px; background: color-mix(in srgb, var(--green) 30%, var(--surface)); color: var(--fg); font-size: calc(12px * var(--fs)); font-weight: 600; white-space: nowrap; }
+.tm-tabs > button[type] { counter-increment: tmw; display: inline-flex; align-items: center; gap: 6px; height: auto; padding: 4px 10px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--comment); font: inherit; text-transform: lowercase; white-space: nowrap; cursor: pointer; transition: color .15s, background-color .15s; }
+.tm-tabs > button[type]::before { content: counter(tmw) ':'; width: auto; height: auto; border-radius: 0; background: none; color: var(--comment); }
+.tm-tabs > button[type] .n { display: none; }
+.tm-tabs > button[type]:hover { color: var(--fg); background: none; border: 0; }
+.tm-tabs > button[type]:focus-visible { outline: 1px solid var(--border); outline-offset: -1px; }
+.tm-tabs > button[aria-pressed="true"] { background: var(--surface-hi); color: var(--fg); box-shadow: none; border: 0; }
+.tm-tabs > button[aria-pressed="true"]::before { background: none; color: var(--c, var(--green)); }
+.tm-tabs > button[aria-pressed="true"]::after { content: '*'; margin-left: -4px; color: var(--c, var(--green)); }
+.tm-tabs > button[aria-pressed="true"] .n { color: inherit; }
+.tm-tabs > .tx-pill.all, .tm-tabs > .cat-todo { --c: var(--green); }
+
+/* versión compacta (barras de ventana pequeñas) */
+.tm-tabs.tm-sm { font-size: calc(12px * var(--fs)); line-height: 18px; }
+.tm-tabs.tm-sm > button[type] { gap: 4px; padding: 3px 6px; }
+
+@media (max-width: 560px) {
+  .tm-tabs[data-tm]::before { padding: 4px 10px; }
+}

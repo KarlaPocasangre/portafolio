@@ -1,26 +1,28 @@
 # Karla Pocasangre — Portafolio
 
-Portafolio personal de **Karla Estefany Hernández Pocasangre**, desarrolladora web full-stack y estudiante de ciberseguridad en El Salvador.
+Portafolio personal de **Karla Estefany Hernández Pocasangre**, desarrolladora full-stack con formación en ciberseguridad en El Salvador. Publicado en [karlapocasangre.dev](https://karlapocasangre.dev).
 
-Sitio estático hecho con HTML, CSS y JavaScript, sin frameworks ni dependencias de compilación.
+Sitio estático con HTML, CSS y JavaScript (módulos ES), sin frameworks ni paso de compilación. La única dependencia externa es Three.js (por CDN) para el Tux en 3D.
 
 ## Características
 
-- Intro tipo *reel* con carrusel 3D de proyectos.
-- Esfera de puntos animada en canvas que reacciona al ratón.
-- Vista previa flotante de proyectos al pasar sobre palabras clave.
-- Proyectos con filtros, vista en cuadrícula o lista y ficha de detalle con galería.
-- Retrato con filtros (original, analógica, grano, blur, puntos, duotono).
-- Modo claro y oscuro, diseño responsivo y soporte para `prefers-reduced-motion`.
+- Interfaz de terminal con la paleta Tokyo Night Moon, tema claro y oscuro, y Tux como mascota.
+- Prompt con comandos (`help`, `cd`, `less`, `ssh cv`…) y atajos de teclado estilo Vim, pero todo se puede usar con clic.
+- Secciones: experiencia, proyectos con detalle y visor de capturas, stack, formación, reconocimientos, writeups, sobre mí y contacto.
+- Español e inglés, diseño responsivo y soporte para `prefers-reduced-motion`.
+- CV en PDF (formato Harvard) que se descarga en el idioma de la página.
+- Formulario de contacto con Web3Forms.
 
 ## Estructura
 
 ```
-├── index.html        # contenido y secciones
-├── css/style.css     # estilos y paleta de colores (variables en :root)
-├── js/projects.js    # datos de los proyectos
-├── js/main.js        # interacción y animaciones
-└── img/              # retratos
+├── index.html            # estructura de la página y metadatos
+├── hero.js / hero.css    # inicio, navegación, prompt y atajos
+├── <sección>.js / .css   # una pareja por sección (proyectos, stack, writeups…)
+├── <sección>-data.js     # contenido de cada sección, en español e inglés
+├── cv/es, cv/en          # CV en PDF
+├── cv/src                # fuente LaTeX del CV
+└── img/                  # retrato e imágenes para compartir
 ```
 
 ## Ejecutar en local
@@ -33,9 +35,8 @@ Luego abre `http://localhost:5173`.
 
 ## Editar contenido
 
-- **Proyectos:** `js/projects.js`. Solo se muestran los que tienen `featured: true`.
-- **Colores:** variables al inicio de `css/style.css`.
-- **Zona horaria e intro:** objeto `CONFIG` al inicio de `js/main.js`.
+- **Textos y datos:** los archivos `*-data.js` de cada sección.
+- **CV:** edita `cv/src/cv-es.tex` o `cv/src/cv-en.tex`, compílalo con `pdflatex` y copia el PDF a `cv/es/` o `cv/en/` con el nombre `KarlaEstefanyHernandezPocasangre2026.pdf`.
 
 ## Contacto
 

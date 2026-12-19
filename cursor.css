@@ -1,0 +1,31 @@
+@charset "UTF-8";
+/* Puntero aleatorio del sitio (bloque · corchetes · tux · rastro) */
+.kp-layer { position: fixed; inset: 0; z-index: 100; pointer-events: none; transition: opacity .2s; }
+.kp-layer > * { position: fixed; left: 0; top: 0; will-change: transform; }
+.kp-trail { position: fixed; inset: 0; z-index: 99; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) {
+  html.kp-nocur, html.kp-nocur * { cursor: none !important; }
+}
+
+/* bloque + rastro (el original) */
+.kp-block { width: 10px; height: 18px; background: var(--cyan); opacity: .9; mix-blend-mode: difference; transition: width .15s, height .15s, border-radius .15s, margin .15s; }
+.kp-block.ring { width: 30px; height: 30px; margin: -10px 0 0 -10px; border: 2px solid var(--cyan); border-radius: 50%; background: transparent; mix-blend-mode: normal; }
+.kp-dot { font: 700 calc(14px * var(--fs))/1 var(--font-mono); color: var(--cyan); animation: kp-dot .6s linear forwards; }
+@keyframes kp-dot { to { opacity: 0; translate: 0 6px; } }
+
+/* corchetes magnéticos */
+.kp-corner { width: 9px; height: 9px; border: 2px solid var(--blue); }
+.kp-corner.tl { border-right: 0; border-bottom: 0; } .kp-corner.tr { border-left: 0; border-bottom: 0; }
+.kp-corner.bl { border-right: 0; border-top: 0; } .kp-corner.br { border-left: 0; border-top: 0; }
+.kp-pt { width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: var(--blue); }
+
+/* tux mascota */
+.kp-tux { width: 30px; }
+.kp-tux svg { display: block; width: 30px; transition: transform .15s; }
+.kp-tux.flip svg { transform: scaleX(-1); }
+.kp-tux.jump svg { animation: kp-jump .45s var(--ease); }
+@keyframes kp-jump { 40% { translate: 0 -16px; } }
+.kp-tux .say { position: absolute; left: 50%; bottom: 100%; translate: -50% -2px; font: 700 calc(13px * var(--fs))/1 var(--font-mono); color: var(--yellow); opacity: 0; transition: opacity .15s; }
+.kp-tux .say.on { opacity: 1; }
+.kp-tux .say.z { color: var(--blue); animation: kp-z 1.6s ease-in-out infinite; }
+@keyframes kp-z { 50% { translate: -30% -8px; } }

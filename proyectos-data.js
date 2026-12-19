@@ -1,0 +1,91 @@
+// Proyectos reales (fuente: LinkedIn, GitHub y casos de estudio, dic 2026).
+// Cada proyecto: slug, tipo (+ also: filtros extra), año, título/resultado en ES y EN, tags, enlaces (URL o null), una "captura" en ASCII
+// y, si existe, img: captura real que reemplaza al ASCII en la tarjeta.
+// Los detalles del popup están en proyectos-detalle-data.js.
+
+export const TYPES = [
+  { id: 'todos', es: 'Todos', en: 'All' },
+  { id: 'cliente', es: 'Cliente real', en: 'Real client' },
+  { id: 'academico', es: 'Académico', en: 'Academic' },
+  { id: 'hackaton', es: 'Hackatón', en: 'Hackathon' },
+  { id: 'personal', es: 'Personal', en: 'Personal' },
+  { id: 'ia', es: 'Integración de IA', en: 'AI integration' },
+];
+
+const GH = 'https://github.com/KarlaPocasangre';
+
+export const PROJECTS = [
+  {
+    slug: 'fisher-aquarium', type: 'cliente', year: 2026,
+    es: { title: 'Fisher Aquarium & Pet Shop', out: 'E-commerce web, panel y app Android para una tienda real: <b>2175</b> pruebas automatizadas y aceptado por el cliente.' },
+    en: { title: 'Fisher Aquarium & Pet Shop', out: 'Web store, admin panel and Android app for a real shop: <b>2,175</b> automated tests and accepted by the client.' },
+    tags: ['Next.js', 'NestJS', 'PostgreSQL', 'Kotlin'],
+    links: { case: `${GH}/fisher-aquarium-case-study` },
+    img: { src: 'https://raw.githubusercontent.com/KarlaPocasangre/fisher-aquarium-case-study/main/assets/screenshots/catalog.png', es: 'Catálogo de la tienda', en: 'Store catalog' },
+    shot: [
+      ' POST /orders  ×5 a la vez',
+      ' antes:  ▇▇▇▇▇  5 pedidos',
+      ' ahora:  ▇      1 pedido   ✓',
+      ' deadlocks: 28 → 0',
+      ' tests: 2175 passed       ✓',
+    ],
+  },
+  {
+    slug: 'aegis-home', type: 'hackaton', also: ['ia'], year: 2026,
+    es: { title: 'Aegis Home', out: 'Integra IA (Muse Spark y SAM 3.1) para convertir una foto en un plan contra caídas de adultos mayores: <b>13</b> peligros detectados en 3 hogares reales.' },
+    en: { title: 'Aegis Home', out: 'Integrates AI (Muse Spark and SAM 3.1) to turn one photo into a fall-prevention plan for older adults: <b>13</b> hazards found in 3 real homes.' },
+    tags: ['React', 'TypeScript', 'Muse Spark', 'SAM 3.1', 'Express'],
+    links: { repo: `${GH}/aegis-home`, demo: 'https://aegishome.vercel.app', video: 'https://youtu.be/KUdrJavkCFU' },
+    img: { src: 'https://raw.githubusercontent.com/KarlaPocasangre/aegis-home/main/docs/images/home-1.jpg', es: 'Habitación analizada con los peligros marcados', en: 'Analyzed room with hazards outlined' },
+    shot: [
+      ' ┌──────────────────────────┐',
+      ' │  ▓▓ alfombra    28 % ⚠   │',
+      ' │        ▒ cable   9 % ⚠   │',
+      ' │  ░ silla         14 %    │',
+      ' └──────────────────────────┘',
+    ],
+  },
+  {
+    slug: 'incubase', type: 'academico', year: 2026,
+    es: { title: 'IncuBase', out: 'Sigue cada nido de tortuga marina de la siembra a la liberación, con alertas de temperatura en <b>3</b> niveles.' },
+    en: { title: 'IncuBase', out: 'Tracks every sea turtle nest from planting to release, with temperature alerts at <b>3</b> levels.' },
+    tags: ['React', 'Express', 'Prisma', 'PostgreSQL'],
+    links: { repo: `${GH}/IncuBase` },
+    shot: [
+      ' corral A        nidos: 31/48',
+      ' ● ● ● ○ ● ● ○ ●',
+      ' ● ○ ● ● ● ○ ● ●',
+      ' NID-0027  32.4 °C  media ⚠',
+      ' próximo a eclosión: 3',
+    ],
+  },
+  {
+    slug: 'matriz-riesgos', type: 'academico', year: 2026,
+    es: { title: 'Matriz de riesgos y análisis de vulnerabilidades', out: 'Amenazas, activos y riesgos de una red simulada, valorados por <b>impacto × probabilidad</b> y con controles de mitigación.' },
+    en: { title: 'Risk matrix and vulnerability assessment', out: 'Threats, assets and risks of a simulated network, rated by <b>impact × likelihood</b>, with mitigation controls.' },
+    tags: ['Packet Tracer', 'Gestión de riesgos', 'Ciberseguridad'],
+    links: {},
+    shot: [
+      '        prob →  baja  media alta',
+      ' impacto alto   ▒▒    ▓▓    ██',
+      '        medio   ░░    ▒▒    ▓▓',
+      '        bajo    ░░    ░░    ▒▒',
+      ' riesgo = impacto × probabilidad',
+    ],
+  },
+  {
+    slug: 'mybookshelf', type: 'personal', year: 2026,
+    es: { title: 'MyBookShelf', out: 'CRUD full-stack para organizar libros por estado, con una API en <b>capas</b>: rutas, controladores y servicios.' },
+    en: { title: 'MyBookShelf', out: 'Full-stack CRUD to organize books by status, with a <b>layered</b> API: routes, controllers and services.' },
+    tags: ['React', 'Express', 'Prisma', 'PostgreSQL'],
+    links: { repo: `${GH}/MyBookShelf` },
+    img: { src: 'https://github.com/user-attachments/assets/30b92518-5ebf-4be9-8f9c-7d7bc9628968', es: 'Interfaz de MyBookShelf', en: 'MyBookShelf interface' },
+    shot: [
+      ' ┌─ leyendo ──┐ ┌─ leídos ───┐',
+      ' │ ▌Dune      │ │ ▌1984      │',
+      ' │ ▌El Hobbit │ │ ▌Ficciones │',
+      ' └────────────┘ └────────────┘',
+      ' [ + agregar libro ]',
+    ],
+  },
+];
