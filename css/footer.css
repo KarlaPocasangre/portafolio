@@ -2,9 +2,9 @@
 /* Footer: siempre de noche, también en el tema claro (es el espacio) */
 
 .ft {
-  --bg: #1b1d2b; --surface: #1e2030; --surface-hi: #2f334d; --line: #3b4261; --border: #589ed7;
-  --fg: #c8d3f5; --fg-muted: #a9b4e0; --comment: #959dd2; /* AA sobre #1b1d2b y #2f334d */
-  --blue: #82aaff; --cyan: #86e1fc; --teal: #4fd6be; --green: #c3e88d; --yellow: #ffc777; --orange: #ff966c; --magenta: #c099ff; --pink: #fca7ea;
+  /* footer siempre oscuro, con la paleta depurada del tema oscuro (los alias se resuelven aquí: ver hero.css) */
+  --bg: #1b1d2b; --surface: #2a2d45; --surface-hi: #343852; --line: #444a6b;
+  --fg: #c8d3f5; --fg-muted: #a9b4e0; --accent: #82aaff; --ok: #c3e88d; --warn: #ffc777; --err: #ff757f; --on-accent: #1b1d2b;
   --tux-body: #1b1d2b; --tux-belly: #f4f4f8; --tux-beak: #ffb547; --tux-outline: #7a83b8;
   position: relative; margin-top: var(--space-24); background: linear-gradient(#131420 0, #1b1d2b 60%); color: var(--fg); border-top: 1px solid var(--line); overflow: hidden;
 }

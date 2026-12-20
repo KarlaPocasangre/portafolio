@@ -16,7 +16,7 @@
 .fe-tl { position: relative; display: grid; gap: var(--space-6); margin: 0; padding: 0 0 0 32px; list-style: none; }
 .fe-tl::before { content: ''; position: absolute; left: 9px; top: 10px; bottom: 10px; width: 2px; background: var(--line); }
 .fe-it { --c: var(--fg-muted); position: relative; display: grid; gap: var(--space-1); }
-.fe-it.s-curso { --c: var(--cyan); } .fe-it.s-egresada { --c: var(--green); } .fe-it.s-fin { --c: var(--fg-muted); } .fe-it.s-prox { --c: var(--magenta); }
+.fe-it.s-curso { --c: var(--cyan); } .fe-it.s-egresada { --c: var(--green); } .fe-it.s-fin { --c: var(--fg-muted); } .fe-it.s-prox { --c: var(--warn); }
 .fe-dot { position: absolute; left: -32px; top: 0; display: grid; place-items: center; width: 20px; height: 20px; border: 1px solid var(--c); border-radius: 50%; background: var(--bg); color: var(--c); font: 700 var(--t-xs)/1 var(--font-mono); }
 .fe-it.s-prox .fe-dot { border-style: dashed; }
 .fe-when { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--space-2); font: 500 var(--t-xs)/calc(20px * var(--fs)) var(--font-mono); color: var(--comment); }
@@ -36,7 +36,7 @@
 .fc-head .tm-tabs > button .ct { color: var(--comment); font-weight: 400; }
 .fc-groups { columns: 2 280px; column-gap: var(--space-6); }
 .fc-groups.one { columns: 1; }
-.fc-g { --c: var(--green); break-inside: avoid; margin: 0 0 var(--space-6); }
+.fc-g { --c: var(--fg); break-inside: avoid; margin: 0 0 var(--space-6); }
 .fc-g[hidden] { display: none; }
 .fc-gh { display: flex; align-items: baseline; gap: var(--space-2); margin: 0 0 var(--space-2); padding-bottom: var(--space-2); border-bottom: 1px solid color-mix(in srgb, var(--c) 35%, var(--line)); font: 600 var(--t-sm)/1 var(--font-mono); color: var(--c); }
 .fc-gh .ct { margin-left: auto; color: var(--comment); font-weight: 400; }
@@ -277,8 +277,6 @@ button.inv-c.on::after { bottom: -5px; right: -5px; border-left: 0; border-top: 
 }
 
 /* colores menos saturados en esta sección: cada acento se mezcla con el gris del tema */
-#formacion { --blue: color-mix(in srgb, #82aaff 75%, #828bb8); --cyan: color-mix(in srgb, #86e1fc 75%, #828bb8); --teal: color-mix(in srgb, #4fd6be 75%, #828bb8); --green: color-mix(in srgb, #c3e88d 75%, #828bb8); --yellow: color-mix(in srgb, #ffc777 75%, #828bb8); --orange: color-mix(in srgb, #ff966c 75%, #828bb8); --red: color-mix(in srgb, #ff757f 75%, #828bb8); --magenta: color-mix(in srgb, #c099ff 75%, #828bb8); }
-[data-theme="light"] #formacion { --blue: color-mix(in srgb, #2a5bc8 75%, #525a84); --cyan: color-mix(in srgb, #006580 75%, #525a84); --teal: color-mix(in srgb, #0b6e5d 75%, #525a84); --green: color-mix(in srgb, #4a6128 75%, #525a84); --yellow: color-mix(in srgb, #7a5814 75%, #525a84); --orange: color-mix(in srgb, #9c4600 75%, #525a84); --red: color-mix(in srgb, #c2214e 75%, #525a84); --magenta: color-mix(in srgb, #7038cc 75%, #525a84); }
 #formacion .px-ico { filter: saturate(.85); }
 .frm.inv-ready .whl .inv-p.act { box-shadow: none; }
 
@@ -297,7 +295,7 @@ button.inv-c.on::after { bottom: -5px; right: -5px; border-left: 0; border-top: 
 /* ── Ficha de detalles (formacion-ficha.js): dashboard de LazyVim. Color solo en texto; fondo solo al pasar por una acción ── */
 .fi { --s: var(--fg-muted); display: grid; gap: var(--space-3); min-width: 0; font-size: var(--t-sm); line-height: 21px; }
 .fi p { margin: 0; }
-.fi .s-curso { --s: color-mix(in srgb, var(--blue) 80%, var(--fg)); }
+.fi .s-curso { --s: var(--accent); }
 .fi .s-egresada { --s: color-mix(in srgb, var(--yellow) 70%, var(--fg-muted)); }
 .fi .s-fin, .fi .s-cert { --s: color-mix(in srgb, var(--green) 75%, var(--fg-muted)); }
 .fi .s-prox { --s: color-mix(in srgb, var(--magenta) 75%, var(--fg-muted)); }

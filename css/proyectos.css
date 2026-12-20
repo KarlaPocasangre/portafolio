@@ -2,8 +2,6 @@
 /* Sección Proyectos — píldoras de filtro + ventanas flotantes en fila horizontal */
 
 /* colores menos saturados en toda la sección */
-#proyectos { --blue: color-mix(in srgb, #82aaff 65%, #828bb8); --cyan: color-mix(in srgb, #86e1fc 65%, #828bb8); --teal: color-mix(in srgb, #4fd6be 65%, #828bb8); --green: color-mix(in srgb, #c3e88d 65%, #828bb8); --yellow: color-mix(in srgb, #ffc777 65%, #828bb8); --orange: color-mix(in srgb, #ff966c 65%, #828bb8); --red: color-mix(in srgb, #ff757f 65%, #828bb8); --magenta: color-mix(in srgb, #c099ff 65%, #828bb8); --pink: color-mix(in srgb, #fca7ea 65%, #828bb8); }
-[data-theme="light"] #proyectos { --blue: color-mix(in srgb, #2a5bc8 65%, #525a84); --cyan: color-mix(in srgb, #006580 65%, #525a84); --teal: color-mix(in srgb, #0b6e5d 65%, #525a84); --green: color-mix(in srgb, #4a6128 65%, #525a84); --yellow: color-mix(in srgb, #7a5814 65%, #525a84); --orange: color-mix(in srgb, #9c4600 65%, #525a84); --red: color-mix(in srgb, #c2214e 65%, #525a84); --magenta: color-mix(in srgb, #7038cc 65%, #525a84); --pink: color-mix(in srgb, #9a2f8f 65%, #525a84); }
 
 .projects { padding: var(--space-24) var(--space-6); border-top: 1px solid var(--line); }
 .projects-in { max-width: 1280px; margin: 0 auto; display: grid; gap: var(--space-6); }

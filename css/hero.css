@@ -2,23 +2,32 @@
 /* Base del sitio: tokens (Tokyo Night Moon), barra superior, inicio y piezas compartidas */
 
 :root, [data-theme="dark"] {
-  --bg: #222436; --surface: #1e2030; --surface-hi: #2f334d; --line: #3b4261; --border: #589ed7;
-  --fg: #c8d3f5; --fg-muted: #a9b4e0; --comment: #959dd2; /* AA (≥4.5:1) también sobre --surface-hi: fg 8.3 · muted 6.0 · comment 4.7 */
-  --blue: #82aaff; --blue-1: #65bcff; --cyan: #86e1fc; --teal: #4fd6be; --green: #c3e88d;
-  --yellow: #ffc777; --orange: #ff966c; --red: #ff757f; --magenta: #c099ff; --pink: #fca7ea;
+  /* PALETA DEPURADA — base: fondo (60) · superficie (30) · línea · acento único (10); texto: fg + muted;
+     semánticos solo para estado: ok · warn · err. La superficie es MÁS CLARA que el fondo (eleva, no hunde). */
+  --bg: #1e2030; --surface: #2a2d45; --surface-hi: #343852; --line: #444a6b;
+  --fg: #c8d3f5; --fg-muted: #a9b4e0; /* AA sobre surface-hi: fg 7.7 · muted 5.6 */
+  --accent: #82aaff; --ok: #c3e88d; --warn: #ffc777; --err: #ff757f;
   --on-accent: #1b1d2b; --dot-close: #ff757f; --dot-min: #ffc777; --dot-max: #c3e88d;
   --tux-body: #1b1d2b; --tux-belly: #f4f4f8; --tux-beak: #ffb547; --tux-outline: #7a83b8;
-  --shadow-window: 0 30px 80px -20px #0b0c14; --shadow-hard: 4px 4px 0 #589ed7;
+  --shadow-window: 0 30px 80px -20px #0b0c14; --shadow-hard: 4px 4px 0 var(--accent);
   color-scheme: dark;
 }
 [data-theme="light"] {
-  --bg: #eef0f7; --surface: #ffffff; --surface-hi: #e0e3ef; --line: #c9cde0; --border: #3f6fca;
-  --fg: #2a3052; --fg-muted: #525a84; --comment: #586089; /* comment ≥4.5:1 sobre --surface-hi */
-  --blue: #2a5bc8; --blue-1: #0f6a7a; --cyan: #006580; --teal: #0b6e5d; --green: #4a6128;
-  --yellow: #7a5814; --orange: #9c4600; --red: #c2214e; --magenta: #7038cc; --pink: #9a2f8f;
+  --bg: #eef0f7; --surface: #ffffff; --surface-hi: #e0e3ef; --line: #c9cde0;
+  --fg: #2a3052; --fg-muted: #525a84;
+  --accent: #2a5bc8; --ok: #4a6128; --warn: #7a5814; --err: #c2214e;
   --on-accent: #ffffff; --dot-close: #e0506f; --dot-min: #e0a43b; --dot-max: #7fae4a;
-  --shadow-window: 0 30px 60px -24px #8a93c4; --shadow-hard: 4px 4px 0 #3f6fca;
+  --shadow-window: 0 30px 60px -24px #8a93c4; --shadow-hard: 4px 4px 0 var(--accent);
   color-scheme: light;
+}
+/* Alias de compatibilidad: los nombres de la paleta Tokyo Night ya no son colores propios.
+   Tonos fríos (blue, cyan, teal, magenta, pink…) = el acento único; naranja (atajos, metadatos) = gris;
+   verde/amarillo/rojo = estados. comment se fusiona con fg-muted. */
+:root, [data-theme="dark"], [data-theme="light"], .awd-screen, .ft {
+  --blue: var(--accent); --blue-1: var(--accent); --cyan: var(--accent); --teal: var(--accent);
+  --magenta: var(--accent); --pink: var(--accent); --border: var(--accent);
+  --orange: var(--fg-muted); --comment: var(--fg-muted);
+  --green: var(--ok); --yellow: var(--warn); --red: var(--err);
 }
 :root {
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-24: 96px;
@@ -121,10 +130,10 @@ html[lang="es"] .tx-lang b[data-l="es"], html[lang="en"] .tx-lang b[data-l="en"]
 .tx-roles { font: 500 var(--t-md)/calc(24px * var(--fs)) var(--font-mono); color: var(--fg-muted); }
 .role-out b { color: var(--cyan); font-weight: 600; }
 .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
-.hero-stats a { display: grid; gap: 2px; height: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-left: 2px solid var(--green); border-radius: var(--radius-md); background: var(--surface); text-decoration: none; transition: border-color .15s, background-color .15s; }
-.hero-stats b { font: 700 var(--t-xl)/1.1 var(--font-mono); color: var(--green); font-variant-numeric: tabular-nums; }
+.hero-stats a { display: grid; gap: 2px; height: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-left: 2px solid var(--accent); border-radius: var(--radius-md); background: var(--surface); text-decoration: none; transition: border-color .15s, background-color .15s; }
+.hero-stats b { font: 700 var(--t-xl)/1.1 var(--font-mono); color: var(--fg); font-variant-numeric: tabular-nums; }
 .hero-stats span { font: 500 var(--t-xs)/1.35 var(--font-mono); color: var(--fg-muted); }
-.hero-stats a:hover { border-color: var(--green); background: var(--surface-hi); }
+.hero-stats a:hover { border-color: var(--accent); background: var(--surface-hi); }
 .hero-cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
 .hero-cta .tx-key { margin-left: var(--space-1); }
 .hero-dash-h { margin-top: var(--space-4); font: 500 var(--t-xs)/1 var(--font-mono); }

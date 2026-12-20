@@ -162,7 +162,8 @@ const stOf = (x, t) => (x.kind === 'edu' ? [t.st.edu, 'ok'] : [x.st === 'progres
 /* ── vista por defecto: línea de tiempo de estudios + certificaciones agrupadas por área ──
    Se lee sin interactuar; la rueda queda como extra opcional. Solo usa datos de formacion-data.js. */
 const AREA_ORDER = ['seguridad', 'cloud', 'dev', 'gestion', 'redes'];
-const AREA_CSS = { seguridad: 'var(--green)', cloud: 'var(--blue)', dev: 'var(--orange)', gestion: 'var(--yellow)', redes: 'var(--cyan)' };
+// el área no se codifica con color (lo dicen la etiqueta y el filtro): todos los grupos usan el mismo tono
+const AREA_CSS = { seguridad: 'var(--fg)', cloud: 'var(--fg)', dev: 'var(--fg)', gestion: 'var(--fg)', redes: 'var(--fg)' };
 // línea de tiempo: lo más reciente arriba (por año de inicio), como un git log
 // por relevancia, no por fecha: lo terminado/en curso más reciente arriba (el TSU en Ciberseguridad encabeza),
 // luego lo próximo y al final lo ya completado hace tiempo
@@ -207,7 +208,7 @@ function certGroups(t) {
 
 function plainList(t) {
   const tabs = [['all', t.all, CERTS.length], ...areasUsed().map((a) => [a, t.area[a], certsIn(a).length])]
-    .map(([id, label, n]) => `<button type="button" data-farea="${id}" aria-pressed="${certArea === id}" style="--c:${AREA_CSS[id] || 'var(--green)'}">${esc(label)} <span class="ct">${n}</span></button>`).join('');
+    .map(([id, label, n]) => `<button type="button" data-farea="${id}" aria-pressed="${certArea === id}">${esc(label)} <span class="ct">${n}</span></button>`).join('');
   return `<div class="frm-list">
       <section class="fe" aria-labelledby="fl-edu">
         <h3 class="fl-h" id="fl-edu"><span class="tx-comment">$</span> ls ~/${t.listEdu} <span class="tx-comment">(${EDUCATION.length})</span></h3>
