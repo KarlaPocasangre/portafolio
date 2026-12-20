@@ -11,7 +11,7 @@ const L = {
   es: {
     secs: ['readme', 'interfaces', 'arquitectura', 'stack'], toc: 'en esta página', back: '~/proyectos', home: 'volver al portafolio',
     client: 'cliente', role: 'rol', time: 'duración', status: 'estado', results: 'resultados', type: 'tipo', sheet: 'ficha del proyecto',
-    problem: 'el problema', after: 'cómo lo resolví', prev: 'anterior', next: 'siguiente', others: 'otros proyectos',
+    problem: 'el problema', after: 'cómo lo resolví', was: 'antes', now: 'después', prev: 'anterior', next: 'siguiente', others: 'otros proyectos',
     writeups: 'writeups de este proyecto', min: 'min de lectura',
     layers: 'capas', flow: 'flujo de una petición', why: 'decisiones técnicas',
     techs: (n, g) => `${n} tecnología${n === 1 ? '' : 's'} · ${g} área${g === 1 ? '' : 's'}`,
@@ -25,7 +25,7 @@ const L = {
   en: {
     secs: ['readme', 'screens', 'architecture', 'stack'], toc: 'on this page', back: '~/projects', home: 'back to the portfolio',
     client: 'client', role: 'role', time: 'duration', status: 'status', results: 'results', type: 'type', sheet: 'project sheet',
-    problem: 'the problem', after: 'how I solved it', prev: 'previous', next: 'next', others: 'other projects',
+    problem: 'the problem', after: 'how I solved it', was: 'before', now: 'after', prev: 'previous', next: 'next', others: 'other projects',
     writeups: 'writeups from this project', min: 'min read',
     layers: 'layers', flow: 'request flow', why: 'technical decisions',
     techs: (n, g) => `${n} technolog${n === 1 ? 'y' : 'ies'} · ${g} area${g === 1 ? '' : 's'}`,
@@ -101,6 +101,15 @@ function stack(p, t) {
     <div class="st-groups">${groups.map(([g, items]) => `<section class="st-g"><h3><span>${g}</span>:</h3><ul>${items.map(([x, why]) => `<li><span class="st-ico" aria-hidden="true">${ico(x)}</span><span class="st-t"><b>${x}</b>${why ? `<em>${why}</em>` : ''}</span></li>`).join('')}</ul></section>`).join('')}</div>`;
 }
 
+/* cifra de resultados: primero qué se mide, luego el número; «A → B» se lee como antes / después */
+function metric([n, l], t) {
+  const ab = String(n).split(/\s*→\s*/);
+  if (ab.length !== 2) return `<li><span class="lb">${l}</span><span class="v"><b>${n}</b></span></li>`;
+  return `<li class="is-delta"><span class="lb">${l}</span>
+    <span class="v" aria-hidden="true"><span class="pt was"><b>${ab[0]}</b><em>${t.was}</em></span><i>→</i><span class="pt"><b>${ab[1]}</b><em>${t.now}</em></span></span>
+    <span class="sr-only">${t.was}: ${ab[0]}, ${t.now}: ${ab[1]}</span></li>`;
+}
+
 const minutes = (x) => Math.max(1, Math.round(x.body.reduce((n, b) => n + [].concat(b[1]).join(' ').split(/\s+/).length, 0) / 200));
 
 function render() {
@@ -137,7 +146,7 @@ function render() {
         <p class="cs-kick">${[c.role, TYPE[lang][p.type], p.year].filter(Boolean).join(' · ')} <span class="cs-st"><i aria-hidden="true">●</i> ${d.status}</span></p>
         <h1 class="cs-h1">${c.title}</h1>
         <p class="lead">${c.out}</p>
-        ${d.metrics.length ? `<ul class="cs-nums" aria-label="${t.results}">${d.metrics.map(([n, l]) => `<li><b>${n}</b><span>${l}</span></li>`).join('')}</ul>` : ''}
+        ${d.metrics.length ? `<ul class="cs-nums" aria-label="${t.results}">${d.metrics.map((m) => metric(m, t)).join('')}</ul>` : ''}
         ${links.length ? `<div class="cs-links">${links.map(([k, a, b, href], j) => `<a href="${href}" target="_blank" rel="noopener" class="cs-l ${k}${j === 0 ? ' pri' : ''}"><b>${a}</b><em>${b}</em><i aria-hidden="true">↗</i></a>`).join('')}</div>` : `<p class="dt-note">${t.noLinks}</p>`}
       </div>
       ${cover}

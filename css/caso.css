@@ -104,3 +104,16 @@ html:not([data-theme="light"]) .cs-cover img { filter: brightness(.9); }
   .cs-pn { grid-template-columns: minmax(0, 1fr); }
   .cs-pn-a.next { text-align: left; }
 }
+
+/* cifras de resultados, más legibles: tarjetas de 2 columnas, qué se mide arriba y el número debajo;
+   las del tipo «A → B» muestran antes (apagado) y después (resaltado) con su rótulo */
+.cs-nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.cs-nums li { display: grid; align-content: start; gap: var(--space-2); max-width: none; padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-left: 2px solid var(--hl, var(--accent)); border-radius: 0 4px 4px 0; background: var(--surface); }
+.cs-nums .lb { font: 400 var(--t-sm)/1.4 var(--font-sans); color: var(--fg); }
+.cs-nums .v { display: flex; align-items: flex-start; gap: var(--space-3); }
+.cs-nums .v b { font: 700 var(--t-2xl)/1 var(--font-mono); color: var(--hl, var(--accent)); font-variant-numeric: tabular-nums; }
+.cs-nums .pt { display: grid; gap: 4px; }
+.cs-nums .pt em { font: 500 var(--t-xs)/1 var(--font-mono); font-style: normal; color: var(--fg-muted); text-transform: lowercase; }
+.cs-nums .pt.was b { color: var(--fg-muted); text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: color-mix(in srgb, var(--fg-muted) 60%, transparent); }
+.cs-nums .v > i { font-style: normal; font: 400 var(--t-xl)/1 var(--font-mono); color: var(--fg-muted); padding-top: 2px; }
+@media (max-width: 560px) { .cs-nums { grid-template-columns: minmax(0, 1fr); } .cs-nums .v b { font-size: var(--t-xl); } }
