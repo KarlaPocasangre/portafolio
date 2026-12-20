@@ -106,14 +106,14 @@ function card(p, i) {
       <div class="pc-foot">${extLink}${open}</div>
     </li>`;
   }
-  const nums = p.metrics ? `<ul class="pc-nums" aria-label="${t.metrics}">${(p.metricsPick ?? [0, 1]).map((k) => p.metrics[ctx.lang][k]).map(([v, l]) => `<li><b>${v}</b><span>${l}</span></li>`).join('')}</ul>` : '';
+  // destacada: en vez de estado y cifras, de qué trata el proyecto (el «problema» del caso, ya confirmado)
+  const about = d?.problem ?? c.sum ?? c.out;
   return `<li class="pc is-feat" style="view-transition-name: pj-${p.slug}; --i:${i}">
     ${media}
     <div class="pc-body">
-      <p class="pc-kick">${kicker}${d ? ` <span class="pc-st">${d.status}</span>` : ''}</p>
+      <p class="pc-kick">${kicker}</p>
       <h3 class="pc-t">${c.title}</h3>
-      <p class="pc-sum">${c.sum ?? c.out}</p>
-      ${nums}
+      <p class="pc-sum pc-about">${about}</p>
       ${key}
       <p class="pc-stack">${stack}</p>
       <div class="pc-foot">${open}${extLink}</div>

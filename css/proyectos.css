@@ -190,3 +190,24 @@ html[data-motion="off"] .pc-media img { transition: none; transform: none; }
   .pc-media { min-height: 0; height: 180px; }
 }
 .pc-open { text-decoration: none; } /* ahora es un enlace a la página del proyecto */
+
+/* ── más aire entre tarjetas y capturas enmarcadas como una ventana ──
+   la captura asoma desde un fondo con tinte del acento, con su barra de puntos, sombra y bordes redondeados arriba;
+   las fotos (no capturas) se ven completas a lo ancho y más altas para no recortarlas tanto */
+#proyectos .pf-grid { gap: var(--space-8); }
+.pc-about { color: var(--fg); }
+.pc.is-feat .pc-about { -webkit-line-clamp: 6; }
+.pc-media:not(.is-ascii) { position: relative; display: block; padding: 34px var(--space-4) 0; background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--accent) 22%, var(--bg)), var(--bg) 75%); }
+.pc-media:not(.is-ascii)::before { content: ''; position: absolute; left: calc(var(--space-4) + 10px); top: 14px; width: 8px; height: 8px; border-radius: 50%; background: #ff757f; box-shadow: 14px 0 0 #ffc777, 28px 0 0 #c3e88d; opacity: .85; }
+.pc-media:not(.is-ascii) img { height: 100%; border-radius: 6px 6px 0 0; box-shadow: 0 -2px 0 color-mix(in srgb, var(--fg) 10%, transparent), 0 10px 30px rgb(0 0 0 / .45); object-position: top center; }
+.pc:not(.is-feat) .pc-media:not(.is-ascii) img { object-position: top center; }
+.pc:not(.is-feat) .pc-media { height: 210px; }
+.pc.is-feat .pc-media:not(.is-ascii) { padding: 40px var(--space-6) 0; }
+.pc.is-feat .pc-media:not(.is-ascii)::before { left: calc(var(--space-6) + 10px); top: 16px; }
+.pc:hover .pc-media img { transform: translateY(-4px); }
+html[data-motion="off"] .pc:hover .pc-media img { transform: none; }
+@media (max-width: 760px) {
+  #proyectos .pf-grid { gap: var(--space-6); }
+  .pc:not(.is-feat) .pc-media { height: 180px; }
+  .pc.is-feat .pc-media:not(.is-ascii) { padding: 34px var(--space-4) 0; }
+}
