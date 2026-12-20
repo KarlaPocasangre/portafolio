@@ -38,6 +38,8 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const fmt = (s, t) => { const [y, m] = s.split('-').map(Number); return `${t.months[m - 1]} ${y}`; };
 // orden de los estudios: lo terminado más reciente y lo que está en curso primero
 const EDU_RANK = { egresada: 0, curso: 1, prox: 2, fin: 3 };
+// signos de estado, como los de diagnóstico en la columna de signos de LazyVim
+const SIGN = { curso: '●', egresada: '✓', prox: '○', fin: '✓' };
 const EDU = [...EDUCATION].sort((a, b) => EDU_RANK[a.state] - EDU_RANK[b.state]);
 const byDate = (a, b) => b.issued.localeCompare(a.issued);
 const FEATURED = CERTS.filter((c) => c.featured);
@@ -58,7 +60,7 @@ function eduRow(e, t) {
       <h4>${esc(x.title)}</h4>
       <p class="fe2-s">${school}</p>
     </div>
-    <span class="fe2-st">${esc(x.status)}</span>
+    <span class="fe2-st"><span class="sg" aria-hidden="true">${SIGN[e.state] ?? '·'}</span><span class="tx">${esc(x.status)}</span></span>
   </li>`;
 }
 
