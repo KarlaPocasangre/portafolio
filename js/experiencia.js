@@ -62,7 +62,6 @@ export function mountExperience(section, { lang, motionOn }) {
       <div class="ev-lift" aria-hidden="true">
         <div class="ev-shaft" style="--n:${JOBS.length}">
           <div class="ev-cab open" id="evCab"><span class="ev-led" id="evLed">${fl(floorOf(JOBS[0]))}</span><div class="ev-in">${tuxSvg('ev-tux')}</div><span class="ev-door l"></span><span class="ev-door r"></span></div>
-          ${JOBS.map((j, i) => `<span class="ev-mark" style="--i:${i}">${fl(floorOf(j))}</span>`).join('')}
         </div>
         <div class="ev-ground"></div>
       </div>

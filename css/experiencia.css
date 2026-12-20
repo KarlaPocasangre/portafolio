@@ -162,7 +162,6 @@ html:not([data-motion="off"]) .exp-log > li:not(.in)::before { transform: scaleY
 .ev-lift { position: sticky; top: 80px; --fh: 76px; }
 .ev-shaft { position: relative; height: calc(var(--n) * var(--fh)); border: 1px solid var(--line); border-bottom: 0; background: var(--bg) repeating-linear-gradient(0deg, transparent 0 11px, color-mix(in srgb, var(--line) 50%, transparent) 11px 12px); }
 .ev-cab { --hh: var(--fh); --y: calc(var(--i, 0) * var(--fh)); --ms: 1100ms; }
-.ev-mark { position: absolute; z-index: 0; left: 50%; transform: translateX(-50%); top: calc(var(--i) * var(--fh) + var(--fh) / 2 - 7px); line-height: 14px; font-size: calc(10px * var(--fs)); color: var(--fg-muted); }
 .ev-ground { height: 0; margin: 0 -8px; border-top: 2px solid var(--line); }
 /* tarjeta en la que está el ascensor */
 .ev-log-item .ev-det { transition: border-color .3s, background-color .3s; }
