@@ -21,7 +21,7 @@ export const FL = {
 };
 
 // símbolo de cada estado
-const SG = { prox: '○', curso: '●', egresada: '◐', fin: '✓', cert: '✓', forja: '◌' };
+export const SG = { prox: '○', curso: '●', egresada: '◐', fin: '✓', cert: '✓', forja: '◌' };
 
 const nameS = (m) => `<span class="inv-name" data-name="${esc(m.title)}">${esc(m.title)}</span>`;
 const when = (m) => (m.kind_ === 'edu' ? m.period : `${m.issued}${m.life ? ` · ${m.life}` : ''}`);

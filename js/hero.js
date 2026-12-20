@@ -41,7 +41,9 @@ const T = {
     ph: 'Escribe un comando (prueba «ayuda»)…',
     dragHint: 'arrastra · clic', shortcuts: 'atajos', close: 'cerrar', thisHelp: 'esta ayuda',
     role: 'Full-stack · seguridad de aplicaciones',
-    proof: 'cliente real · 2175 pruebas automatizadas · 5 writeups técnicos', cv: 'Descargar CV', theme: ['☾ oscuro', '☀ claro'],
+    // cifras: solo datos confirmados en js/data (proyectos-data, writeups-data)
+    stats: [['1', 'proyecto con cliente real', 'proyectos'], ['2175', 'pruebas automatizadas', 'proyectos'], ['5', 'writeups técnicos', 'writeups']],
+    statsLabel: 'En cifras', ctaProjects: '$ ver proyectos', dashH: '# o salta a una sección', cv: 'Descargar CV', theme: ['☾ oscuro', '☀ claro'],
     awake: 'estado: despierta', asleep: 'estado: durmiendo',
   },
   en: {
@@ -51,7 +53,8 @@ const T = {
     ph: 'Type a command (try “help”)…',
     dragHint: 'drag · click', shortcuts: 'shortcuts', close: 'close', thisHelp: 'this help',
     role: 'Full-stack · application security',
-    proof: 'real client · 2,175 automated tests · 5 technical writeups', cv: 'Download CV', theme: ['☾ dark', '☀ light'],
+    stats: [['1', 'real-client project', 'proyectos'], ['2,175', 'automated tests', 'proyectos'], ['5', 'technical writeups', 'writeups']],
+    statsLabel: 'By the numbers', ctaProjects: '$ view projects', dashH: '# or jump to a section', cv: 'Download CV', theme: ['☾ dark', '☀ light'],
     awake: 'state: awake', asleep: 'state: sleeping',
   },
 };
@@ -134,8 +137,13 @@ const NAV_ICO = {
 };
 const SEEN = new Set();
 function renderNav() {
-  $('#dash').innerHTML = SECTIONS.map((s) => `<a href="#${s.id}">${ico(s.icon)}<span>${s[lang]}</span><span class="k">${s.key}</span></a>`).join('')
-    + `<a href="${cvUrl()}" class="is-cv" download="${CV_FILE}">${ico('download')}<span>${t('cv')}</span><span class="k">d</span></a>`;
+  // la acción principal (proyectos) y el CV van como botones; el menú queda como navegación secundaria
+  $('#heroStats').setAttribute('aria-label', t('statsLabel'));
+  $('#heroStats').innerHTML = t('stats').map(([n, label, id]) => `<li><a href="#${id}"><b>${n}</b><span>${label}</span></a></li>`).join('');
+  $('#heroCta').innerHTML = `<a class="tx-btn tx-btn--primary" href="#proyectos">${t('ctaProjects')}</a>`
+    + `<a class="tx-btn" href="${cvUrl()}" download="${CV_FILE}">${ico('download')}<span>${t('cv')}</span><span class="k tx-key">d</span></a>`;
+  $('#dashH').textContent = t('dashH');
+  $('#dash').innerHTML = SECTIONS.map((s) => `<a href="#${s.id}">${ico(s.icon)}<span>${s[lang]}</span><span class="k">${s.key}</span></a>`).join('');
   $('#wbLinks').innerHTML = [
     ['https://github.com/KarlaPocasangre', 'github', 'GitHub', lang === 'es' ? 'GitHub · mi código' : 'GitHub · my code'],
     ['https://www.linkedin.com/in/karlapocasangre/', 'linkedin', 'LinkedIn', lang === 'es' ? 'LinkedIn · trayectoria' : 'LinkedIn · career'],

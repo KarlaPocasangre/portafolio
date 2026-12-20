@@ -41,15 +41,16 @@ const name = (v) => (typeof v === 'string' ? v : v[ctx.lang]);
 const floorOf = (j) => JOBS.length - JOBS.indexOf(j); // P1 = el primer trabajo
 const fl = (n) => (ctx.lang === 'es' ? `P${n}` : `F${n}`);
 const dates = (j, t) => `${fmt(j.start, t)} — ${j.end ? fmt(j.end, t) : t.now}`;
+// cifras en negrita dentro de los logros (2175, 87 %, 28 a 0…): mismo texto de los datos, solo marcado
+const nums = (s) => s.replace(/\d[\d.,]*(?:\s?%)?/g, (n) => `<b>${n}</b>`);
 
 function detail(j, t) {
   const c = j[ctx.lang];
-  return `<p class="ev-dh">${fl(floorOf(j))} · ${name(j.company)}</p>
-  <div class="ev-det k-${j.kind}">
+  return `<div class="ev-det k-${j.kind}${j.end ? '' : ' now'}">
     <h3 class="ev-role">${c.role} <span>@ ${name(j.company)}</span></h3>
-    <p class="ev-meta"><span class="hash">${j.hash}</span> · ${dates(j, t)} · ${name(j.place)} · <span class="kd">${t.kinds[j.kind]}</span>${j.end ? '' : ` · <span class="hd">${t.head}</span>`}</p>
+    <p class="ev-meta"><span class="dt">${dates(j, t)}</span> · ${name(j.place)} · <span class="kd">${t.kinds[j.kind]}</span>${j.end ? '' : ` · <span class="hd">${t.head}</span>`} <span class="hash">${j.hash}</span></p>
     <p class="ev-sum">${c.sum}</p>
-    <ul class="ev-diff">${c.diff.map((d) => `<li>+ ${d}</li>`).join('')}</ul>
+    <ul class="ev-diff">${c.diff.map((d) => `<li><span class="pl" aria-hidden="true">+</span>${nums(d)}</li>`).join('')}</ul>
     <ul class="tx-tags ev-stack" aria-label="Stack">${j.tags.map((x) => `<li><span class="ev-ico" aria-hidden="true">${logoSvg(x) ?? `<i>${x[0]}</i>`}</span>${x}</li>`).join('')}</ul>
   </div>`;
 }

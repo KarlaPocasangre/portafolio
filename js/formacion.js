@@ -4,7 +4,7 @@ import { EDUCATION, CERTS } from './data/formacion-data.js';
 import { raster } from './logos.js';
 import { AWAKE, drawSprite } from './sprite.js';
 import { pxIcon } from './wheel-icons.js';
-import { renderFicha, FL } from './formacion-ficha.js';
+import { renderFicha, FL, SG } from './formacion-ficha.js';
 
 let ctx = null; // { lang, motionOn, toast }
 let selId = null;
@@ -13,11 +13,13 @@ let scrambleTimer = 0;
 let rot = 0; // giro acumulado de la rueda (se conserva al cambiar de idioma)
 let blinkT = 0;
 let wheelOpen = false; // la rueda arranca plegada; se recuerda al cambiar de idioma
+let certArea = 'all'; // filtro de certificaciones por área (se conserva al cambiar de idioma)
 
 const L = {
   es: {
     title: 'Formación y certificaciones', intro: 'Estudios y certificaciones, con la ciberseguridad primero. Cada certificación enlaza a su credencial en LinkedIn.',
     listEdu: 'estudios', listCerts: 'certificaciones', listSec: 'seguridad', wheelToggle: 'ver como inventario (rueda interactiva)',
+    all: 'todo', filter: 'Filtrar certificaciones por área', liNew: '(credencial en LinkedIn, abre en otra pestaña)', star: 'destacada',
     featured: 'destacada', char: 'personaje', equipped: 'equipado', inventory: 'inventario', details: 'detalles',
     lv: 'nv', cls: 'clase', xp: 'xp',
     main: 'estudio principal', slots: ['cabeza', 'torso', 'accesorio', 'mochila'], rar: { mythic: 'mítico ★', legend: 'legendario', epic: 'épico', rare: 'raro', common: 'común' },
@@ -37,6 +39,7 @@ const L = {
   en: {
     title: 'Education & certifications', intro: 'Degrees and certifications, cybersecurity first. Each certification links to its credential on LinkedIn.',
     listEdu: 'education', listCerts: 'certifications', listSec: 'security', wheelToggle: 'view as inventory (interactive wheel)',
+    all: 'all', filter: 'Filter certifications by area', liNew: '(credential on LinkedIn, opens in a new tab)', star: 'featured',
     featured: 'featured', char: 'character', equipped: 'equipped', inventory: 'inventory', details: 'details',
     lv: 'lv', cls: 'class', xp: 'xp',
     main: 'main degree', slots: ['head', 'body', 'trinket', 'backpack'], rar: { mythic: 'mythic ★', legend: 'legendary', epic: 'epic', rare: 'rare', common: 'common' },
@@ -156,27 +159,73 @@ const pad = (n) => String(n).padStart(2, '0');
 const stOf = (x, t) => (x.kind === 'edu' ? [t.st.edu, 'ok'] : [x.st === 'progress' ? `${t.st.progress} ${x.c.progress}%` : t.st[x.st], x.st]);
 
 
-/* ── lista en texto plano: se lee sin interactuar (la rueda queda como extra opcional) ── */
-const EDU_ORDER = ['tsu-ciberseguridad', 'ingenieria-sistemas', 'bachillerato-software', 'irsi-ciberseguridad'];
+/* ── vista por defecto: línea de tiempo de estudios + certificaciones agrupadas por área ──
+   Se lee sin interactuar; la rueda queda como extra opcional. Solo usa datos de formacion-data.js. */
 const AREA_ORDER = ['seguridad', 'cloud', 'dev', 'gestion', 'redes'];
-const eduSorted = () => [...EDUCATION].sort((a, b) => (EDU_ORDER.indexOf(a.id) + 99) % 99 - (EDU_ORDER.indexOf(b.id) + 99) % 99);
-const certSorted = () => [...CERTS].sort((a, b) => AREA_ORDER.indexOf(a.area) - AREA_ORDER.indexOf(b.area) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || b.issued.localeCompare(a.issued));
-function plainList(t) {
+const AREA_CSS = { seguridad: 'var(--green)', cloud: 'var(--blue)', dev: 'var(--orange)', gestion: 'var(--yellow)', redes: 'var(--cyan)' };
+// línea de tiempo: lo más reciente arriba (por año de inicio), como un git log
+const eduSorted = () => [...EDUCATION].sort((a, b) => b.start - a.start);
+const certsIn = (area) => CERTS.filter((c) => c.area === area).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || b.issued.localeCompare(a.issued));
+const areasUsed = () => AREA_ORDER.filter((a) => CERTS.some((c) => c.area === a));
+
+function eduTimeline(t) {
   const f = FL[ctx.lang];
-  const edu = eduSorted().map((e) => {
+  return eduSorted().map((e) => {
     const c = e[ctx.lang];
+    const st = e.state || (e.end ? 'fin' : 'curso');
     const when = e.start > NOW.getFullYear() ? `${f.starts} ${e.start}` : `${e.start} — ${e.end ?? t.now}`;
-    return `<li class="fl-row"><span class="fl-name">${esc(c.title)}</span><span class="fl-meta">${esc(e.schoolFull || e.school)} · ${esc(when)} · ${esc(c.status)}</span></li>`;
+    const school = e.web ? `<a href="${esc(e.web)}" target="_blank" rel="noopener">${esc(e.schoolFull || e.school)}</a>` : esc(e.schoolFull || e.school);
+    const extra = c.extra.map(([k, v]) => `<p class="fe-x"><span class="k">${esc(k)}</span> ${esc(v)}</p>`).join('');
+    return `<li class="fe-it s-${st}">
+      <span class="fe-dot" aria-hidden="true">${SG[st]}</span>
+      <p class="fe-when">${st === 'prox' ? '' : `<span class="y">${esc(when)}</span> `}<span class="fe-st">${esc(c.status)}</span></p>
+      <h4 class="fe-t">${esc(c.title)}</h4>
+      <p class="fe-org">${school}</p>${extra}
+    </li>`;
   }).join('');
-  const certs = certSorted().map((c) => {
-    const name = c.li ? `<a href="${esc(c.li)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name);
-    const tag = c.area === 'seguridad' ? ` <span class="fl-tag">${t.listSec}</span>` : '';
-    return `<li class="fl-row"><span class="fl-name">${name}${tag}</span><span class="fl-meta">${esc(c.issuer)} · ${esc(fmt(c.issued, t))}</span></li>`;
+}
+
+function certGroups(t) {
+  return areasUsed().map((area) => {
+    const items = certsIn(area).map((c) => {
+      const star = c.featured ? `<span class="fc-star" title="${t.star}">★<span class="sr-only"> ${t.star}</span></span>` : '';
+      const body = `<span class="fc-n">${esc(c.name)}${star}</span><span class="fc-m">${esc(c.issuer)} · ${esc(fmt(c.issued, t))}</span>`;
+      return `<li>${c.li
+        ? `<a class="fc-it" href="${esc(c.li)}" target="_blank" rel="noopener">${body}<span class="fc-go" aria-hidden="true">↗</span><span class="sr-only"> ${t.liNew}</span></a>`
+        : `<p class="fc-it">${body}</p>`}</li>`;
+    }).join('');
+    const hidden = certArea !== 'all' && certArea !== area ? ' hidden' : '';
+    return `<section class="fc-g" data-area="${area}" style="--c:${AREA_CSS[area]}"${hidden} aria-labelledby="fc-${area}">
+      <h4 class="fc-gh" id="fc-${area}">${esc(t.area[area])}/ <span class="ct">${certsIn(area).length}</span></h4>
+      <ul class="fc-ul">${items}</ul>
+    </section>`;
   }).join('');
+}
+
+function plainList(t) {
+  const tabs = [['all', t.all, CERTS.length], ...areasUsed().map((a) => [a, t.area[a], certsIn(a).length])]
+    .map(([id, label, n]) => `<button type="button" data-farea="${id}" aria-pressed="${certArea === id}" style="--c:${AREA_CSS[id] || 'var(--green)'}">${esc(label)} <span class="ct">${n}</span></button>`).join('');
   return `<div class="frm-list">
-      <section class="fl-col" aria-labelledby="fl-edu"><h3 class="fl-h" id="fl-edu"><span class="tx-comment">$</span> ls -l ~/${t.listEdu}</h3><ul class="fl-ul">${edu}</ul></section>
-      <section class="fl-col" aria-labelledby="fl-certs"><h3 class="fl-h" id="fl-certs"><span class="tx-comment">$</span> ls -l ~/${t.listCerts} <span class="tx-comment">(${CERTS.length})</span></h3><ul class="fl-ul">${certs}</ul></section>
+      <section class="fe" aria-labelledby="fl-edu">
+        <h3 class="fl-h" id="fl-edu"><span class="tx-comment">$</span> ls -t ~/${t.listEdu} <span class="tx-comment">(${EDUCATION.length})</span></h3>
+        <ol class="fe-tl">${eduTimeline(t)}</ol>
+      </section>
+      <section class="fc" aria-labelledby="fl-certs">
+        <div class="fc-head">
+          <h3 class="fl-h" id="fl-certs"><span class="tx-comment">$</span> tree ~/${t.listCerts} <span class="tx-comment">(${CERTS.length})</span></h3>
+          <div class="tm-tabs tm-sm" data-tm="${t.listCerts}" role="group" aria-label="${t.filter}">${tabs}</div>
+        </div>
+        <div class="fc-groups">${certGroups(t)}</div>
+      </section>
     </div>`;
+}
+
+/* filtro por área: muestra solo ese grupo (todo = todos) */
+function setArea(sec, area) {
+  certArea = area;
+  sec.querySelectorAll('[data-farea]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.farea === area)));
+  sec.querySelectorAll('.fc-g').forEach((g) => { g.hidden = area !== 'all' && g.dataset.area !== area; });
+  sec.querySelector('.fc-groups').classList.toggle('one', area !== 'all');
 }
 
 export function mountFormation(section, { lang, motionOn, toast }) {
@@ -228,6 +277,8 @@ export function mountFormation(section, { lang, motionOn, toast }) {
     section.addEventListener('click', (e) => {
       const v = e.target.closest('[data-verify]');
       if (v) { verify(v); return; } /* el enlace se abre solo en otra pestaña */
+      const fa = e.target.closest('[data-farea]');
+      if (fa) { setArea(section, fa.dataset.farea); return; }
       const s = e.target.closest('[data-item]');
       if (s) select(s.dataset.item);
     });
