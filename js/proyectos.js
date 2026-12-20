@@ -107,13 +107,15 @@ function card(p, i) {
     </li>`;
   }
   // destacada: en vez de estado y cifras, de qué trata el proyecto (el «problema» del caso, ya confirmado)
-  const about = d?.problem ?? c.sum ?? c.out;
+  const about = c.about ?? d?.problem ?? c.sum ?? c.out;
+  const recog = c.recog ? `<p class="pc-recog"><a href="#premios"><span class="ic" aria-hidden="true">★</span>${c.recog}</a></p>` : '';
   return `<li class="pc is-feat" style="view-transition-name: pj-${p.slug}; --i:${i}">
     ${media}
     <div class="pc-body">
       <p class="pc-kick">${kicker}</p>
       <h3 class="pc-t">${c.title}</h3>
       <p class="pc-sum pc-about">${about}</p>
+      ${recog}
       ${key}
       <p class="pc-stack">${stack}</p>
       <div class="pc-foot">${open}${extLink}</div>
