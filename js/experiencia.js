@@ -1,20 +1,16 @@
-// Experiencia: «Tux en el ascensor». Un piso por trabajo (el primero abajo, el actual arriba).
-// Tux viaja en el ascensor; al llegar se abren las puertas y la ficha del trabajo aparece al lado.
-// La pestaña «git log» (por defecto) muestra todos los trabajos completos como lista de texto.
+// Experiencia: «git log» con todos los trabajos completos. A la izquierda, un ascensor decorativo
+// con Tux recorre en bucle un piso por trabajo (el más reciente arriba) y marca la tarjeta en la que se detiene.
 import { JOBS } from './data/experiencia-data.js';
 import { tuxSvg, pose } from './tux-poses.js';
 import { logoSvg } from './logos.js';
 import { openProject } from './proyectos.js';
 
 let ctx = null; // { lang, motionOn }
-let view = 'log'; // 'log' (lista completa, por defecto) | 'ev' (ascensor)
-let cur = JOBS[0].hash;
-let api = null; // { go, stop } del ascensor montado
+let api = null; // { stop } del bucle del ascensor montado
 
 const L = {
   es: {
     title: 'Experiencia', intro: 'Mis dos experiencias, la más reciente primero.',
-    tabs: ['git log', 'ascensor'], view: 'Vista de la experiencia', bld: 'Edificio: un piso por trabajo', floor: 'Piso',
     now: 'hoy', head: 'HEAD', kinds: { empleo: 'empresa', cliente: 'negocio', freelance: 'freelance', pasantia: 'pasantía' },
     sum: (n, y) => `${n} pisos · ${y}+ años`, hint: 'clic en un piso o <kbd>j</kbd>/<kbd>k</kbd> para subir y bajar', ground: 'PB · Sonsonate',
     oneHint: 'clic en una línea para ir a ese piso', caseLink: 'ver el caso: cifras, pruebas y decisiones →', cv: 'Descargar CV completo', y: 'a', m: 'm',
@@ -22,7 +18,6 @@ const L = {
   },
   en: {
     title: 'Experience', intro: 'My two roles, most recent first.',
-    tabs: ['git log', 'elevator'], view: 'Experience view', bld: 'Building: one floor per job', floor: 'Floor',
     now: 'now', head: 'HEAD', kinds: { empleo: 'company', cliente: 'business', freelance: 'freelance', pasantia: 'internship' },
     sum: (n, y) => `${n} floors · ${y}+ years`, hint: 'click a floor or press <kbd>j</kbd>/<kbd>k</kbd> to go up and down', ground: 'G · Sonsonate',
     oneHint: 'click a line to go to that floor', caseLink: 'see the case: numbers, tests and decisions →', cv: 'Download full CV', y: 'y', m: 'mo',
@@ -33,11 +28,6 @@ const L = {
 const ym = (s) => { const [y, m] = s.split('-').map(Number); return { y, m }; };
 const nowYm = () => { const d = new Date(); return { y: d.getFullYear(), m: d.getMonth() + 1 }; };
 const fmt = (s, t) => { const { y, m } = ym(s); return `${t.months[m - 1]} ${y}`; };
-function span(job, t) {
-  const a = ym(job.start); const b = job.end ? ym(job.end) : nowYm();
-  const total = (b.y - a.y) * 12 + (b.m - a.m) + 1; const yrs = Math.floor(total / 12), mos = total % 12;
-  return [yrs && `${yrs} ${t.y}`, mos && `${mos} ${t.m}`].filter(Boolean).join(' ');
-}
 const name = (v) => (typeof v === 'string' ? v : v[ctx.lang]);
 const floorOf = (j) => JOBS.length - JOBS.indexOf(j); // P1 = el primer trabajo
 const fl = (n) => (ctx.lang === 'es' ? `P${n}` : `F${n}`);
@@ -57,11 +47,10 @@ function detail(j, t) {
   </div>`;
 }
 
-export function mountExperience(section, { lang, motionOn, cvUrl, cvFile }) {
+export function mountExperience(section, { lang, motionOn }) {
   api?.stop();
   ctx = { lang, motionOn };
   const t = L[lang];
-  const years = nowYm().y - ym(JOBS.at(-1).start).y;
   section.className = 'exp';
   section.innerHTML = `<div class="exp-in">
     <header class="tx-sec-head">
@@ -69,105 +58,62 @@ export function mountExperience(section, { lang, motionOn, cvUrl, cvFile }) {
       <h2 class="tx-h2" id="h-experiencia">${t.title}</h2>
       <p class="exp-intro">${t.intro}</p>
     </header>
-    <div class="exp-bar">
-      <div class="exp-seg tm-tabs" data-tm="experiencia" role="group" aria-label="${t.view}">
-        <button type="button" data-view="log">${t.tabs[0]}</button>
-        <button type="button" data-view="ev">${t.tabs[1]}</button>
-      </div>
-    </div>
-    <div class="ev" id="expEv">
-      <div class="ev-bld" role="group" aria-label="${t.bld}">
-        <div class="ev-roof" aria-hidden="true"><span class="ant"></span><span class="sg">KARLA TOWER</span></div>
-        <div class="ev-body">
-          <div class="ev-shaft" aria-hidden="true"><div class="ev-cab" id="evCab"><span class="ev-led" id="evLed">${fl(floorOf(JOBS.find((j) => j.hash === cur)))}</span><div class="ev-in">${tuxSvg('ev-tux')}</div><span class="ev-door l"></span><span class="ev-door r"></span></div></div>
-          <ol class="ev-floors">${JOBS.map((j) => `<li><button type="button" class="ev-fl k-${j.kind}" data-h="${j.hash}" aria-label="${t.floor} ${floorOf(j)}: ${j[lang].role} @ ${name(j.company)}"><span class="ev-n">${fl(floorOf(j))}</span><span class="ev-plate"><b>${name(j.company)}</b><small>${j[lang].role} · ${j.start.slice(0, 4)}</small></span><span class="ev-win" aria-hidden="true">${'<i></i>'.repeat(4)}</span></button></li>`).join('')}</ol>
+    <div class="exp-one" id="expOne">
+      <div class="ev-lift" aria-hidden="true">
+        <div class="ev-shaft" style="--n:${JOBS.length}">
+          <div class="ev-cab open" id="evCab"><span class="ev-led" id="evLed">${fl(floorOf(JOBS[0]))}</span><div class="ev-in">${tuxSvg('ev-tux')}</div><span class="ev-door l"></span><span class="ev-door r"></span></div>
+          ${JOBS.map((j, i) => `<span class="ev-mark" style="--i:${i}">${fl(floorOf(j))}</span>`).join('')}
         </div>
-        <div class="ev-ground" aria-hidden="true"></div>
+        <div class="ev-ground"></div>
       </div>
-      <div class="ev-side"><p class="ev-panel" aria-hidden="true">${JOBS.map((j) => `<span data-key="${j.hash}">${floorOf(j)}</span>`).join('')}</p><div id="evDet" aria-live="polite"></div><p class="tx-comment ev-hint">${t.hint}</p></div>
-    </div>
-    <div class="exp-one" id="expOne" hidden>
       <ol class="ev-log">${JOBS.map((j) => `<li class="ev-log-item" data-log="${j.hash}">${detail(j, t)}</li>`).join('')}</ol>
     </div>
-    <!-- sin botón de CV aquí: ya está en el hero, la barra superior y Contacto -->
   </div>`;
 
-  section.querySelector('.exp-seg').addEventListener('click', (e) => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view); });
   if (!section.dataset.caseBound) { // la sección persiste entre montajes (cambio de idioma): un solo listener
     section.dataset.caseBound = '1';
     section.addEventListener('click', (e) => { const c = e.target.closest('[data-case]'); if (c && !openProject(c.dataset.case)) location.hash = 'proyectos'; });
   }
-  api = elevator(section, t);
-  setView(view);
+  api = lift(section);
 }
 
-function elevator(section, t) {
+/* Bucle del ascensor: baja y sube piso a piso; en cada parada abre puertas y marca la tarjeta.
+   Solo corre con la sección a la vista y con las animaciones activadas; si no, queda quieto en el puesto actual. */
+function lift(section) {
   const cab = section.querySelector('#evCab'); const tux = section.querySelector('.ev-tux'); const led = section.querySelector('#evLed');
-  const floors = [...section.querySelectorAll('.ev-fl')];
-  const timers = []; let busy = null; let dead = false;
-  const motion = () => ctx.motionOn();
-  pose(tux, 'front');
-  const fOf = (h) => floors.find((x) => x.dataset.h === h);
-  const place = (h) => { const f = fOf(h); cab.style.setProperty('--y', `${f.parentElement.offsetTop}px`); cab.style.setProperty('--hh', `${f.offsetHeight}px`); };
-  const show = (h) => {
-    floors.forEach((f) => { f.classList.toggle('on', f.dataset.h === h); f.setAttribute('aria-pressed', String(f.dataset.h === h)); });
-    section.querySelectorAll('[data-key]').forEach((k) => { k.classList.toggle('on', k.dataset.key === h); k.classList.remove('pending'); });
-    const j = JOBS.find((x) => x.hash === h); const el = section.querySelector('#evDet');
-    el.innerHTML = detail(j, t);
-  };
-  const go = (h) => {
+  const items = [...section.querySelectorAll('.ev-log-item')];
+  const n = JOBS.length; const order = n > 1 ? [...Array(n).keys(), ...Array.from({ length: n - 2 }, (_, k) => n - 2 - k)] : [0];
+  let step = 0; let at = 0; let timer = null; let visible = false; let dead = false;
+  const mark = (i) => { items.forEach((el, k) => el.classList.toggle('is-here', k === i)); led.textContent = fl(floorOf(JOBS[i])); cab.style.setProperty('--i', i); };
+  pose(tux, 'front'); mark(0);
+  const wait = (ms, fn) => { clearTimeout(timer); timer = setTimeout(fn, ms); };
+  const next = () => {
     if (dead) return;
-    const job = JOBS.find((j) => j.hash === h); const from = floorOf(JOBS.find((j) => j.hash === cur)); const to = floorOf(job);
-    if (h === cur) { if (!busy) { place(h); led.textContent = fl(to); cab.classList.add('open'); show(h); } return; }
-    cur = h; clearTimeout(busy);
-    section.querySelectorAll('[data-key]').forEach((k) => k.classList.toggle('pending', k.dataset.key === h));
-    if (!motion()) { place(h); led.textContent = fl(to); cab.classList.add('open'); show(h); busy = null; return; }
-    cab.classList.remove('open'); pose(tux, to > from ? 'yay' : 'front');
-    const ms = 280 + Math.abs(to - from) * 320; cab.style.setProperty('--ms', `${ms}ms`);
-    busy = setTimeout(() => {
-      place(h); let n = from; const dir = Math.sign(to - from);
-      const tick = setInterval(() => { if (n === to) return clearInterval(tick); n += dir; led.textContent = fl(n); }, ms / Math.max(1, Math.abs(to - from)));
-      timers.push(tick);
-      busy = setTimeout(() => {
-        led.textContent = fl(to); cab.classList.add('open'); pose(tux, 'yay'); show(h);
-        busy = setTimeout(() => { pose(tux, 'front'); busy = null; }, 700);
-      }, ms);
-    }, 240);
+    if (!visible || !ctx.motionOn()) { mark(0); at = 0; step = 0; cab.classList.add('open'); pose(tux, 'front'); return; }
+    step = (step + 1) % order.length; const to = order[step];
+    cab.classList.remove('open'); pose(tux, to < at ? 'yay' : 'front');
+    wait(420, () => {
+      cab.style.setProperty('--i', to);
+      wait(1100, () => {
+        at = to; mark(to); cab.classList.add('open'); pose(tux, 'yay');
+        wait(700, () => { pose(tux, 'front'); wait(2600, next); });
+      });
+    });
   };
-  section.querySelector('.ev-floors').addEventListener('click', (e) => { const f = e.target.closest('.ev-fl'); if (f) go(f.dataset.h); });
-  section.querySelector('#expEv').addEventListener('keydown', (e) => {
-    const d = { k: -1, ArrowUp: -1, j: 1, ArrowDown: 1 }[e.key]; if (!d) return;
-    e.preventDefault(); e.stopPropagation();
-    const i = JOBS.findIndex((j) => j.hash === cur); const n = JOBS[Math.max(0, Math.min(JOBS.length - 1, i + d))];
-    go(n.hash); fOf(n.hash).focus();
-  });
-  const ro = new ResizeObserver(() => place(cur));
-  ro.observe(section.querySelector('.ev-floors'));
-  requestAnimationFrame(() => { place(cur); cab.classList.add('open'); show(cur); });
-  return { go, stop: () => { dead = true; clearTimeout(busy); timers.forEach(clearInterval); ro.disconnect(); } };
+  const io = new IntersectionObserver(([e]) => {
+    const was = visible; visible = e.isIntersecting;
+    if (visible && !was) wait(1200, next); else if (!visible) { clearTimeout(timer); next(); }
+  }, { threshold: 0.25 });
+  io.observe(section.querySelector('#expOne'));
+  return { stop: () => { dead = true; clearTimeout(timer); io.disconnect(); } };
 }
 
-export function setView(v) {
-  view = v === 'ev' ? 'ev' : 'log';
-  const sec = document.getElementById('experiencia');
-  if (!sec?.querySelector('#expEv')) return;
-  sec.querySelector('#expEv').hidden = view !== 'ev';
-  sec.querySelector('#expOne').hidden = view !== 'log';
-  sec.querySelectorAll('.exp-seg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
-  if (view === 'ev') requestAnimationFrame(() => api && document.getElementById('evCab') && api.go(cur));
-}
-
-/** Va al piso de un trabajo (desde el prompt: git show <hash>). Acepta el hash completo o su inicio. */
+/** Lleva a la tarjeta de un trabajo (desde el prompt: git show <hash>). Acepta el hash completo o su inicio. */
 export function showCommit(prefix, { scroll = false } = {}) {
   const job = JOBS.find((j) => j.hash.startsWith(String(prefix).toLowerCase()));
   if (!job) return null;
-  if (view === 'log') {
-    const el = document.querySelector(`#expOne [data-log="${job.hash}"]`);
-    if (scroll) el?.scrollIntoView({ behavior: ctx.motionOn() ? 'smooth' : 'auto', block: 'center' });
-    return job;
-  }
-  api?.go(job.hash);
-  if (scroll) document.getElementById('expEv')?.scrollIntoView({ behavior: ctx.motionOn() ? 'smooth' : 'auto', block: 'center' });
+  const el = document.querySelector(`#expOne [data-log="${job.hash}"]`);
+  if (scroll) el?.scrollIntoView({ behavior: ctx.motionOn() ? 'smooth' : 'auto', block: 'center' });
   return job;
 }
 export const jobHashes = () => JOBS.map((j) => j.hash);

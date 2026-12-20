@@ -8,11 +8,6 @@
 .exp-sum { font: 400 var(--t-sm)/calc(20px * var(--fs)) var(--font-mono); }
 .exp-cmd { margin-top: calc(var(--space-2) * -1); }
 
-/* selector de vista */
-.exp-seg { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
-.exp-seg button { height: 30px; padding: 0 12px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--fg-muted); font: 500 var(--t-sm)/1 var(--font-mono); cursor: pointer; }
-.exp-seg button:hover { color: var(--fg); }
-.exp-seg button[aria-pressed="true"] { background: var(--surface-hi); color: var(--fg); box-shadow: inset 0 -2px 0 var(--blue); }
 
 /* línea de tiempo */
 .tx-log { display: grid; margin: 0; padding: 0; list-style: none; }
@@ -99,23 +94,12 @@ html:not([data-motion="off"]) .exp-log > li:not(.in)::before { transform: scaleY
 }
 
 
-/* ══ Tux en el ascensor (reemplaza la vista git log; respaldo en el scratchpad) ══ */
+/* ══ git log con el ascensor de Tux en bucle al lado ══ */
 .exp .k-empleo { --c: var(--blue); } .exp .k-freelance { --c: var(--green); } .exp .k-pasantia { --c: var(--magenta); }
-.ev, .exp-one { font: 400 var(--t-sm)/calc(21px * var(--fs)) var(--font-mono); color: var(--fg); }
-.ev p { margin: 0; }
-.ev kbd { font: inherit; color: var(--cyan); }
-.ev .hash, .exp-one .hash { color: var(--yellow); }
-.ev .hd, .exp-one .hd { color: var(--cyan); font-weight: 700; }
-.ev-fl:focus-visible, .exp-one button:focus-visible { outline: 1px solid var(--blue); outline-offset: -1px; }
+.exp-one { font: 400 var(--t-sm)/calc(21px * var(--fs)) var(--font-mono); color: var(--fg); }
+.exp-one .hash { color: var(--yellow); }
+.exp-one .hd { color: var(--cyan); font-weight: 700; }
 /* ── Tux en el ascensor ── */
-.ev { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
-.ev-bld { max-width: 460px; }
-.ev-roof { position: relative; display: grid; place-items: center; height: 46px; margin: 0 18px; border: 1px solid var(--line); border-bottom: 0; border-radius: 6px 6px 0 0; background: var(--surface); }
-.ev-roof .ant { position: absolute; left: 50%; bottom: 100%; width: 1px; height: 22px; background: var(--line); }
-.ev-roof .ant::after { content: ''; position: absolute; top: -3px; left: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--red); animation: ev-blink 1.6s steps(1) infinite; }
-@keyframes ev-blink { 50% { opacity: .25; } }
-.ev-roof .sg { font-size: calc(11px * var(--fs)); letter-spacing: .3em; color: var(--cyan); }
-.ev-body { position: relative; display: grid; grid-template-columns: 76px minmax(0, 1fr); border: 1px solid var(--line); background: var(--bg); }
 .ev-shaft { position: relative; border-right: 1px solid var(--line); background: repeating-linear-gradient(0deg, transparent 0 11px, color-mix(in srgb, var(--line) 50%, transparent) 11px 12px); }
 .ev-shaft::before, .ev-shaft::after { content: ''; position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
 .ev-shaft::before { left: 14px; } .ev-shaft::after { right: 14px; }
@@ -126,26 +110,7 @@ html:not([data-motion="off"]) .exp-log > li:not(.in)::before { transform: scaleY
 .ev-door { position: absolute; z-index: 2; top: 16px; bottom: 0; width: 50%; background: color-mix(in srgb, var(--fg-muted) 30%, var(--surface)); transition: transform .35s ease; }
 .ev-door.l { left: 0; border-right: 1px solid var(--line); } .ev-door.r { right: 0; border-left: 1px solid var(--line); }
 .ev-cab.open .ev-door.l { transform: translateX(-100%); } .ev-cab.open .ev-door.r { transform: translateX(100%); }
-.ev-floors { margin: 0; padding: 0; list-style: none; }
-.ev-floors li + li { border-top: 1px solid var(--line); }
-.ev-fl { display: grid; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; grid-template-columns: 4ch minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 64px; padding: 8px 12px; }
-.ev-fl:hover { background: var(--surface); }
-.ev-fl.on { background: color-mix(in srgb, var(--c) 10%, transparent); }
-.ev-n { color: var(--c); font-weight: 700; }
-.ev-plate { display: grid; min-width: 0; }
-.ev-plate b, .ev-plate small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ev-plate b { font-weight: 600; color: var(--fg); }
-.ev-plate small { font-size: calc(11px * var(--fs)); color: var(--comment); }
-.ev-win { display: grid; grid-template-columns: repeat(2, 9px); gap: 3px; }
-.ev-win i { width: 9px; height: 9px; border-radius: 1px; background: var(--surface-hi); }
-.ev-fl.on .ev-win i:nth-child(odd), .ev-fl.on .ev-win i:nth-child(4) { background: color-mix(in srgb, var(--yellow) 70%, transparent); }
 .ev-ground { height: 26px; margin: 0 -10px; border-top: 2px solid var(--line); font-size: calc(11px * var(--fs)); line-height: 24px; text-align: center; color: var(--comment); }
-.ev-side { display: grid; gap: 12px; position: sticky; top: 0; }
-.ev-panel { display: flex; gap: 6px; }
-.ev-panel span { display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid var(--line); border-radius: 50%; font-size: calc(11px * var(--fs)); color: var(--comment); }
-.ev-panel span.pending { border-color: var(--orange); color: var(--orange); box-shadow: 0 0 6px color-mix(in srgb, var(--orange) 45%, transparent); }
-.ev-panel span.on { border-color: var(--cyan); color: var(--cyan); }
-.ev-hint { font-size: var(--t-xs); }
 [data-motion="off"] .ev-cab, [data-motion="off"] .ev-door { transition: none; }
 .ev-det { padding: 14px 16px; border-left: 2px solid var(--line); border-radius: 0 4px 4px 0; background: var(--surface); }
 /* el borde no codifica el tipo (eso ya lo dice el metadato): solo marca el puesto en curso, como HEAD en git log */
@@ -167,26 +132,14 @@ html:not([data-motion="off"]) .exp-log > li:not(.in)::before { transform: scaleY
 .ev-diff li { padding-left: 2ch; text-indent: -2ch; }
 .ev-diff .pl { display: inline-block; width: 2ch; text-indent: 0; color: var(--green); font-weight: 700; }
 .ev-diff b { color: var(--fg); font-weight: 700; }
-.ev-side .tx-tags { margin: 0; }
 .ev-det.in { animation: ev-in .3s ease; }
 @keyframes ev-in { from { opacity: 0; transform: translateY(4px); } }
-.ev-one { margin: 0; padding: 0; list-style: none; }
-.ev-one button { display: block; width: 100%; padding: 4px 8px; border: 0; border-radius: 3px; background: none; color: var(--fg); font: inherit; text-align: left; cursor: pointer; }
-.ev-one button:hover { background: var(--surface); }
-.ev-one .rf { color: var(--c); }
-.exp-one .ev-hint { margin: 8px 0 0; font-size: var(--t-xs); }
 .exp-end { padding-left: 0; }
-@media (max-width: 760px) { .ev { grid-template-columns: minmax(0, 1fr); } .ev-side { position: static; } .ev-bld { max-width: none; } }
-@media (max-width: 560px) { .ev-body { grid-template-columns: 62px minmax(0, 1fr); } .ev-win { display: none; } }
-.ev { margin-top: 18px; }
-.ev-fl { min-height: 76px; }
 /* iconos del stack en la tarjeta (pixel art de logos.js; monograma si no hay logo) */
 .ev-stack li { display: inline-flex; align-items: center; gap: 6px; }
 .ev-ico { flex: none; display: grid; place-items: center; width: 14px; height: 14px; }
 .ev-ico svg { display: block; width: 100%; height: 100%; }
 .ev-ico i { width: 14px; height: 14px; border-radius: 2px; background: var(--surface-hi); color: var(--fg); font: 700 calc(9px * var(--fs))/calc(14px * var(--fs)) var(--font-mono); font-style: normal; text-align: center; }
-/* la torre ocupa su ancho y el detalle queda más cerca */
-@media (min-width: 761px) { .ev { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 80px; } }
 .exp .k-cliente { --c: var(--teal); }
 .ev-sum .ev-link { color: var(--blue); text-decoration: none; border-bottom: 1px dashed color-mix(in srgb, var(--blue) 50%, transparent); } /* enlace = azul */
 .ev-sum .ev-link:hover { border-bottom-style: solid; }
@@ -199,8 +152,20 @@ html:not([data-motion="off"]) .exp-log > li:not(.in)::before { transform: scaleY
 .ev-log-item { display: flex; flex-direction: column; } .ev-log-item > .ev-det { flex: 1; }
 .ev-log .ev-det { padding: var(--space-6); }
 @media (max-width: 560px) { .ev-log .ev-det { padding: var(--space-4); } .ev-sum, .ev-diff { margin-top: var(--space-3) !important; } .ev-diff { margin-bottom: var(--space-3); } }
-#expEv[hidden], #expOne[hidden] { display: none; }
 /* enlace al caso completo: las cifras viven en Proyectos, aquí solo se apunta a ellas */
 .ev-case { margin: 0 0 var(--space-4) !important; }
 .ev-case-btn { min-height: 32px; padding: 0; border: 0; background: none; color: var(--blue); font: 500 var(--t-sm)/1.4 var(--font-mono); text-align: left; cursor: pointer; border-bottom: 1px dashed color-mix(in srgb, var(--blue) 50%, transparent); }
 .ev-case-btn:hover { border-bottom-style: solid; }
+
+/* ascensor decorativo junto al git log: un piso por trabajo (el más reciente arriba), Tux viaja en bucle */
+.exp-one { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+.ev-lift { position: sticky; top: 80px; --fh: 76px; }
+.ev-shaft { position: relative; height: calc(var(--n) * var(--fh)); border: 1px solid var(--line); border-bottom: 0; background: var(--bg) repeating-linear-gradient(0deg, transparent 0 11px, color-mix(in srgb, var(--line) 50%, transparent) 11px 12px); }
+.ev-cab { --hh: var(--fh); --y: calc(var(--i, 0) * var(--fh)); --ms: 1100ms; }
+.ev-mark { position: absolute; z-index: 0; left: 50%; transform: translateX(-50%); top: calc(var(--i) * var(--fh) + var(--fh) / 2 - 7px); line-height: 14px; font-size: calc(10px * var(--fs)); color: var(--fg-muted); }
+.ev-ground { height: 0; margin: 0 -8px; border-top: 2px solid var(--line); }
+/* tarjeta en la que está el ascensor */
+.ev-log-item .ev-det { transition: border-color .3s, background-color .3s; }
+.ev-log-item.is-here .ev-det { border-left-color: var(--accent); background: color-mix(in srgb, var(--accent) 5%, var(--surface)); }
+@media (max-width: 760px) { .exp-one { grid-template-columns: minmax(0, 1fr); } .ev-lift { display: none; } }
+[data-motion="off"] .ev-log-item .ev-det { transition: none; }

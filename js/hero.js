@@ -1,6 +1,6 @@
 import { AWAKE, drawSprite } from './sprite.js';
 import { mountProjects, setFilter, normType, openProject } from './proyectos.js';
-import { mountExperience, setView, showCommit, jobHashes } from './experiencia.js';
+import { mountExperience, showCommit, jobHashes } from './experiencia.js';
 import { mountStack, setCat, setQuery, normCat, focusStack } from './stack.js';
 import { mountFormation, openInventory, ITEM_IDS } from './formacion.js';
 import { mountAwards, showAwardsLog, replayAwards } from './premios.js';
@@ -154,7 +154,7 @@ function renderNav() {
   $('#workspaces').innerHTML = SECTIONS.map((s, i) => `<a href="#${s.id}" data-ws="${s.id}" data-tip="${s[lang]}" data-kh="${lang === 'es' ? 'tecla' : 'key'} ${i + 1}" aria-label="${i + 1} · ${s[lang]}"><b>${i + 1}</b><span>${s[lang].toLowerCase()}</span></a>`).join('');
   $('#sections').innerHTML = SECTIONS.map((s) => `<section id="${s.id}" aria-labelledby="h-${s.id}"></section>`).join('');
   mountProjects($('#proyectos'), { lang, motionOn, toast, openPost: (slug) => openPost(slug, { scroll: true }) });
-  mountExperience($('#experiencia'), { lang, motionOn, cvUrl: cvUrl(), cvFile: CV_FILE });
+  mountExperience($('#experiencia'), { lang, motionOn });
   mountStack($('#stack'), { lang, motionOn });
   mountFormation($('#formacion'), { lang, motionOn, toast });
   mountWriteups($('#writeups'), { lang, motionOn, toast });
@@ -342,12 +342,11 @@ function filterCmd(arg = '') {
   setFilter(type, { scroll: true });
   print(`<span class="ok">→</span> ls ~/proyectos --tipo=${type}`);
 }
-// experiencia: "git log" (lista), "git show <hash>"; el ascensor se elige con su pestaña
+// experiencia: "git log" (lista), "git show <hash>"
 function gitCmd(arg = '') {
   const [sub, ...rest] = arg.trim().split(/\s+/);
   if (sub === 'log') {
     const one = rest.includes('--oneline');
-    setView('log');
     print(`<span class="ok">→</span> git log${one ? ' --oneline' : ''}`);
     return go('experiencia');
   }
