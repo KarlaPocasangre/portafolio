@@ -2,9 +2,11 @@
 //   1. Estudios: una fila por título, con periodo, institución y estado.
 //   2. Certificaciones destacadas (featured en los datos): tarjetas grandes, siempre visibles.
 //   3. «Ver las N restantes»: lista compacta opcional, plegada por defecto.
+//   4. «ver como inventario»: la rueda RPG anterior, opcional y plegada (formacion-rueda.js).
 // Todo sale de data/formacion-data.js; aquí no se añade ningún dato.
 import { EDUCATION, CERTS } from './data/formacion-data.js';
 import { logoSvg } from './logos.js';
+import { mountWheel, openWheel } from './formacion-rueda.js';
 
 let ctx = null; // { lang, motionOn, toast }
 let showRest = false; // «ver las restantes»: se recuerda al cambiar de idioma
@@ -106,9 +108,11 @@ export function mountFormation(section, { lang, motionOn, toast }) {
         <ul class="fr2-list">${REST.map((c) => restRow(c, t)).join('')}</ul>
       </div>` : ''}
     </section>
+    <div class="frm-whost"></div>
   </div>`;
 
   section.querySelector('.frm2-more')?.addEventListener('click', () => setRest(!showRest));
+  mountWheel(section.querySelector('.frm-whost'), { lang, motionOn, toast });
 }
 
 function setRest(open) {
@@ -127,10 +131,15 @@ function setRest(open) {
 export function openInventory(id, { scroll = true } = {}) {
   if (!ctx) return false;
   const sec = document.getElementById('formacion');
-  if (!id) { if (scroll) sec?.scrollIntoView({ behavior: ctx.motionOn() ? 'smooth' : 'auto' }); return true; }
+  if (!id) {
+    openWheel(null);
+    if (scroll) (sec?.querySelector('.frm-whost') ?? sec)?.scrollIntoView({ behavior: ctx.motionOn() ? 'smooth' : 'auto', block: 'start' });
+    return true;
+  }
   const x = [...EDUCATION, ...CERTS].find((y) => y.id === id || y.id.startsWith(id));
   if (!x) return false;
   if (REST.includes(x)) setRest(true);
+  if (sec?.querySelector('.frm-wheel')?.open) openWheel(x.id);
   const el = document.getElementById(`fm-${x.id}`);
   if (!el) return false;
   el.classList.remove('is-hl'); void el.offsetWidth; el.classList.add('is-hl');

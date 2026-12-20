@@ -361,7 +361,7 @@ function gitCmd(arg = '') {
 }
 function certsCmd() {
   openInventory(null);
-  print(`<span class="ok">→</span> cd ~/formacion <span class="m"><span class="hm" aria-hidden="true">#</span> ${lang === 'es' ? 'estudios y certificaciones destacadas' : 'education and key certifications'}</span>`);
+  print(`<span class="ok">→</span> inventory --wheel <span class="m"><span class="hm" aria-hidden="true">#</span> ${lang === 'es' ? 'estudios = equipo · certificaciones = objetos' : 'education = gear · certifications = items'}</span>`);
 }
 /* `inventory [objeto]`, `equip <objeto>`: abre la ficha de ese objeto */
 function inventoryCmd(arg = '') {
