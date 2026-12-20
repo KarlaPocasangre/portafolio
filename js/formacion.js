@@ -16,7 +16,7 @@ const L = {
     title: 'Formación y certificaciones', intro: 'Estudios y certificaciones, con la ciberseguridad primero.',
     edu: 'Estudios', certs: 'Certificaciones destacadas', rest: 'Otras certificaciones',
     count: (f, n) => `${f} destacadas de ${n}`,
-    more: (n) => `ver las ${n} restantes`, less: 'ocultar las restantes',
+    more: (n) => `ver las ${n} restantes`, less: 'ocultar las restantes', wheel: 'ver como inventario (rueda interactiva)',
     cred: 'ver credencial', newTab: '(LinkedIn, abre en otra pestaña)', issued: 'emitida', serial: 'id',
     now: 'actualidad', web: 'sitio oficial',
     area: { cloud: 'cloud', seguridad: 'seguridad', redes: 'redes · linux', gestion: 'gestión de TI', dev: 'desarrollo' },
@@ -26,7 +26,7 @@ const L = {
     title: 'Education & certifications', intro: 'Degrees and certifications, cybersecurity first.',
     edu: 'Education', certs: 'Key certifications', rest: 'Other certifications',
     count: (f, n) => `${f} featured of ${n}`,
-    more: (n) => `show the other ${n}`, less: 'hide the others',
+    more: (n) => `show the other ${n}`, less: 'hide the others', wheel: 'view as inventory (interactive wheel)',
     cred: 'view credential', newTab: '(LinkedIn, opens in a new tab)', issued: 'issued', serial: 'id',
     now: 'present', web: 'official site',
     area: { cloud: 'cloud', seguridad: 'security', redes: 'networking · linux', gestion: 'IT management', dev: 'development' },
@@ -102,19 +102,28 @@ export function mountFormation(section, { lang, motionOn, toast }) {
     <section class="frm2-blk" aria-labelledby="fm-h-certs">
       <h3 class="frm2-h" id="fm-h-certs"><span class="hm" aria-hidden="true">##</span> ${t.certs} <span class="frm2-n">${t.count(FEATURED.length, CERTS.length)}</span></h3>
       <ul class="fc2-grid">${FEATURED.map((c) => featCard(c, t)).join('')}</ul>
-      ${REST.length ? `<button type="button" class="frm2-more" aria-expanded="${showRest}" aria-controls="fm-rest">
-        <span class="pr" aria-hidden="true">${showRest ? '−' : '+'}</span> <span class="lb">${showRest ? t.less : t.more(REST.length)}</span>
-      </button>
-      <div class="frm2-rest" id="fm-rest" ${showRest ? '' : 'hidden'}>
+      <div class="frm2-acts">
+        ${REST.length ? `<button type="button" class="frm2-more" aria-expanded="${showRest}" aria-controls="fm-rest">
+          <span class="pr" aria-hidden="true">${showRest ? '−' : '+'}</span> <span class="lb">${showRest ? t.less : t.more(REST.length)}</span>
+        </button>` : ''}
+        <button type="button" class="frm2-inv" aria-expanded="false" aria-controls="fm-whost"><span class="pr" aria-hidden="true">▸</span> <span class="lb">${t.wheel}</span></button>
+      </div>
+      ${REST.length ? `<div class="frm2-rest" id="fm-rest" ${showRest ? '' : 'hidden'}>
         <h4 class="sr-only">${t.rest}</h4>
         <ul class="fr2-list">${REST.map((c) => restRow(c, t)).join('')}</ul>
       </div>` : ''}
     </section>
-    <div class="frm-whost"></div>
+    <div class="frm-whost" id="fm-whost"></div>
   </div>`;
 
   section.querySelector('.frm2-more')?.addEventListener('click', () => setRest(!showRest));
   mountWheel(section.querySelector('.frm-whost'), { lang, motionOn, toast });
+  // el botón de la fila de acciones abre/cierra el desplegable de la rueda (su summary queda oculto)
+  const inv = section.querySelector('.frm2-inv'); const det = section.querySelector('.frm-wheel');
+  const syncInv = () => { inv.setAttribute('aria-expanded', String(det.open)); inv.querySelector('.pr').textContent = det.open ? '▾' : '▸'; };
+  inv.addEventListener('click', () => { det.open = !det.open; if (det.open && ctx.motionOn()) setTimeout(() => det.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60); });
+  det.addEventListener('toggle', syncInv);
+  syncInv();
 }
 
 function setRest(open) {

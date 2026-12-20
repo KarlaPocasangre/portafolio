@@ -78,3 +78,14 @@ html[data-motion="off"] :is(.frm2-rest, .is-hl) { animation: none; }
   .fe2, .fc2 { padding: var(--space-4); }
   .frm2-more { width: 100%; justify-content: center; }
 }
+
+/* fila de acciones: «ver las N restantes» a la izquierda, «ver como inventario» a la derecha */
+.frm2-acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-6); }
+.frm2-acts .frm2-more { margin-top: 0; }
+.frm2-inv { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 40px; margin-left: auto; padding: 0 var(--space-2); border: 0; background: none; color: var(--accent); font: 500 var(--t-sm)/1 var(--font-mono); cursor: pointer; }
+.frm2-inv:hover .lb { text-decoration: underline; text-underline-offset: 3px; }
+.frm2-inv:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.frm-whost .frm-wheel-sum { display: none; } /* lo sustituye .frm2-inv */
+.frm-whost .frm-wheel:not([open]) { display: none; }
+.frm.frm-whost:has(.frm-wheel:not([open])) { margin-top: 0; }
+@media (max-width: 560px) { .frm2-inv { margin-left: 0; width: 100%; justify-content: center; } }

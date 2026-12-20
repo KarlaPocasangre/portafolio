@@ -250,3 +250,11 @@ html[data-motion="off"] .awd-v.swap { animation: none; }
 .nv-tabs { display: none; }
 .nv-sl:not(.cmd), .nv-sl:not(.cmd) + .nv-cmd { display: none; }
 a.lg-link { text-decoration: none; }
+
+/* acciones centradas («reiniciar el arranque») y sin pista vacía */
+.tpb .spl-actions { justify-content: center; }
+.tpb .nv-k { margin-left: 0; }
+.tpb .spl-msg:empty { display: none; }
+/* barra de carga con más color: degradado azul → verde (avance → completado) */
+.awd-screen .ld-f { background: linear-gradient(90deg, var(--accent), #86e1fc 55%, var(--ok)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.awd-screen .ld-p { color: var(--ok); }

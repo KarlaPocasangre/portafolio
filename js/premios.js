@@ -146,7 +146,7 @@ function splashView(t) {
       <p class="tpb-head"><span class="spl-name">KarlaOS</span><span class="tpb-meta">${t.meta(AWARDS.length)}</span></p>
       <div class="tpb-track">${tuxSvg('awd-tux')}<p class="spl-load" role="progressbar" aria-valuemin="0" aria-valuemax="${ASC.length}" aria-valuenow="${done ? ASC.length : 0}" aria-label="${t.title}">${loadBar(done ? 1 : 0, 0, done)}</p></div>
       ${done ? viewPicker(t) : `<ol class="tpb-log" aria-label="${t.title}">${ASC.map((a) => `<li>${logLine(a, done ? 'ok' : 'wait', t)}</li>`).join('')}</ol>`}
-      <p class="spl-msg" aria-live="polite">${done ? t.pickHint : `<span class="dim">${t.start}</span>`}</p>
+      <p class="spl-msg" aria-live="polite">${done ? '' : `<span class="dim">${t.start}</span>`}</p>
       <div class="spl-actions nv-keys">
         <button type="button" class="nv-k" data-replay><span class="i" aria-hidden="true">⟲</span><span class="d">${t.replay}</span><kbd>r</kbd></button>
       </div>
@@ -272,7 +272,7 @@ function run() {
     pose(tux, 'yay');
     later(() => pose(tux, 'front'), 1300);
     root.querySelector('.tpb-log').outerHTML = viewPicker(t); root.querySelector('.awd-v')?.classList.add('swap');
-    root.querySelector('.spl-msg').textContent = t.pickHint;
+    root.querySelector('.spl-msg').textContent = ''; // sin pista al terminar: el selector se explica solo
     const cmd = root.querySelector('#awdCmd'); if (cmd) cmd.textContent = t.info(AWARDS.length);
     root.querySelector('.nv-sl .m').textContent = 'NORMAL'; root.querySelector('.nv-sl').classList.remove('cmd');
     root.querySelector('.spl').classList.add('done');
