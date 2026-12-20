@@ -162,3 +162,12 @@ html[data-motion="off"] .pc-media img { transition: none; transform: none; }
 @media (max-width: 560px) {
   .pc:not(.is-feat) .pc-media { height: 160px; margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) var(--space-1); }
 }
+
+/* bordes como en Experiencia (.ev-det): solo borde izquierdo de 2px, esquinas izquierdas rectas;
+   la destacada lleva el borde en azul, como el puesto actual */
+.pc { border: 0; border-left: 2px solid var(--line); border-radius: 0 4px 4px 0; }
+.pc.is-feat { border-left-color: var(--accent); }
+.pc:hover, .pc:focus-within { border-left-color: var(--accent); box-shadow: none; }
+.pc-open::after { border-radius: 0 4px 4px 0; }
+.pc:not(.is-feat) .pc-media { border-radius: 0 4px 0 0; }
+.pc.is-feat .pc-media { border-radius: 4px; }

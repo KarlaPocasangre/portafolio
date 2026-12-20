@@ -38,7 +38,7 @@ const T = {
     motion: 'animaciones',
     motionTip: ['Animaciones activadas: clic para pausarlas (Tux, cursor, transiciones). Útil si te marean o el equipo va lento.', 'Animaciones pausadas: clic para activarlas de nuevo.'], commands: 'comandos', rolePrefix: 'rol --actual',
     hello: 'Construyo aplicaciones web de punta a punta (React, Node.js y PostgreSQL) y las diseño pensando en la seguridad desde el inicio.',
-    ph: 'Escribe un comando (prueba «ayuda»)…',
+    ph: 'Escribe un comando (prueba «proyectos»)…',
     dragHint: 'arrastra · clic', shortcuts: 'atajos', close: 'cerrar', thisHelp: 'esta ayuda',
     role: 'Full-stack · seguridad de aplicaciones',
     // cifras: solo datos confirmados en js/data (proyectos-data, writeups-data)
@@ -50,7 +50,7 @@ const T = {
     motion: 'animations',
     motionTip: ['Animations on: click to pause them (Tux, cursor, transitions). Handy if motion bothers you or your device is slow.', 'Animations paused: click to turn them back on.'], commands: 'commands', rolePrefix: 'role --current',
     hello: 'I build web applications end to end (React, Node.js and PostgreSQL) and design them with security in mind from day one.',
-    ph: 'Type a command (try “help”)…',
+    ph: 'Type a command (try “projects”)…',
     dragHint: 'drag · click', shortcuts: 'shortcuts', close: 'close', thisHelp: 'this help',
     role: 'Full-stack · application security',
     stats: [['1', 'real-client project', 'proyectos'], ['2,175', 'automated tests', 'proyectos'], ['5', 'technical writeups', 'writeups']],
