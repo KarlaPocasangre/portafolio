@@ -62,7 +62,7 @@ export function mountContact(section, { lang, motionOn, toast }) {
     <div class="ctc-body">
       <div class="ctc-side">
         <div class="wkp" id="wkPanel" tabindex="-1" aria-label="${t.links}">
-          <p class="wkp-title"><span class="wkp-tt">${t.wk.title}</span><span class="wkp-ldr">&lt;${t.wk.leader}&gt; <kbd>\\</kbd></span></p>
+          <div class="mutt-bar wkp-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="mutt-title">${t.wk.title}</span><span class="wkp-ldr">&lt;${t.wk.leader}&gt; <kbd>\\</kbd></span></div>
           <ul class="wkp-list">${WK.map(([k, host, c], i) => {
             const l = host && LINKS.find((x) => x.host === host);
             const [name, sub] = t.wk.rows[k];
@@ -75,11 +75,11 @@ export function mountContact(section, { lang, motionOn, toast }) {
           }).join('')}</ul>
           <p class="wkp-line" id="wkLine" aria-live="polite"></p>
           <p class="wkp-help">${t.wk.help}</p>
+          <p class="wkp-status">
+            <span class="seg">${t.reply}</span>
+            <span class="seg" id="ctcClock"></span>
+          </p>
         </div>
-        <p class="wkp-status">
-          <span class="seg">${t.reply}</span>
-          <span class="seg" id="ctcClock"></span>
-        </p>
       </div>
 
       <form class="mutt http" id="mailForm" novalidate>
