@@ -104,7 +104,6 @@ html:not([data-motion="off"]) .exp-log > li:not(.in)::before { transform: scaleY
 .ev-shaft::before, .ev-shaft::after { content: ''; position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
 .ev-shaft::before { left: 14px; } .ev-shaft::after { right: 14px; }
 .ev-cab { position: absolute; z-index: 1; left: 6px; right: 6px; top: 0; height: var(--hh, 64px); transform: translateY(var(--y, 0)); transition: transform var(--ms, 600ms) cubic-bezier(.45, 0, .3, 1); border: 1px solid var(--border); border-radius: 3px; background: var(--surface-hi); overflow: hidden; }
-.ev-led { position: absolute; z-index: 3; top: 2px; left: 50%; transform: translateX(-50%); padding: 0 4px; border-radius: 2px; background: #1b1d2b; color: var(--orange); font-size: calc(10px * var(--fs)); line-height: 14px; }
 .ev-in { position: absolute; inset: 16px 0 0; display: grid; place-items: end center; }
 .ev-tux { width: 34px; height: 36px; margin-bottom: 2px; }
 .ev-door { position: absolute; z-index: 2; top: 16px; bottom: 0; width: 50%; background: color-mix(in srgb, var(--fg-muted) 30%, var(--surface)); transition: transform .35s ease; }
@@ -168,3 +167,6 @@ html:not([data-motion="off"]) .exp-log > li:not(.in)::before { transform: scaleY
 .ev-log-item.is-here .ev-det { border-left-color: var(--accent); background: color-mix(in srgb, var(--accent) 5%, var(--surface)); }
 @media (max-width: 760px) { .exp-one { grid-template-columns: minmax(0, 1fr); } .ev-lift { display: none; } }
 [data-motion="off"] .ev-log-item .ev-det { transition: none; }
+/* cabina sin indicador de piso: Tux y las puertas ocupan toda la altura */
+.ev-lift .ev-in { inset: 0; }
+.ev-lift .ev-door { top: 0; }

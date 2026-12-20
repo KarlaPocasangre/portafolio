@@ -29,8 +29,6 @@ const ym = (s) => { const [y, m] = s.split('-').map(Number); return { y, m }; };
 const nowYm = () => { const d = new Date(); return { y: d.getFullYear(), m: d.getMonth() + 1 }; };
 const fmt = (s, t) => { const { y, m } = ym(s); return `${t.months[m - 1]} ${y}`; };
 const name = (v) => (typeof v === 'string' ? v : v[ctx.lang]);
-const floorOf = (j) => JOBS.length - JOBS.indexOf(j); // P1 = el primer trabajo
-const fl = (n) => (ctx.lang === 'es' ? `P${n}` : `F${n}`);
 const dates = (j, t) => `${fmt(j.start, t)} — ${j.end ? fmt(j.end, t) : t.now}`;
 // cifras en negrita dentro de los logros (2175, 87 %, 28 a 0…): mismo texto de los datos, solo marcado
 const nums = (s) => s.replace(/\d[\d.,]*(?:\s?%)?/g, (n) => `<b>${n}</b>`);
@@ -61,7 +59,7 @@ export function mountExperience(section, { lang, motionOn }) {
     <div class="exp-one" id="expOne">
       <div class="ev-lift" aria-hidden="true">
         <div class="ev-shaft" style="--n:${JOBS.length}">
-          <div class="ev-cab open" id="evCab"><span class="ev-led" id="evLed">${fl(floorOf(JOBS[0]))}</span><div class="ev-in">${tuxSvg('ev-tux')}</div><span class="ev-door l"></span><span class="ev-door r"></span></div>
+          <div class="ev-cab open" id="evCab"><div class="ev-in">${tuxSvg('ev-tux')}</div><span class="ev-door l"></span><span class="ev-door r"></span></div>
         </div>
         <div class="ev-ground"></div>
       </div>
@@ -79,11 +77,11 @@ export function mountExperience(section, { lang, motionOn }) {
 /* Bucle del ascensor: baja y sube piso a piso; en cada parada abre puertas y marca la tarjeta.
    Solo corre con la sección a la vista y con las animaciones activadas; si no, queda quieto en el puesto actual. */
 function lift(section) {
-  const cab = section.querySelector('#evCab'); const tux = section.querySelector('.ev-tux'); const led = section.querySelector('#evLed');
+  const cab = section.querySelector('#evCab'); const tux = section.querySelector('.ev-tux');
   const items = [...section.querySelectorAll('.ev-log-item')];
   const n = JOBS.length; const order = n > 1 ? [...Array(n).keys(), ...Array.from({ length: n - 2 }, (_, k) => n - 2 - k)] : [0];
   let step = 0; let at = 0; let timer = null; let visible = false; let dead = false;
-  const mark = (i) => { items.forEach((el, k) => el.classList.toggle('is-here', k === i)); led.textContent = fl(floorOf(JOBS[i])); cab.style.setProperty('--i', i); };
+  const mark = (i) => { items.forEach((el, k) => el.classList.toggle('is-here', k === i)); cab.style.setProperty('--i', i); };
   pose(tux, 'front'); mark(0);
   const wait = (ms, fn) => { clearTimeout(timer); timer = setTimeout(fn, ms); };
   const next = () => {
