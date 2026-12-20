@@ -204,6 +204,3 @@ html:not([data-motion="off"]) .exp-log > li:not(.in)::before { transform: scaleY
 .ev-case { margin: 0 0 var(--space-4) !important; }
 .ev-case-btn { min-height: 32px; padding: 0; border: 0; background: none; color: var(--blue); font: 500 var(--t-sm)/1.4 var(--font-mono); text-align: left; cursor: pointer; border-bottom: 1px dashed color-mix(in srgb, var(--blue) 50%, transparent); }
 .ev-case-btn:hover { border-bottom-style: solid; }
-
-/* empresa · negocio (p. ej. Lili App · negocio: Fisher) */
-.ev-role .ev-biz { font-style: normal; color: var(--fg-muted); }

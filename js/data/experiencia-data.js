@@ -8,8 +8,7 @@ export const JOBS = [
   {
     // las cifras (pruebas, cobertura, concurrencia) viven solo en la tarjeta del proyecto: aquí, el rol y un enlace al caso
     hash: 'f15a2c6', start: '2026-07', end: '2026-12', kind: 'cliente', project: 'fisher-aquarium',
-    // empresa y negocio confirmados por Karla (dic 2026): el trabajo fue con Lili App para Fisher
-    company: 'Lili App', client: 'Fisher Aquarium & Pet Shop', place: { es: 'Sonsonate', en: 'Sonsonate' },
+    company: 'Fisher Aquarium & Pet Shop', place: { es: 'Sonsonate', en: 'Sonsonate' },
     es: {
       role: 'Líder técnica full-stack',
       sum: `E-commerce web, panel administrativo y app Android para una tienda real de mascotas, con un equipo de 5. Proyecto con cliente real a través de la ${USO}: <b>aceptado por el cliente</b> y reconocido por la universidad.`,

@@ -15,7 +15,7 @@ const L = {
   es: {
     title: 'Experiencia', intro: 'Mis dos experiencias, la más reciente primero.',
     tabs: ['git log', 'ascensor'], view: 'Vista de la experiencia', bld: 'Edificio: un piso por trabajo', floor: 'Piso',
-    now: 'hoy', head: 'HEAD', biz: 'negocio', kinds: { empleo: 'empleo', cliente: 'cliente real · universidad', freelance: 'freelance', pasantia: 'pasantía' },
+    now: 'hoy', head: 'HEAD', kinds: { empleo: 'empresa', cliente: 'negocio', freelance: 'freelance', pasantia: 'pasantía' },
     sum: (n, y) => `${n} pisos · ${y}+ años`, hint: 'clic en un piso o <kbd>j</kbd>/<kbd>k</kbd> para subir y bajar', ground: 'PB · Sonsonate',
     oneHint: 'clic en una línea para ir a ese piso', caseLink: 'ver el caso: cifras, pruebas y decisiones →', cv: 'Descargar CV completo', y: 'a', m: 'm',
     months: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
@@ -23,7 +23,7 @@ const L = {
   en: {
     title: 'Experience', intro: 'My two roles, most recent first.',
     tabs: ['git log', 'elevator'], view: 'Experience view', bld: 'Building: one floor per job', floor: 'Floor',
-    now: 'now', head: 'HEAD', biz: 'business', kinds: { empleo: 'job', cliente: 'real client · university', freelance: 'freelance', pasantia: 'internship' },
+    now: 'now', head: 'HEAD', kinds: { empleo: 'company', cliente: 'business', freelance: 'freelance', pasantia: 'internship' },
     sum: (n, y) => `${n} floors · ${y}+ years`, hint: 'click a floor or press <kbd>j</kbd>/<kbd>k</kbd> to go up and down', ground: 'G · Sonsonate',
     oneHint: 'click a line to go to that floor', caseLink: 'see the case: numbers, tests and decisions →', cv: 'Download full CV', y: 'y', m: 'mo',
     months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
@@ -48,7 +48,7 @@ const nums = (s) => s.replace(/\d[\d.,]*(?:\s?%)?/g, (n) => `<b>${n}</b>`);
 function detail(j, t) {
   const c = j[ctx.lang];
   return `<div class="ev-det k-${j.kind}${j.end ? '' : ' now'}">
-    <h3 class="ev-role">${c.role} <span>@ ${name(j.company)}${j.client ? ` <em class="ev-biz">· ${t.biz}: ${name(j.client)}</em>` : ''}</span></h3>
+    <h3 class="ev-role">${c.role} <span>@ ${name(j.company)}</span></h3>
     <p class="ev-meta"><span class="dt">${dates(j, t)}</span> · ${name(j.place)} · <span class="kd">${t.kinds[j.kind]}</span>${j.end ? '' : ` · <span class="hd">${t.head}</span>`} <span class="hash">${j.hash}</span></p>
     <p class="ev-sum">${c.sum}</p>
     <ul class="ev-diff">${c.diff.map((d) => `<li><span class="pl" aria-hidden="true">+</span>${nums(d)}</li>`).join('')}</ul>
