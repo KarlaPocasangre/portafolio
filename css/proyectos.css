@@ -211,8 +211,10 @@ html[data-motion="off"] .pc:hover .pc-media img { transform: none; }
   .pc:not(.is-feat) .pc-media { height: 180px; }
   .pc.is-feat .pc-media:not(.is-ascii) { padding: 34px var(--space-4) 0; }
 }
-/* reconocimiento de la universidad: chip discreto que lleva a ~/reconocimientos */
+/* reconocimiento de la universidad: línea de log tipo arranque de systemd («[  OK  ] …») que lleva a ~/reconocimientos */
 .pc-recog { margin: 0; }
-.pc-recog a { display: inline-flex; align-items: center; gap: var(--space-2); padding: 4px 10px; border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent); border-radius: var(--radius-pill); background: color-mix(in srgb, var(--warn) 10%, transparent); color: var(--warn); font: 500 var(--t-xs)/1.4 var(--font-mono); text-decoration: none; }
-.pc-recog a:hover { background: color-mix(in srgb, var(--warn) 18%, transparent); }
-.pc-recog a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pc-recog a { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); font: 400 var(--t-xs)/1.6 var(--font-mono); color: var(--fg); text-decoration: none; }
+.pc-recog .tag { color: var(--fg-muted); white-space: pre; }
+.pc-recog .tag b { color: var(--ok); font-weight: 700; }
+.pc-recog a:hover .tx { text-decoration: underline; text-underline-offset: 3px; }
+.pc-recog a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
