@@ -2,21 +2,20 @@
 import { TYPES, PROJECTS } from './data/proyectos-data.js';
 import { DETAILS } from './data/proyectos-detalle-data.js';
 import { openDetail } from './proyectos-detalle.js';
+import { POSTS } from './data/writeups-data.js';
 
 let state = { type: 'todos' };
-let ctx = null; // { lang, motionOn, toast }
+let ctx = null; // { lang, motionOn, toast, openPost }
 
 const L = {
-  es: { group: 'Filtrar proyectos por tipo', results: (n) => `${n} resultado${n === 1 ? '' : 's'}`, more: 'ver detalles', case: 'case study', repo: 'repo', demo: 'demo', sample: 'contenido de ejemplo', soon: 'Case study de ejemplo: esta página aún no existe.', pending: 'Los detalles de este proyecto llegan pronto.', metrics: 'Resultados', priv: 'código privado del cliente', list: 'Proyectos', intro: 'Un proyecto con cliente real, trabajos de la universidad, una hackatón con integración de IA y lo que construyo por gusto.' },
-  en: { group: 'Filter projects by type', results: (n) => `${n} result${n === 1 ? '' : 's'}`, more: 'view details', case: 'case study', repo: 'repo', demo: 'demo', sample: 'sample content', soon: 'Sample case study: this page does not exist yet.', pending: 'Details for this project are coming soon.', metrics: 'Results', priv: 'client code is private', list: 'Projects', intro: 'A real client project, university work, a hackathon with AI integration and what I build for fun.' },
+  es: { group: 'Filtrar proyectos por tipo', results: (n) => `${n} resultado${n === 1 ? '' : 's'}`, more: 'ver caso', role: 'rol', status: 'estado', key: 'clave', video: 'vídeo', posts: (n) => `${n} writeup${n > 1 ? 's' : ''}`, moreTags: (n) => `y ${n} más`, case: 'case study', repo: 'repo', demo: 'demo', sample: 'contenido de ejemplo', soon: 'Case study de ejemplo: esta página aún no existe.', pending: 'Los detalles de este proyecto llegan pronto.', metrics: 'Resultados', priv: 'código privado del cliente', list: 'Proyectos', intro: 'Un proyecto con cliente real, trabajos de la universidad, una hackatón con integración de IA y lo que construyo por gusto.' },
+  en: { group: 'Filter projects by type', results: (n) => `${n} result${n === 1 ? '' : 's'}`, more: 'view case', role: 'role', status: 'status', key: 'key', video: 'video', posts: (n) => `${n} writeup${n > 1 ? 's' : ''}`, moreTags: (n) => `and ${n} more`, case: 'case study', repo: 'repo', demo: 'demo', sample: 'sample content', soon: 'Sample case study: this page does not exist yet.', pending: 'Details for this project are coming soon.', metrics: 'Results', priv: 'client code is private', list: 'Projects', intro: 'A real client project, university work, a hackathon with AI integration and what I build for fun.' },
 };
 const typeName = (id) => TYPES.find((t) => t.id === id)?.[ctx.lang] ?? id;
 // un proyecto entra en su tipo y en sus etiquetas extra (p. ej. «ia»)
 const inType = (p, id) => id === 'todos' || p.type === id || (p.also ?? []).includes(id);
 const count = (id) => PROJECTS.filter((p) => inType(p, id)).length;
 const $ = (s, r = document) => r.querySelector(s);
-// color de la captura de cada proyecto: rota por la paleta (ya desaturada en la sección) para dar variedad sin chocar con el color del tipo
-const SHOT = ['green', 'cyan', 'yellow', 'orange', 'teal', 'magenta', 'blue', 'pink', 'green'];
 
 /* ── normaliza "hackatón", "hackathon", "academic"… ── */
 const ALIAS = { hackathon: 'hackaton', 'hackatón': 'hackaton', academic: 'academico', 'académico': 'academico', all: 'todos', ai: 'ia', 'i.a.': 'ia', inteligencia: 'ia', client: 'cliente', clientes: 'cliente', freelance: 'cliente', real: 'cliente' };
@@ -26,8 +25,8 @@ export function normType(s = '') {
   return TYPES.some((t) => t.id === id) ? id : null;
 }
 
-export function mountProjects(section, { lang, motionOn, toast }) {
-  ctx = { lang, motionOn, toast };
+export function mountProjects(section, { lang, motionOn, toast, openPost }) {
+  ctx = { lang, motionOn, toast, openPost };
   const fromUrl = normType(new URLSearchParams(location.search).get('tipo') ?? '');
   if (fromUrl) state.type = fromUrl;
   const t = L[lang];
@@ -63,6 +62,8 @@ export function mountProjects(section, { lang, motionOn, toast }) {
     const more = e.target.closest('[data-detail]');
     if (more && !DETAILS[more.dataset.detail]) return ctx.toast(t.pending);
     if (more) return openDetail(more.dataset.detail, PROJECTS.filter((p) => inType(p, state.type)), ctx, more);
+    const post = e.target.closest('[data-post]'); // «N writeups»: abre Writeups con el primero seleccionado
+    if (post) return ctx.openPost?.(post.dataset.post);
   });
   // la captura ASCII se "descifra" al entrar con el cursor o el foco
   const hit = (e) => { const c = e.target.closest('.pf-card'); if (c && !c.contains(e.relatedTarget)) scramble(c.querySelector('.shot-ascii')); };
@@ -83,28 +84,48 @@ export function setFilter(type, { scroll = false } = {}) {
   return true;
 }
 
+// rol y estado vienen del detalle (DETAILS), así la tarjeta no duplica datos
+const detailOf = (slug) => DETAILS[slug]?.((es, en) => (ctx.lang === 'es' ? es : en));
+const MAX_TAGS = 4;
+
 function card(p, i) {
-  const c = p[ctx.lang];
-  const t = L[ctx.lang];
-  const links = [];
+  const c = p[ctx.lang], t = L[ctx.lang], d = detailOf(p.slug), feat = !!p.featured;
+  const posts = POSTS.filter((w) => w.project === p.slug);
   const ext = (url, cls, label) => `<a href="${url}" class="${cls}" target="_blank" rel="noopener">${label} ↗</a>`;
-  if (p.links.case) links.push(ext(p.links.case, 'case', t.case));
-  if (p.links.repo) links.push(ext(p.links.repo, 'repo', t.repo));
-  if (p.links.demo) links.push(ext(p.links.demo, 'demo', t.demo));
-  if (p.links.case && !p.links.repo) links.push(`<span class="priv">${t.priv}</span>`);
-  const feat = !!p.featured;
-  const metrics = p.metrics ? `<ul class="pf-metrics" aria-label="${t.metrics}">${p.metrics[ctx.lang].slice(0, 2).map(([v, k]) => `<li><b>${v}</b><span>${k}</span></li>`).join('')}</ul>` : '';
-  return `<li class="pf-card ${p.type}${feat ? ' featured' : ''}" style="view-transition-name: pj-${p.slug}; --i:${i}; --s: var(--${SHOT[PROJECTS.indexOf(p) % SHOT.length]})">
+  const links = [
+    p.links.demo && ext(p.links.demo, 'demo', t.demo),
+    p.links.repo && ext(p.links.repo, 'repo', t.repo),
+    p.links.case && ext(p.links.case, 'case', t.case),
+    p.links.video && ext(p.links.video, 'video', t.video),
+    posts.length && `<button type="button" class="wu" data-post="${posts[0].slug}">${t.posts(posts.length)}</button>`,
+    p.links.case && !p.links.repo && `<span class="priv">${t.priv}</span>`,
+  ].filter(Boolean).join('<span class="sep" aria-hidden="true"> · </span>');
+  const extra = p.tags.length - MAX_TAGS;
+  const tags = p.tags.slice(0, MAX_TAGS).map((x) => `<li>${x}</li>`).join('') + (extra > 0 ? `<li class="more"><span aria-hidden="true">+${extra}</span><span class="sr-only">${t.moreTags(extra)}</span></li>` : '');
+  const metrics = feat && p.metrics ? `<ul class="pf-metrics" aria-label="${t.metrics}">${(p.metricsPick ?? [0, 1]).map((k) => p.metrics[ctx.lang][k]).map(([v, l]) => `<li><b>${v}</b><span>${l}</span></li>`).join('')}</ul>` : '';
+  // solo la destacada lleva captura; en las demás va en el detalle
+  const shot = !feat ? '' : p.img
+    ? `<div class="pf-shot pf-shot-img"><img src="${p.img.src}" alt="${p.img[ctx.lang] ?? p.img.es}" loading="lazy" decoding="async"></div>`
+    : `<div class="pf-shot" aria-hidden="true"><pre class="shot-ascii">${p.shot.join('\n')}</pre></div>`;
+  const facts = d ? `<dl class="pf-facts">
+      <dt>${t.role}</dt><dd>${d.role}</dd>
+      <dt>${t.status}</dt><dd>${d.status}</dd>
+      ${c.key ? `<dt>${t.key}</dt><dd><span class="ic" aria-hidden="true">${p.keySec ? '⛨' : '◆'}</span>${c.key}</dd>` : ''}
+    </dl>` : '';
+  return `<li class="pf-card ${p.type}${feat ? ' featured' : ''}" style="view-transition-name: pj-${p.slug}; --i:${i}">
     <span class="pf-t pf-tl"> ${p.slug} </span><span class="pf-t pf-tr"> ${[p.type, ...(p.also ?? [])].map((x) => typeName(x).toLowerCase()).join(' · ')} </span>
-    ${p.img ? `<div class="pf-shot pf-shot-img"><img src="${p.img.src}" alt="${p.img[ctx.lang] ?? p.img.es}" loading="lazy" decoding="async"></div>` : `<div class="pf-shot" aria-hidden="true"><pre class="shot-ascii">${p.shot.join('\n')}</pre></div>`}
+    ${shot}
     <div class="pf-body">
-    <h3>${c.title}</h3>
-    <p>${c.out}</p>
-    ${metrics}
-    <ul class="tx-tags" aria-label="Stack">${p.tags.map((tg) => `<li>${tg}</li>`).join('')}</ul>
-    <button type="button" class="pf-more" data-detail="${p.slug}" aria-haspopup="dialog" aria-label="${t.more}: ${c.title}"><span class="pr" aria-hidden="true">$</span> ${t.more} <span class="ar" aria-hidden="true">→</span></button>
+      <h3><span>${c.short ?? c.title}</span> <span class="yr">${p.year}</span></h3>
+      <p class="pf-sum">${c.sum ?? c.out}</p>
+      ${facts}
+      ${metrics}
+      <ul class="tx-tags" aria-label="Stack">${tags}</ul>
+      <div class="pf-cta">
+        <button type="button" class="pf-more" data-detail="${p.slug}" aria-haspopup="dialog" aria-label="${t.more}: ${c.title}"><span class="pr" aria-hidden="true">$</span> ${t.more} <span class="ar" aria-hidden="true">→</span></button>
+        ${links ? `<p class="pf-links">${links}</p>` : ''}
+      </div>
     </div>
-    <span class="pf-t pf-bl">${links.join('')}</span><span class="pf-t pf-br"> ${p.year} </span>
   </li>`;
 }
 

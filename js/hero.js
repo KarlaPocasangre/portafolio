@@ -151,7 +151,7 @@ function renderNav() {
   ].map(([href, k, name, tip]) => `<a class="wb-link wb-tip is-${k}" href="${href}" ${k === 'cv' ? `download="${CV_FILE}"` : 'target="_blank" rel="noopener"'} aria-label="${name}" data-tip="${tip}">${NAV_ICO[k]}${k === 'cv' ? '<span>CV</span>' : ''}</a>`).join('');
   $('#workspaces').innerHTML = SECTIONS.map((s, i) => `<a href="#${s.id}" data-ws="${s.id}" data-tip="${s[lang]}" data-kh="${lang === 'es' ? 'tecla' : 'key'} ${i + 1}" aria-label="${i + 1} · ${s[lang]}"><b>${i + 1}</b><span>${s[lang].toLowerCase()}</span></a>`).join('');
   $('#sections').innerHTML = SECTIONS.map((s) => `<section id="${s.id}" aria-labelledby="h-${s.id}"></section>`).join('');
-  mountProjects($('#proyectos'), { lang, motionOn, toast });
+  mountProjects($('#proyectos'), { lang, motionOn, toast, openPost: (slug) => openPost(slug, { scroll: true }) });
   mountExperience($('#experiencia'), { lang, motionOn, cvUrl: cvUrl(), cvFile: CV_FILE });
   mountStack($('#stack'), { lang, motionOn });
   mountFormation($('#formacion'), { lang, motionOn, toast });

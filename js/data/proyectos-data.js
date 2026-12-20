@@ -2,6 +2,9 @@
 // Cada proyecto: slug, tipo (+ also: filtros extra), año, título/resultado en ES y EN, tags, enlaces (URL o null), una "captura" en ASCII
 // y, si existe, img: captura real que reemplaza al ASCII en la tarjeta.
 // Los detalles del popup están en proyectos-detalle-data.js.
+// Tarjeta (rediseño): sum = problema → qué es (1–2 líneas) · key = decisión clave (sacada de DETAILS.solution)
+// keySec: la decisión es de seguridad (⛨) o de arquitectura (◆) · short: título corto para la tarjeta
+// metricsPick: qué cifras de metrics van en la tarjeta destacada. Rol y estado se leen de DETAILS.
 
 export const TYPES = [
   { id: 'todos', es: 'Todos', en: 'All' },
@@ -17,8 +20,9 @@ const GH = 'https://github.com/KarlaPocasangre';
 export const PROJECTS = [
   {
     slug: 'fisher-aquarium', type: 'cliente', year: 2026,
-    es: { title: 'Fisher Aquarium & Pet Shop', out: 'E-commerce web, panel y app Android para una tienda real: <b>2175</b> pruebas automatizadas y aceptado por el cliente.' },
-    en: { title: 'Fisher Aquarium & Pet Shop', out: 'Web store, admin panel and Android app for a real shop: <b>2,175</b> automated tests and accepted by the client.' },
+    keySec: true, metricsPick: [0, 2],
+    es: { title: 'Fisher Aquarium & Pet Shop', sum: 'Una tienda de mascotas real quería vender en línea sin vender dos veces la última unidad. Web, panel y app Android sobre una sola API.', key: 'checkout que no confía en el cliente', out: 'E-commerce web, panel y app Android para una tienda real: <b>2175</b> pruebas automatizadas y aceptado por el cliente.' },
+    en: { title: 'Fisher Aquarium & Pet Shop', sum: 'A real pet shop wanted to sell online without selling the last unit twice. Website, admin panel and Android app on one API.', key: 'a checkout that does not trust the client', out: 'Web store, admin panel and Android app for a real shop: <b>2,175</b> automated tests and accepted by the client.' },
     tags: ['Next.js', 'NestJS', 'PostgreSQL', 'Kotlin'],
     featured: true,
     metrics: {
@@ -37,8 +41,9 @@ export const PROJECTS = [
   },
   {
     slug: 'aegis-home', type: 'hackaton', also: ['ia'], year: 2026,
-    es: { title: 'Aegis Home', out: 'Integra IA (Muse Spark y SAM 3.1) para convertir una foto en un plan contra caídas de adultos mayores: <b>13</b> peligros detectados en 3 hogares reales.' },
-    en: { title: 'Aegis Home', out: 'Integrates AI (Muse Spark and SAM 3.1) to turn one photo into a fall-prevention plan for older adults: <b>13</b> hazards found in 3 real homes.' },
+    keySec: true,
+    es: { title: 'Aegis Home', sum: 'Convierte la foto de una habitación en un plan contra caídas de adultos mayores, con materiales locales y en español.', key: 'las fotos nunca se guardan; la salida de la IA se valida como entrada no confiable', out: 'Integra IA (Muse Spark y SAM 3.1) para convertir una foto en un plan contra caídas de adultos mayores: <b>13</b> peligros detectados en 3 hogares reales.' },
+    en: { title: 'Aegis Home', sum: 'Turns a photo of a room into a fall-prevention plan for older adults, with local materials and in Spanish.', key: 'photos are never stored; AI output is validated as untrusted input', out: 'Integrates AI (Muse Spark and SAM 3.1) to turn one photo into a fall-prevention plan for older adults: <b>13</b> hazards found in 3 real homes.' },
     tags: ['React', 'TypeScript', 'Muse Spark', 'SAM 3.1', 'Express'],
     links: { repo: `${GH}/aegis-home`, demo: 'https://aegishome.vercel.app', video: 'https://youtu.be/KUdrJavkCFU' },
     img: { src: 'https://raw.githubusercontent.com/KarlaPocasangre/aegis-home/main/docs/images/home-1.jpg', es: 'Habitación analizada con los peligros marcados', en: 'Analyzed room with hazards outlined' },
@@ -52,24 +57,27 @@ export const PROJECTS = [
   },
   {
     slug: 'incubase', type: 'academico', year: 2026,
-    es: { title: 'IncuBase', out: 'Sigue cada nido de tortuga marina de la siembra a la liberación, con alertas de temperatura en <b>3</b> niveles.' },
-    en: { title: 'IncuBase', out: 'Tracks every sea turtle nest from planting to release, with temperature alerts at <b>3</b> levels.' },
+    keySec: true,
+    es: { title: 'IncuBase', sum: 'Un vivero de tortugas marinas llevaba sus nidos en papel. IncuBase sigue cada nido de la siembra a la liberación y avisa de temperaturas de riesgo.', key: 'JWT en cookie httpOnly, bcrypt y dos roles con permisos distintos', out: 'Sigue cada nido de tortuga marina de la siembra a la liberación, con alertas de temperatura en <b>3</b> niveles.' },
+    en: { title: 'IncuBase', sum: 'A sea turtle hatchery kept its nests on paper. IncuBase follows each nest from planting to release and warns about risky temperatures.', key: 'JWT in an httpOnly cookie, bcrypt and two roles with different permissions', out: 'Tracks every sea turtle nest from planting to release, with temperature alerts at <b>3</b> levels.' },
     tags: ['React', 'Express', 'Prisma', 'PostgreSQL'],
     links: { repo: `${GH}/IncuBase` },
     shot: [
-      ' corral A        nidos: 31/48',
-      ' ● ● ● ○ ● ● ○ ●',
-      ' ● ○ ● ● ● ○ ● ●',
-      ' NID-0027  32.4 °C  media ⚠',
-      ' próximo a eclosión: 3',
+      // umbrales reales del sistema (DETAILS.incubase); antes había conteos y lecturas de ejemplo
+      ' promedio (°C)        nivel',
+      ' ≥ 35  o  ≤ 24       crítica ■',
+      ' ≥ 33  o  ≤ 26       alta    ■',
+      ' ≥ 32  o  ≤ 27       media   ■',
+      ' corral: 6 × 8 sectores',
     ],
   },
   {
     slug: 'matriz-riesgos', type: 'academico', year: 2026,
-    es: { title: 'Matriz de riesgos y análisis de vulnerabilidades', out: 'Amenazas, activos y riesgos de una red simulada, valorados por <b>impacto × probabilidad</b> y con controles de mitigación.' },
-    en: { title: 'Risk matrix and vulnerability assessment', out: 'Threats, assets and risks of a simulated network, rated by <b>impact × likelihood</b>, with mitigation controls.' },
+    keySec: true,
+    es: { title: 'Matriz de riesgos y análisis de vulnerabilidades', short: 'Matriz de riesgos de una red simulada', sum: 'Evaluación formal de 10 riesgos de la red de una institución educativa (sistema académico, bases de datos y DMZ) para decidir qué atender primero.', key: 'matriz 5 × 5 (probabilidad × impacto) con controles y una segunda valoración tras mitigar', out: 'Amenazas, activos y riesgos de una red simulada, valorados por <b>impacto × probabilidad</b> y con controles de mitigación.' },
+    en: { title: 'Risk matrix and vulnerability assessment', short: 'Risk matrix for a simulated network', sum: 'A formal assessment of 10 risks in an educational institution’s network (academic system, databases and DMZ) to decide what to handle first.', key: '5 × 5 matrix (likelihood × impact) with controls and a second rating after mitigation', out: 'Threats, assets and risks of a simulated network, rated by <b>impact × likelihood</b>, with mitigation controls.' },
     tags: ['Packet Tracer', 'Gestión de riesgos', 'Ciberseguridad'],
-    links: {},
+    links: {}, // [enlace por confirmar: documento o resumen publicable de la matriz]
     shot: [
       '        prob →  baja  media alta',
       ' impacto alto   ▒▒    ▓▓    ██',
@@ -80,8 +88,8 @@ export const PROJECTS = [
   },
   {
     slug: 'mybookshelf', type: 'personal', year: 2026,
-    es: { title: 'MyBookShelf', out: 'CRUD full-stack para organizar libros por estado, con una API en <b>capas</b>: rutas, controladores y servicios.' },
-    en: { title: 'MyBookShelf', out: 'Full-stack CRUD to organize books by status, with a <b>layered</b> API: routes, controllers and services.' },
+    es: { title: 'MyBookShelf', sum: 'CRUD full-stack para practicar una estructura que pueda crecer: libros por estado, favoritos y filtros.', key: 'API en capas: rutas → controladores → servicios → Prisma', out: 'CRUD full-stack para organizar libros por estado, con una API en <b>capas</b>: rutas, controladores y servicios.' },
+    en: { title: 'MyBookShelf', sum: 'A full-stack CRUD to practice a structure that can grow: books by status, favorites and filters.', key: 'a layered API: routes → controllers → services → Prisma', out: 'Full-stack CRUD to organize books by status, with a <b>layered</b> API: routes, controllers and services.' },
     tags: ['React', 'Express', 'Prisma', 'PostgreSQL'],
     links: { repo: `${GH}/MyBookShelf` },
     img: { src: 'https://github.com/user-attachments/assets/30b92518-5ebf-4be9-8f9c-7d7bc9628968', es: 'Interfaz de MyBookShelf', en: 'MyBookShelf interface' },
