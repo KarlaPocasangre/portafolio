@@ -142,7 +142,7 @@ function renderNav() {
   $('#heroStats').innerHTML = t('stats').map(([n, label, id]) => `<li><a href="#${id}"><b>${n}</b><span>${label}</span></a></li>`).join('');
   $('#heroCta').innerHTML = `<a class="tx-btn tx-btn--primary" href="#proyectos">${t('ctaProjects')}</a>`
     + `<a class="tx-btn" href="${cvUrl()}" download="${CV_FILE}">${ico('download')}<span>${t('cv')}</span><span class="k tx-key">d</span></a>`;
-  $('#dashH').textContent = t('dashH');
+  $('#dashH').innerHTML = t('dashH').replace(/^#/, '<span class="hm">#</span>'); // texto fijo de T, sin datos externos
   $('#dash').innerHTML = SECTIONS.map((s) => `<a href="#${s.id}">${ico(s.icon)}<span>${s[lang]}</span><span class="k">${s.key}</span></a>`).join('');
   $('#wbLinks').innerHTML = [
     ['https://github.com/KarlaPocasangre', 'github', 'GitHub', lang === 'es' ? 'GitHub · mi código' : 'GitHub · my code'],
@@ -361,7 +361,7 @@ function gitCmd(arg = '') {
 }
 function certsCmd() {
   openInventory(null);
-  print(`<span class="ok">→</span> inventory --wheel <span class="m"># ${lang === 'es' ? 'estudios = equipo · certificaciones = objetos' : 'education = gear · certifications = items'}</span>`);
+  print(`<span class="ok">→</span> inventory --wheel <span class="m"><span class="hm" aria-hidden="true">#</span> ${lang === 'es' ? 'estudios = equipo · certificaciones = objetos' : 'education = gear · certifications = items'}</span>`);
 }
 /* `inventory [objeto]`, `equip <objeto>`: abre la ficha de ese objeto */
 function inventoryCmd(arg = '') {
@@ -424,7 +424,7 @@ function run(raw) {
     const want = arg.trim().toLowerCase().replace(/^--/, '');
     if (want && !FOOTERS.includes(want) && want !== 'random' && want !== 'azar') return print(`${lang === 'es' ? 'opciones' : 'options'}: ${[...FOOTERS, 'random'].map((k) => cmdBtn(`footer ${k}`)).join(' ')}`);
     if (want) { setFooterScene(want === 'azar' ? 'random' : want); go('footer'); }
-    return print(`<span class="ok">●</span> footer: <span class="h">${footerScene()}</span> <span class="m"># ${lang === 'es' ? 'una al azar en cada visita' : 'a random one on each visit'}</span> · ${cmdBtn('footer random')}`);
+    return print(`<span class="ok">●</span> footer: <span class="h">${footerScene()}</span> <span class="m"><span class="hm" aria-hidden="true">#</span> ${lang === 'es' ? 'una al azar en cada visita' : 'a random one on each visit'}</span> · ${cmdBtn('footer random')}`);
   }
   if (name === 'enhance') {
     const r = enhancePhoto();
@@ -444,13 +444,13 @@ function run(raw) {
     return print(`<span class="err">✗</span> less: ${arg ? `${esc(arg)}: ${lang === 'es' ? 'no existe' : 'no such file'}` : lang === 'es' ? 'falta el archivo' : 'missing file'}. ${lang === 'es' ? 'Prueba' : 'Try'} ${postSlugs().slice(0, 2).map((x) => cmdBtn(`less ${x.split('-')[0]}`)).join(' ')}`);
   }
   if (name === 'grep' && /(^|\s)-r|premio|award|beca/i.test(arg)) { print('<span class="ok">→</span> grep -rn "premio" ~/'); return go('premios'); }
-  if (name === 'journalctl' || name === 'dmesg') { showAwardsLog(); print(`<span class="ok">→</span> journalctl -b ~/premios <span class="m"># ${lang === 'es' ? 'registro de arranque' : 'boot log'}</span>`); return go('premios'); }
-  if (name === 'plymouth' || name === 'reboot') { go('premios'); replayAwards(); return print(`<span class="ok">→</span> plymouth --show-splash <span class="m"># ${lang === 'es' ? 'arrancando de nuevo' : 'booting again'}</span>`); }
+  if (name === 'journalctl' || name === 'dmesg') { showAwardsLog(); print(`<span class="ok">→</span> journalctl -b ~/premios <span class="m"><span class="hm" aria-hidden="true">#</span> ${lang === 'es' ? 'registro de arranque' : 'boot log'}</span>`); return go('premios'); }
+  if (name === 'plymouth' || name === 'reboot') { go('premios'); replayAwards(); return print(`<span class="ok">→</span> plymouth --show-splash <span class="m"><span class="hm" aria-hidden="true">#</span> ${lang === 'es' ? 'arrancando de nuevo' : 'booting again'}</span>`); }
   if (name === 'fzf') {
     const term = arg.replace(/^(-q|--query)\s+/, '').replace(/^["']|["']$/g, '').trim();
     const n = setQuery(term, { scroll: true, all: true });
     focusStack();
-    return print(term && !n ? `<span class="err">✗</span> fzf: ${lang === 'es' ? 'sin coincidencias para' : 'no matches for'} "${esc(term)}"` : `<span class="ok">→</span> fzf --preview${term ? ` -q "${esc(term)}"` : ''} <span class="m"># ${n}/${lang === 'es' ? 'tecnologías' : 'technologies'}</span>`);
+    return print(term && !n ? `<span class="err">✗</span> fzf: ${lang === 'es' ? 'sin coincidencias para' : 'no matches for'} "${esc(term)}"` : `<span class="ok">→</span> fzf --preview${term ? ` -q "${esc(term)}"` : ''} <span class="m"><span class="hm" aria-hidden="true">#</span> ${n}/${lang === 'es' ? 'tecnologías' : 'technologies'}</span>`);
   }
   if (name === 'grep') {
     const term = arg.replace(/^-i\s+/, '').replace(/^["']|["']$/g, '').trim();

@@ -17,7 +17,7 @@
 .awd-screen {
   /* monitor siempre oscuro, pero con la MISMA paleta depurada del tema oscuro (no una paleta propia) */
   --bg: #1e2030; --surface: #2a2d45; --surface-hi: #343852; --line: #444a6b; --fg: #c8d3f5; --fg-muted: #a9b4e0;
-  --accent: #82aaff; --ok: #c3e88d; --warn: #ffc777; --err: #ff757f; --on-accent: #1b1d2b;
+  --accent: #82aaff; --ok: #c3e88d; --warn: #ffc777; --err: #ff757f; --hl: #ff966c; --on-accent: #1b1d2b;
   --s-bg: #191a29; --s-fg: var(--fg); --s-dim: var(--fg-muted); --s-hi: var(--fg); --s-sel: var(--surface-hi); --s-line: var(--line); --s-soft: var(--fg-muted);
   --tux-body: #1b1d2b; --tux-belly: #f4f4f8; --tux-beak: #ffb547; --tux-outline: #7a83b8;
   min-height: 520px; margin: var(--space-3); border-radius: var(--radius-md); background: var(--s-bg); color: var(--s-fg);

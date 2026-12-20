@@ -149,7 +149,7 @@ function render() {
       <p class="pv-meta"><span>${date(p.date, t)}</span><span>${minutes(p)} ${t.min}</span><span class="pv-from">${t.from} ${p.project}</span></p>
       <ul class="tx-tags">${p.tags.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
       <p class="pv-sum">${esc(p[ctx.lang].sum)}</p>
-      <p class="pv-h">## ${t.toc}</p>
+      <p class="pv-h"><span class="hm" aria-hidden="true">##</span> ${t.toc}</p>
       <ol class="pv-toc">${toc(p[ctx.lang]).map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
       <button type="button" class="tx-btn pv-read" data-read="${p.slug}"><span class="tx-comment">$</span> less ${esc(p.slug)}.md <span class="go">→ ${t.read}</span></button>` : '';
 
@@ -162,7 +162,7 @@ function render() {
 /* ── lector estilo «less»: el artículo completo encima de la página; q / Esc vuelve al gestor ── */
 function blocks(x) {
   return x.body.map((b, i) => {
-    if (b[0] === 'h') return `<h4 id="wr-h${i}">## ${esc(b[1])}</h4>`;
+    if (b[0] === 'h') return `<h4 id="wr-h${i}"><span class="hm" aria-hidden="true">##</span> ${esc(b[1])}</h4>`;
     if (b[0] === 'ul') return `<ul>${b[1].map((li) => `<li>${md(li)}</li>`).join('')}</ul>`;
     if (b[0] === 'code') return `<pre class="wr-code">${esc(b[1])}</pre>`;
     if (b[0] === 'note') return `<p class="wr-note">${md(b[1])}</p>`;

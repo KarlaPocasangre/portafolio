@@ -142,7 +142,7 @@ const vFortune = {
     <p class="fc-cmd"><span class="p">$</span> fortune ~/.${T.phrases} | cowsay -f tux</p>
     <div class="fc-row"><pre class="fc-b" aria-live="polite"></pre></div>
     <div class="fc-tux"><svg class="tx-tux" viewBox="0 0 18 19" aria-hidden="true"></svg></div>
-    <button type="button" class="fc-btn" data-more>$ fortune <span class="tx-comment"># ${T.another}</span></button>
+    <button type="button" class="fc-btn" data-more>$ fortune <span class="tx-comment"><span class="hm" aria-hidden="true">#</span> ${T.another}</span></button>
   </div>`,
   init(root) {
     drawSprite($('.tx-tux', root), AWAKE);
@@ -253,7 +253,7 @@ function charGrid(box, cv, px = 13) {
 /* ════════════ 4 · paseo ════════════ */
 const vWalk = {
   html: () => `<div class="fo-scene fo-wk">
-    <p class="wk-hd"><span class="p">$</span> tux --${T.walkCmd} <span class="tx-comment"># ${T.walkHint}</span></p>
+    <p class="wk-hd"><span class="p">$</span> tux --${T.walkCmd} <span class="tx-comment"><span class="hm" aria-hidden="true">#</span> ${T.walkHint}</span></p>
     <div class="wk-world"><span class="wk-fish" aria-hidden="true">&lt;&gt;&lt;</span><span class="wk-sign" aria-hidden="true">.------.\n| EOF  |\n'------'\n   ||</span>
       <button type="button" class="wk-tux" aria-label="Tux"><span class="wk-bub" aria-live="polite"></span>${pxTux()}</button>
       <pre class="wk-ground" aria-hidden="true"></pre></div>
@@ -299,7 +299,7 @@ const CATCH = [
 ];
 const vFish = {
   html: () => `<div class="fo-scene fo-pe">
-    <p class="wk-hd"><span class="p">$</span> tux --${T.fishCmd} /dev/prod <span class="tx-comment"># ${T.fishHint}</span></p>
+    <p class="wk-hd"><span class="p">$</span> tux --${T.fishCmd} /dev/prod <span class="tx-comment"><span class="hm" aria-hidden="true">#</span> ${T.fishHint}</span></p>
     <div class="pe-world">
       <div class="pe-tux">${pxTux()}</div>
       <pre class="pe-rod" aria-hidden="true">       ,
@@ -374,7 +374,7 @@ const vDeploy = {
         <pre class="dp-scr"></pre>
       </div>
     </div>
-    <button type="button" class="fc-btn dp-btn">$ sudo deploy <span class="tx-comment"># ${T.again}</span></button>
+    <button type="button" class="fc-btn dp-btn">$ sudo deploy <span class="tx-comment"><span class="hm" aria-hidden="true">#</span> ${T.again}</span></button>
   </div>`,
   init(root) {
     const scr = $('.dp-scr', root), pre = $('.dp-tux svg', root), conf = $('.dp-conf', root);
@@ -432,7 +432,7 @@ const RAIN = '01{}<>/\\$#*;:=+';
 const vRain = {
   html: () => `<div class="fo-scene fo-ar">
     <canvas class="ar-cv" aria-label="${T.rainLabel}"></canvas>
-    <p class="pp-lbl ar-lbl"><span class="p">$</span> tux --render ascii <span class="tx-comment"># ${T.rainHint}</span></p>
+    <p class="pp-lbl ar-lbl"><span class="p">$</span> tux --render ascii <span class="tx-comment"><span class="hm" aria-hidden="true">#</span> ${T.rainHint}</span></p>
   </div>`,
   init(root) {
     const box = $('.fo-ar', root), cv = $('.ar-cv', root);

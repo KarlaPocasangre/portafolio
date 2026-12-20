@@ -370,7 +370,7 @@ function select(id, { focus = false, fx = true } = {}) {
   sl.querySelector('.a').textContent = x.kind === 'edu' ? t.study : t.area[x.c.area];
   sl.querySelector('.s').textContent = stT; sl.querySelector('.s').className = `s st-${stC}`;
   sl.querySelector('.n').textContent = `${pad(j + 1)}/${ALL.length}`;
-  hist.push(`<span class="tx-comment">$</span> cat ${esc(fileOf(x))} <span class="tx-comment"># ${esc(t.rar[r])}</span>`);
+  hist.push(`<span class="tx-comment">$</span> cat ${esc(fileOf(x))} <span class="tx-comment"><span class="hm" aria-hidden="true">#</span> ${esc(t.rar[r])}</span>`);
   sec.querySelector('.wh-log').innerHTML = hist.slice(-3).join('\n');
   sec.querySelector('#invTip').innerHTML = details(x, t);
   if (fx) scramble(sec.querySelector('#invTip .inv-name'));

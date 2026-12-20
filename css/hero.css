@@ -6,7 +6,7 @@
      semánticos solo para estado: ok · warn · err. La superficie es MÁS CLARA que el fondo (eleva, no hunde). */
   --bg: #1e2030; --surface: #2a2d45; --surface-hi: #343852; --line: #444a6b;
   --fg: #c8d3f5; --fg-muted: #a9b4e0; /* AA sobre surface-hi: fg 7.7 · muted 5.6 */
-  --accent: #82aaff; --ok: #c3e88d; --warn: #ffc777; --err: #ff757f;
+  --accent: #82aaff; --ok: #c3e88d; --warn: #ffc777; --err: #ff757f; --hl: #ff966c;
   --on-accent: #1b1d2b; --dot-close: #ff757f; --dot-min: #ffc777; --dot-max: #c3e88d;
   --tux-body: #1b1d2b; --tux-belly: #f4f4f8; --tux-beak: #ffb547; --tux-outline: #7a83b8;
   --shadow-window: 0 30px 80px -20px #0b0c14; --shadow-hard: 4px 4px 0 var(--accent);
@@ -15,7 +15,7 @@
 [data-theme="light"] {
   --bg: #eef0f7; --surface: #ffffff; --surface-hi: #e0e3ef; --line: #c9cde0;
   --fg: #2a3052; --fg-muted: #525a84;
-  --accent: #2a5bc8; --ok: #4a6128; --warn: #7a5814; --err: #c2214e;
+  --accent: #2a5bc8; --ok: #4a6128; --warn: #7a5814; --err: #c2214e; --hl: #a8460c;
   --on-accent: #ffffff; --dot-close: #e0506f; --dot-min: #e0a43b; --dot-max: #7fae4a;
   --shadow-window: 0 30px 60px -24px #8a93c4; --shadow-hard: 4px 4px 0 var(--accent);
   color-scheme: light;
@@ -416,3 +416,11 @@ html:not([data-keys="on"]) .dt-x kbd { display: none; }
 @media (min-width: 961px) { .hero-dash-h, .tx-dash { display: none; } }
 /* la barra de estado no repite idioma y tema: ya están en la barra superior */
 #statusLang, #statusTheme { display: none; }
+
+/* ── acento secundario naranja (--hl): marcadores markdown # / ## y cifras destacadas ──
+   uso escaso (≈10 %): el azul sigue siendo el acento de acción */
+html .hm, html .tx-comment.hm, html .ev-meta .hash::before { color: var(--hl); }
+html .hero-fullname .hm { font-weight: 700; }
+html .tx-eyebrow .num { color: var(--hl); }
+html .hero-stats b, html .ev-diff b, html .pc-nums b { color: var(--hl); }
+html .pc-key .ic { color: var(--hl); }

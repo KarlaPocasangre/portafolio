@@ -37,10 +37,10 @@ function archView(a, t) {
       <div class="ar-nodes">${nodes.map(([n, tech, role]) => `<div class="ar-node"><span class="ar-ico" aria-hidden="true">${ico(tech)}</span><span class="ar-txt"><b>${n}</b><code>${tech}</code><em>${role}</em></span></div>`).join('')}</div></div>
     ${link ? `<div class="ar-link" aria-hidden="true"><span>${link}</span></div>` : ''}`).join('');
   return `<div class="ar">
-    <section class="ar-diag" aria-label="${t.layers}"><h3>## ${t.layers}</h3>${tiers}</section>
+    <section class="ar-diag" aria-label="${t.layers}"><h3><span class="hm" aria-hidden="true">##</span> ${t.layers}</h3>${tiers}</section>
     <div class="ar-side">
-      <section><h3>## ${a.flowT ?? t.flow}</h3><ol class="ar-flow">${a.flow.map((x) => `<li>${x}</li>`).join('')}</ol></section>
-      <section><h3>## ${t.why}</h3><div class="ar-why">${a.decisions.map(([q, r]) => `<div><b>${q}</b><p>${r}</p></div>`).join('')}</div></section>
+      <section><h3><span class="hm" aria-hidden="true">##</span> ${a.flowT ?? t.flow}</h3><ol class="ar-flow">${a.flow.map((x) => `<li>${x}</li>`).join('')}</ol></section>
+      <section><h3><span class="hm" aria-hidden="true">##</span> ${t.why}</h3><div class="ar-why">${a.decisions.map(([q, r]) => `<div><b>${q}</b><p>${r}</p></div>`).join('')}</div></section>
     </div></div>`;
 }
 
@@ -67,8 +67,8 @@ function body(p, d, t) {
         ${d.metrics.length ? `<ul class="nf-num" aria-label="${t.results}">${d.metrics.map(([n, l]) => `<li><b>${n}</b><span>${l}</span></li>`).join('')}</ul>` : ''}
         <p class="nf-blk" aria-hidden="true">${'<i></i>'.repeat(8)}</p></aside>
       <div class="nf-story">${lead}
-        <h3>## ${t.problem}</h3><p>${d.problem}</p>
-        <h3>## ${t.after}</h3><ul class="dt-list">${d.solution.map((x) => `<li>${x}</li>`).join('')}</ul>
+        <h3><span class="hm" aria-hidden="true">##</span> ${t.problem}</h3><p>${d.problem}</p>
+        <h3><span class="hm" aria-hidden="true">##</span> ${t.after}</h3><ul class="dt-list">${d.solution.map((x) => `<li>${x}</li>`).join('')}</ul>
 </div>
     </div>`,
     shotsHtml,

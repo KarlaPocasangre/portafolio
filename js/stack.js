@@ -197,7 +197,7 @@ function preview() {
       <dt>${t.since}</dt><dd>${s.since} <span class="tx-comment">· ${t.years(yrs)}</span></dd>
       <dt>${t.proj}</dt><dd><span class="pbar" aria-hidden="true"><i style="width:${Math.min(100, Math.round((s.projects / 5) * 100))}%"></i></span>${t.projN(s.projects)}</dd>
     </dl>
-    <div class="pv-same"><p class="tx-comment"># ${t.same}</p><div>${same.map((x) => `<button type="button" class="pv-chip" data-pick="${STACK.indexOf(x)}">${esc(x.name)}</button>`).join('')}</div></div>`;
+    <div class="pv-same"><p class="tx-comment"><span class="hm" aria-hidden="true">#</span> ${t.same}</p><div>${same.map((x) => `<button type="button" class="pv-chip" data-pick="${STACK.indexOf(x)}">${esc(x.name)}</button>`).join('')}</div></div>`;
 }
 
 function render({ keepSel }) {

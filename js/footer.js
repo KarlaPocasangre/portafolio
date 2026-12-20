@@ -91,7 +91,7 @@ export function mountFooter(el, opts) {
           <pre class="ft-bye" id="ftBye" aria-live="polite"></pre>
         </div>
         <div class="ft-cta-act" aria-label="${t.links}">
-          <p class="ft-h"># ${t.keep}</p>
+          <p class="ft-h"><span class="hm" aria-hidden="true">#</span> ${t.keep}</p>
           ${(() => { const m = opts.links.find((l) => l.copy); return m ? `<button type="button" class="ft-mail" data-copy="${m.copy}"><span class="pr">@</span><span class="m">${m.copy}</span><span class="c">${t.copyBtn}</span></button>` : ''; })()}
           <div class="ft-links">${opts.links.filter((l) => !l.copy).map((l) => `<a href="${l.url.replace('{lang}', lang)}" ${l.file ? `download="${l.file}"` : 'target="_blank" rel="noopener"'}><b>${l.label} ${l.file ? '↓' : '↗'}</b><span>${l.show}</span></a>`).join('')}</div>
         </div>
