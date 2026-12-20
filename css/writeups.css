@@ -6,7 +6,7 @@
 .wu-intro { max-width: var(--measure); margin-top: var(--space-2); font: 400 var(--t-md)/calc(26px * var(--fs)) var(--font-sans); color: var(--fg-muted); }
 .wu-top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); margin-bottom: calc(var(--space-3) * -1); font: 400 var(--t-sm)/calc(20px * var(--fs)) var(--font-mono); }
 
-.lf { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg); overflow: hidden; box-shadow: var(--shadow-window); }
+.lf { border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg); overflow: hidden; box-shadow: var(--shadow-window); }
 .lf-bar { position: relative; display: flex; align-items: center; gap: var(--space-2); height: var(--win-bar-h); padding: 0 var(--space-3); background: var(--surface-hi); border-bottom: 1px solid var(--line); }
 .lf-bar .dot { width: var(--win-dot); height: var(--win-dot); border-radius: 50%; }
 .lf-bar .r { background: var(--dot-close); } .lf-bar .y { background: var(--dot-min); } .lf-bar .g { background: var(--dot-max); }
