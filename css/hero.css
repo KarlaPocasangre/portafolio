@@ -424,3 +424,21 @@ html .hero-fullname .hm { font-weight: 700; }
 html .tx-eyebrow .num { color: var(--hl); }
 html .hero-stats b, html .ev-diff b, html .pc-nums b { color: var(--hl); }
 html .pc-key .ic { color: var(--hl); }
+
+/* ── menú de secciones, versión pulida: número como tecla, pestaña activa con subrayado de acento ──
+   sin el punto de «visto» bajo el texto (se leía como ruido); lo visto se nota en el número */
+.wb .top-home { position: relative; margin-right: 4px; }
+.wb .top-home::before { content: ''; position: absolute; right: -4px; top: 6px; bottom: 6px; width: 1px; background: var(--line); }
+.wb .tx-ws { gap: 1px; }
+.wb .tx-ws a { gap: 7px; height: 28px; padding: 0 9px 0 6px; border-radius: var(--radius-sm); color: var(--fg-muted); font-weight: 500; transition: background-color .15s, color .15s, box-shadow .15s; }
+.wb .tx-ws a b { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 3px; border: 1px solid var(--line); border-radius: 3px; background: var(--bg); color: var(--fg-muted); font: 600 11px/1 var(--font-mono); transition: inherit; }
+.wb .tx-ws a:not(.is-on) span { display: none; }
+.wb .tx-ws a:hover { background: var(--surface-hi); color: var(--fg); }
+.wb .tx-ws a:hover b { border-color: var(--fg-muted); color: var(--fg); }
+.wb .tx-ws a.seen:not(.is-on) { background-image: none; }
+.wb .tx-ws a.seen:not(.is-on) b { color: var(--fg); border-color: color-mix(in srgb, var(--fg-muted) 55%, var(--line)); }
+.wb .tx-ws a.is-on { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--fg); box-shadow: inset 0 -2px 0 var(--accent); }
+.wb .tx-ws a.is-on b { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.wb .tx-ws a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+@media (min-width: 1500px) { .wb .tx-ws a:not(.is-on) span { display: inline; } }
+[data-motion="off"] .wb .tx-ws a, [data-motion="off"] .wb .tx-ws a b { transition: none; }
