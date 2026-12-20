@@ -193,7 +193,6 @@ function preview() {
     <div class="pv-h">${logoSvg(s.name) ? `<span class="mono logo" aria-hidden="true">${logoSvg(s.name)}</span>` : `<span class="mono" aria-hidden="true">${esc(s.mono)}</span>`}<div><p class="nm">${esc(s.name)}</p><p class="path">~/stack/${s.cat}/${slug(s)}.yml</p></div></div>
     <dl class="pv-dl">
       <dt>${t.area}</dt><dd>${cat[ctx.lang]}</dd>
-      <dt>${t.level}</dt><dd><i class="lv lv-${s.level}" aria-hidden="true"></i>${LEVELS[s.level][ctx.lang]}</dd>
       <dt>${t.since}</dt><dd>${s.since} <span class="tx-comment">· ${t.years(yrs)}</span></dd>
       <dt>${t.proj}</dt><dd><span class="pbar" aria-hidden="true"><i style="width:${Math.min(100, Math.round((s.projects / 5) * 100))}%"></i></span>${t.projN(s.projects)}</dd>
     </dl>
