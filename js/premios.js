@@ -20,7 +20,7 @@ const L = {
   es: {
     title: 'Reconocimientos', intro: 'Becas, reconocimientos y competencias. Los tres que más me importan llevan ★.',
     kinds: { premio: 'premio', beca: 'beca', mencion: 'mención', ranking: 'ranking' },
-    start: 'Iniciando…', meta: (n) => `~/premios · ${n} reconocimientos`, loaded: (n) => `${n} reconocimientos cargados`, all: (n) => `ver los ${n}`, back: 'volver a la pantalla gráfica',
+    start: 'Iniciando…', meta: (n) => `~/reconocimientos · ${n} reconocimientos`, loaded: (n) => `${n} reconocimientos cargados`, all: (n) => `ver los ${n}`, back: 'volver a la pantalla gráfica',
     booting: 'KarlaOS — arrancando desde /dev/premios …', units: (n) => `${n} unidades`, see: 'ver proyecto', seeEdu: 'ver en Formación',
     top: 'Destacados', replay: 'reiniciar el arranque', allKey: (n) => `ver los ${n} reconocimientos`, log: 'premios.log', lazy: (n, m, s) => `KarlaOS cargó ${n}/${m} reconocimientos en ${s}`, info: (n) => `"~/premios" ${n} reconocimientos cargados`, dlg: 'Destacado', view: 'Ver', nf: { user: 'destacado', what: 'Logro', ev: 'Evento', year: 'Año', kind: 'Tipo' }, hint: 'clic en una línea para desplegarla · ★ destacado', escHint: 'Esc',
     pickHint: 'pasa el cursor o usa ↑ ↓ para ver cada uno · ★ destacado',
@@ -54,7 +54,7 @@ export function mountAwards(section, { lang, motionOn, openProjects }) {
   section.className = 'awd';
   section.innerHTML = `<div class="awd-in">
     <header class="tx-sec-head">
-      <span class="tx-eyebrow"><span class="num">05 ──</span> ~/${lang === 'en' ? 'awards' : 'premios'}</span>
+      <span class="tx-eyebrow"><span class="num">05 ──</span> ~/${lang === 'en' ? 'awards' : 'reconocimientos'}</span>
       <h2 class="tx-h2" id="h-premios">${t.title}</h2>
       <p class="awd-intro">${t.intro}</p>
     </header>

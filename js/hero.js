@@ -21,13 +21,15 @@ const motionOn = () => root.dataset.motion !== 'off';
 
 /* ─────────────────────────── contenido ─────────────────────────── */
 // nombre de la carpeta de cada sección en inglés (en español se usa el id)
+const PATH_ES = { premios: 'reconocimientos' }; // nombre visible y de comando; el id interno sigue siendo «premios»
+const slug = (id) => PATH_ES[id] ?? id;
 const PATH_EN = { experiencia: 'experience', proyectos: 'projects', formacion: 'education', premios: 'awards', 'sobre-mi': 'about', contacto: 'contact' };
 const SECTIONS = [
   { id: 'experiencia', key: 'e', icon: 'briefcase', es: 'Experiencia', en: 'Experience', cmd: 'git log --oneline', c: 'teal' },
   { id: 'proyectos', key: 'p', icon: 'folder', es: 'Proyectos', en: 'Projects', cmd: 'ls ~/proyectos --tipo=todos', cmdEn: 'ls ~/projects --type=all', c: 'blue' },
   { id: 'stack', key: 's', icon: 'layers', es: 'Stack', en: 'Stack', cmd: 'cat stack.yml', c: 'teal' },
   { id: 'formacion', key: 'f', icon: 'grad', es: 'Formación', en: 'Education', cmd: 'inventory --wheel', c: 'magenta' },
-  { id: 'premios', key: 'r', icon: 'award', es: 'Reconocimientos', en: 'Awards', cmd: 'journalctl -b ~/premios', cmdEn: 'journalctl -b ~/awards', c: 'yellow' },
+  { id: 'premios', key: 'r', icon: 'award', es: 'Reconocimientos', en: 'Awards', cmd: 'journalctl -b ~/reconocimientos', cmdEn: 'journalctl -b ~/awards', c: 'yellow' },
   { id: 'sobre-mi', key: 'a', icon: 'user', es: 'Sobre mí', en: 'About', cmd: 'finger karla', c: 'cyan' },
   { id: 'writeups', key: 'w', icon: 'pen', es: 'Writeups', en: 'Writeups', cmd: 'ls ~/writeups | head -3', c: 'magenta' },
   { id: 'contacto', key: 'c', icon: 'mail', es: 'Escríbeme', en: 'Contact', cmd: 'mail karla', c: 'pink' },
@@ -201,7 +203,7 @@ function setActive(id) {
   SEEN.add(id);
   $$('#workspaces a').forEach((a) => { a.classList.toggle('is-on', a.dataset.ws === id); a.classList.toggle('seen', SEEN.has(a.dataset.ws)); });
   $$('#workspaces a').forEach((a) => (a.dataset.ws === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
-  const dir = lang === 'en' ? (PATH_EN[id] ?? id) : id;
+  const dir = lang === 'en' ? (PATH_EN[id] ?? id) : slug(id);
   const path = id === 'inicio' ? '~' : `~/${dir}`;
   $('#winPath').textContent = path;
   $('#statusPath').textContent = id === 'inicio' ? (lang === 'en' ? '~/home' : '~/inicio') : path;
@@ -305,16 +307,16 @@ function print(html, cls = '') {
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const cmdBtn = (c) => `<button type="button" class="c" data-cmd="${c}">${c}</button>`;
 
-const ALIAS = { projects: 'proyectos', experience: 'experiencia', education: 'formacion', awards: 'premios', reconocimientos: 'premios', about: 'sobre-mi', contact: 'contacto', help: 'ayuda', theme: 'tema', language: 'idioma', lang: 'idioma', motion: 'movimiento', 'formación': 'formacion', 'sobre mí': 'sobre-mi', clear: 'limpiar' };
+const ALIAS = { projects: 'proyectos', experience: 'experiencia', education: 'formacion', awards: 'reconocimientos', premios: 'reconocimientos', premio: 'reconocimientos', reconocimiento: 'reconocimientos', about: 'sobre-mi', contact: 'contacto', help: 'ayuda', theme: 'tema', language: 'idioma', lang: 'idioma', motion: 'movimiento', 'formación': 'formacion', 'sobre mí': 'sobre-mi', clear: 'limpiar' };
 const COMMANDS = {
   ayuda: { es: 'lista de comandos', en: 'list commands', run: () => {
-    print(`<span class="h">${lang === 'es' ? 'secciones' : 'sections'}</span>  ${SECTIONS.map((s) => cmdBtn(s.id)).join('  ')}`);
+    print(`<span class="h">${lang === 'es' ? 'secciones' : 'sections'}</span>  ${SECTIONS.map((s) => cmdBtn(slug(s.id))).join('  ')}`);
     print(`<span class="h">${lang === 'es' ? 'acciones' : 'actions'}</span>   ${['cv', 'whoami', 'neofetch', 'tema', 'idioma', 'movimiento', 'limpiar'].map(cmdBtn).join('  ')}`);
     print(`<span class="tx-comment">// ${lang === 'es' ? 'también: ls, cd <sección>, echo, cowsay <texto>… y alguno escondido' : 'also: ls, cd <section>, echo, cowsay <text>… and a few hidden ones'}</span>`);
   } },
   certs: { es: 'ver certificaciones', en: 'see certifications', run: () => certsCmd() },
   'git log': { es: 'ver la experiencia', en: 'see experience', run: () => gitCmd('log') },
-  ls: { es: 'listar secciones', en: 'list sections', run: (arg = '') => /certs/.test(arg) ? certsCmd() : arg.includes('proyectos') || /--tipo=/.test(arg) ? filterCmd(arg) : print(SECTIONS.map((s) => `<span class="c">${s.id}/</span>`).join('  ') + '  <span class="m">cv.pdf</span>') },
+  ls: { es: 'listar secciones', en: 'list sections', run: (arg = '') => /certs/.test(arg) ? certsCmd() : arg.includes('proyectos') || /--tipo=/.test(arg) ? filterCmd(arg) : print(SECTIONS.map((s) => `<span class="c">${slug(s.id)}/</span>`).join('  ') + '  <span class="m">cv.pdf</span>') },
   cv: { es: 'abrir mi CV (PDF)', en: 'open my CV (PDF)', run: () => { print(`<span class="ok">✓</span> ${lang === 'es' ? 'abriendo cv.pdf en otra pestaña…' : 'opening cv.pdf in a new tab…'}`); openCV(); } },
   whoami: { es: 'quién soy', en: 'who am I', run: (arg = '') => {
     if (/--bio|--largo|--long|-l/.test(arg)) { print('<span class="ok">→</span> cd ~/sobre-mi'); return go('sobre-mi'); }
@@ -378,7 +380,7 @@ function toast(msg) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove('on'), 2800);
 }
-SECTIONS.forEach((s) => (COMMANDS[s.id] = { es: `ir a ${s.es}`, en: `go to ${s.en}`, run: () => { print(`<span class="ok">→</span> cd ~/${s.id}`); go(s.id); } }));
+SECTIONS.forEach((s) => (COMMANDS[slug(s.id)] = { es: `ir a ${s.es}`, en: `go to ${s.en}`, run: () => { print(`<span class="ok">→</span> cd ~/${slug(s.id)}`); go(s.id); } }));
 COMMANDS.writeups.run = (arg = '') => {
   const dir = arg.split(/\s+/)[0].replace(/\/$/, '');
   if (dir && setWuDir(dir)) print(`<span class="ok">→</span> lf ~/writeups/${dir}/`);
@@ -443,8 +445,8 @@ function run(raw) {
     if (p) { openReader(p.slug); return print(`<span class="ok">→</span> less <span class="h">${p.slug}.md</span>`); }
     return print(`<span class="err">✗</span> less: ${arg ? `${esc(arg)}: ${lang === 'es' ? 'no existe' : 'no such file'}` : lang === 'es' ? 'falta el archivo' : 'missing file'}. ${lang === 'es' ? 'Prueba' : 'Try'} ${postSlugs().slice(0, 2).map((x) => cmdBtn(`less ${x.split('-')[0]}`)).join(' ')}`);
   }
-  if (name === 'grep' && /(^|\s)-r|premio|award|beca/i.test(arg)) { print('<span class="ok">→</span> grep -rn "premio" ~/'); return go('premios'); }
-  if (name === 'journalctl' || name === 'dmesg') { showAwardsLog(); print(`<span class="ok">→</span> journalctl -b ~/premios <span class="m"><span class="hm" aria-hidden="true">#</span> ${lang === 'es' ? 'registro de arranque' : 'boot log'}</span>`); return go('premios'); }
+  if (name === 'grep' && /(^|\s)-r|premio|award|beca/i.test(arg)) { print('<span class="ok">→</span> grep -rn "reconocimiento" ~/'); return go('premios'); }
+  if (name === 'journalctl' || name === 'dmesg') { showAwardsLog(); print(`<span class="ok">→</span> journalctl -b ~/reconocimientos <span class="m"><span class="hm" aria-hidden="true">#</span> ${lang === 'es' ? 'registro de arranque' : 'boot log'}</span>`); return go('premios'); }
   if (name === 'plymouth' || name === 'reboot') { go('premios'); replayAwards(); return print(`<span class="ok">→</span> plymouth --show-splash <span class="m"><span class="hm" aria-hidden="true">#</span> ${lang === 'es' ? 'arrancando de nuevo' : 'booting again'}</span>`); }
   if (name === 'fzf') {
     const term = arg.replace(/^(-q|--query)\s+/, '').replace(/^["']|["']$/g, '').trim();
