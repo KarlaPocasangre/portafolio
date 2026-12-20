@@ -263,6 +263,38 @@ const LOGOS = {
   'OWASP Top 10': badge('#2b2f45', 'OW', '#c8d3f5'),
   Nmap: badge('#0e4f8a', 'NM'),
   'Wazuh (SIEM)': badge('#3595f9', 'WZ'),
+  // ── seguridad de aplicaciones: dibujos propios (no hay logo oficial o es una práctica, no un producto) ──
+  // Zod: gema azul con una Z
+  Zod: [
+    { color: '#274d82', draw: poly([[4, 1.5], [12, 1.5], [15.5, 6], [8, 15], [0.5, 6]]) },
+    { color: '#3e7ac6', draw: poly([[4, 1.5], [12, 1.5], [15.5, 6], [0.5, 6]]) },
+    text(F35, 'Z', 7, 6, '#ffffff'),
+  ],
+  // JWT: las tres partes del token (cabecera · carga · firma) unidas por puntos
+  'JWT (httpOnly)': [
+    { color: '#2b2f45', draw: rrect(0.5, 0.5, 15, 15, 3) },
+    { color: '#fb5b8b', draw: rrect(2, 3, 12, 2.6, 1) },
+    { color: '#c77dff', draw: rrect(2, 6.7, 9, 2.6, 1) },
+    { color: '#4cc9f0', draw: rrect(2, 10.4, 12, 2.6, 1) },
+  ],
+  // bcrypt: candado con almohadilla de hash
+  bcrypt: [
+    { color: '#9aa3c7', draw: line([[4.6, 8], [4.6, 5], [5.6, 2.6], [8, 1.6], [10.4, 2.6], [11.4, 5], [11.4, 8]], 1.8) },
+    { color: '#e0a526', draw: rrect(1.5, 7, 13, 8.5, 1.5) },
+    { color: '#3a2a05', draw: all(line([[6, 9], [6, 14]], 1), line([[10, 9], [10, 14]], 1), line([[3.6, 10.6], [12.4, 10.6]], 1), line([[3.6, 13], [12.4, 13]], 1)) },
+  ],
+  // firma de webhook: tres nodos conectados y una marca de verificada
+  'Webhook signature': [
+    { color: '#c73a63', draw: all(line([[8, 3], [2.8, 12.6]], 1.3), line([[2.8, 12.6], [13.2, 12.6]], 1.3), line([[13.2, 12.6], [8, 3]], 1.3)) },
+    { color: '#e2557f', draw: all(circle(8, 2.8, 2.3), circle(2.6, 13, 2.3), circle(13.4, 13, 2.3)) },
+    { color: '#4fd18b', draw: line([[5.6, 8.8], [7.4, 10.4], [10.6, 6.8]], 1.3) },
+  ],
+  // Helmet · CSP · rate limiting: escudo con un casco/visera
+  'Helmet · CSP · rate limiting': [
+    { color: '#2f8f6a', draw: poly([[8, 0.6], [15, 3], [14.2, 9.6], [8, 15.6], [1.8, 9.6], [1, 3]]) },
+    { color: '#5fd3a1', draw: poly([[8, 0.6], [15, 3], [14.2, 9.6], [8, 15.6]]) },
+    { color: '#0f2a20', draw: rrect(4, 6.2, 8, 2.4, 1) },
+  ],
 };
 
 /** Rasteriza un logo a una matriz N×N de colores (o null). */

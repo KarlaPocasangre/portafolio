@@ -74,7 +74,6 @@ export function mountContact(section, { lang, motionOn, toast }) {
             </a></li>`;
           }).join('')}</ul>
           <p class="wkp-line" id="wkLine" aria-live="polite"></p>
-          <p class="wkp-help">${t.wk.help}</p>
           <p class="wkp-status">
             <span class="seg">${t.reply}</span>
             <span class="seg" id="ctcClock"></span>

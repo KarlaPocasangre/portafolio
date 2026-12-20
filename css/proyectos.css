@@ -171,3 +171,21 @@ html[data-motion="off"] .pc-media img { transition: none; transform: none; }
 .pc-open::after { border-radius: 0 4px 4px 0; }
 .pc:not(.is-feat) .pc-media { border-radius: 0 4px 0 0; }
 .pc.is-feat .pc-media { border-radius: 4px; }
+
+/* tarjetas algo más compactas: menos relleno, portadas más bajas y cifras más pequeñas */
+.pc { gap: var(--space-2); padding: var(--space-4); }
+.pc:not(.is-feat) .pc-media { height: 148px; margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) var(--space-1); }
+.pc-t { font-size: var(--t-md); }
+.pc-foot { padding-top: var(--space-3); }
+#proyectos .pf-grid { gap: var(--space-4); }
+.pc.is-feat { gap: var(--space-6); padding: var(--space-3); }
+.pc.is-feat .pc-body { gap: var(--space-2); padding: var(--space-3) var(--space-3) var(--space-3) 0; }
+.pc.is-feat .pc-t { font-size: var(--t-lg); }
+.pc-media { min-height: 236px; }
+.pc-nums { gap: var(--space-6); }
+.pc-nums b { font-size: var(--t-xl); }
+.pc.is-feat .pc-open { padding: 10px 16px; }
+@media (max-width: 960px) {
+  .pc.is-feat .pc-body { padding: 0 var(--space-2) var(--space-2); }
+  .pc-media { min-height: 0; height: 180px; }
+}

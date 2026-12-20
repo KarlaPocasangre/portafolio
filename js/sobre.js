@@ -69,7 +69,7 @@ export function mountAbout(section, { lang, motionOn, cvUrl, cvFile, go }) {
         <div class="abt-conf">
           <div class="abt-conf-bar"><span class="dot r" aria-hidden="true"></span><span class="dot y" aria-hidden="true"></span><span class="dot g" aria-hidden="true"></span><span class="ttl">~/.config/karla.toml</span></div>
           <pre><span class="sec">[karla]</span>
-${a.config.map(([k, v]) => `<span class="k">${k.padEnd(19)}</span><span class="eq">=</span> ${hlVal(v)}`).join('\n')}</pre>
+${a.config.map(([k, v], _i, all) => `<span class="k">${k.padEnd(Math.max(...all.map(([x]) => x.length)) + 2)}</span><span class="eq">=</span> ${hlVal(v)}`).join('\n')}</pre>
         </div>
         <div class="abt-cta">
           <a class="tx-btn tx-btn--primary" href="#contacto" data-go="contacto"><svg class="tx-ico" aria-hidden="true"><use href="#i-mail"/></svg>${t.write} <span class="tx-key">c</span></a>
