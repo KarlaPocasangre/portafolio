@@ -1,8 +1,8 @@
-// Puntero del sitio: en cada visita aparece uno de cuatro al azar (nunca el mismo que la visita anterior).
+// Puntero del sitio: en cada visita se alterna entre la mini mascota (Tux) y el rastro de símbolos.
 // Solo con ratón y con el movimiento activado; en táctil o con movimiento apagado se usa el nativo.
 import { AWAKE, SLEEP, drawSprite } from './sprite.js';
 
-export const KINDS = ['bloque', 'corchetes', 'tux', 'rastro'];
+export const KINDS = ['tux', 'rastro'];
 const KEY = 'kp-cursor-last';
 const fine = matchMedia('(hover: hover) and (pointer: fine)');
 const html = document.documentElement;
@@ -21,47 +21,6 @@ function target(t) {
 }
 
 const MAKERS = {
-  // el original: bloque cian de terminal con rastro de puntos; anillo sobre lo clicable
-  bloque() {
-    html.classList.add('kp-nocur');
-    const b = add('kp-block');
-    let last = 0;
-    return {
-      move() {
-        put(b, st.x, st.y);
-        b.classList.toggle('ring', !!st.box);
-        const now = performance.now();
-        if (!st.box && now - last > 45) {
-          last = now;
-          const d = add('kp-dot', '·');
-          put(d, st.x + 1, st.y + 2);
-          d.addEventListener('animationend', () => d.remove());
-        }
-      },
-      destroy() { html.classList.remove('kp-nocur'); },
-    };
-  },
-
-  corchetes() {
-    html.classList.add('kp-nocur');
-    const cs = ['tl', 'tr', 'bl', 'br'].map((k) => add(`kp-corner ${k}`));
-    const pt = add('kp-pt');
-    const box = { x: st.x - 12, y: st.y - 12, w: 24, h: 24 };
-    return {
-      frame() {
-        put(pt, st.x, st.y);
-        let tx = st.x - 12, ty = st.y - 12, tw = 24, th = 24;
-        if (st.box) { const b = st.box.getBoundingClientRect(); tx = b.left - 5; ty = b.top - 5; tw = b.width + 10; th = b.height + 10; }
-        if (st.pressed) { tx += tw * 0.05; ty += th * 0.05; tw *= 0.9; th *= 0.9; }
-        const k = st.box ? 0.25 : 0.3;
-        box.x = lerp(box.x, tx, k); box.y = lerp(box.y, ty, k); box.w = lerp(box.w, tw, k); box.h = lerp(box.h, th, k);
-        put(cs[0], box.x, box.y); put(cs[1], box.x + box.w - 9, box.y);
-        put(cs[2], box.x, box.y + box.h - 9); put(cs[3], box.x + box.w - 9, box.y + box.h - 9);
-      },
-      destroy() { html.classList.remove('kp-nocur'); },
-    };
-  },
-
   tux() {
     const w = add('kp-tux', '<span class="say"></span><svg viewBox="0 0 18 19" shape-rendering="crispEdges" class="tx-tux"></svg>');
     const svg = w.querySelector('svg'), say = w.querySelector('.say');
