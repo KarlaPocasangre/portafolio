@@ -29,7 +29,7 @@ const SECTIONS = [
   { id: 'experiencia', key: 'e', icon: 'briefcase', es: 'Experiencia', en: 'Experience', cmd: 'git log --oneline', c: 'teal' },
   { id: 'proyectos', key: 'p', icon: 'folder', es: 'Proyectos', en: 'Projects', cmd: 'ls ~/proyectos --tipo=todos', cmdEn: 'ls ~/projects --type=all', c: 'blue' },
   { id: 'stack', key: 's', icon: 'layers', es: 'Stack', en: 'Stack', cmd: 'cat stack.yml', c: 'teal' },
-  { id: 'formacion', key: 'f', icon: 'grad', es: 'Formación', en: 'Education', cmd: 'inventory --wheel', c: 'magenta' },
+  { id: 'formacion', key: 'f', icon: 'grad', es: 'Formación', en: 'Education', cmd: 'ls ~/formacion', cmdEn: 'ls ~/education', c: 'magenta' },
   { id: 'premios', key: 'r', icon: 'award', es: 'Reconocimientos', en: 'Awards', cmd: 'journalctl -b ~/reconocimientos', cmdEn: 'journalctl -b ~/awards', c: 'yellow' },
   { id: 'sobre-mi', key: 'a', icon: 'user', es: 'Sobre mí', en: 'About', cmd: 'finger karla', c: 'cyan' },
   { id: 'writeups', key: 'w', icon: 'pen', es: 'Writeups', en: 'Writeups', cmd: 'ls ~/writeups | head -3', c: 'magenta' },
@@ -364,7 +364,7 @@ function gitCmd(arg = '') {
 }
 function certsCmd() {
   openInventory(null);
-  print(`<span class="ok">→</span> inventory --wheel <span class="m"><span class="hm" aria-hidden="true">#</span> ${lang === 'es' ? 'estudios = equipo · certificaciones = objetos' : 'education = gear · certifications = items'}</span>`);
+  print(`<span class="ok">→</span> ${lang === 'es' ? 'ls ~/formacion' : 'ls ~/education'} <span class="m"><span class="hm" aria-hidden="true">#</span> ${lang === 'es' ? 'estudios y certificaciones' : 'education and certifications'}</span>`);
 }
 /* `inventory [objeto]`, `equip <objeto>`: abre la ficha de ese objeto */
 function inventoryCmd(arg = '') {

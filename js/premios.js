@@ -1,9 +1,8 @@
 // Sección Reconocimientos con el diseño de inventario de Formación (la rueda de formacion-rueda.js):
 // los reconocimientos van en una rueda que gira hasta dejar el elegido bajo el marcador, con Tux al centro,
 // y a la derecha la ficha de detalles al estilo del dashboard de LazyVim. Reusa los estilos de css/formacion-rueda.css.
-// Arriba de la ventana, Tux empuja la barra de carga: es el arranque del inventario (una vez por visita, con animaciones).
+// Al entrar en pantalla (una vez por visita, con animaciones), los objetos se colocan en la rueda uno a uno.
 import { AWARDS } from './data/premios-data.js';
-import { tuxSvg, pose } from './tux-poses.js';
 import { AWAKE, drawSprite } from './sprite.js';
 import { BADGE } from './premios-badges.js';
 
@@ -14,8 +13,6 @@ let autoPlayed = false, autoIO = null;
 let selId = null;
 let rot = 0; // giro acumulado de la rueda (se conserva al cambiar de idioma)
 let timers = [];
-let unwalk = () => {};
-let ro = null;
 let scrambleTimer = 0;
 const hist = [];
 
@@ -24,7 +21,6 @@ const L = {
     title: 'Reconocimientos', dir: 'reconocimientos',
     intro: 'Becas, reconocimientos y competencias. Los tres que más me importan llevan ★.',
     kinds: { premio: 'premio', beca: 'beca', mencion: 'mención', ranking: 'ranking' },
-    loading: 'cargando el inventario…', loaded: (n) => `${n} reconocimientos en el inventario`,
     by: 'otorgado por', year: 'año', kind: 'tipo', see: 'ver proyecto', seeEdu: 'ver en Formación', top: 'destacado',
     details: 'detalles', wheel: 'Rueda de reconocimientos: flechas, h/l o la rueda del ratón para girar',
     wkeys: ['girar', 'scroll', 'clic en un objeto'], replay: 'reiniciar',
@@ -33,7 +29,6 @@ const L = {
     title: 'Awards', dir: 'awards',
     intro: 'Scholarships, recognitions and competitions. The three that matter most to me carry a ★.',
     kinds: { premio: 'award', beca: 'scholarship', mencion: 'mention', ranking: 'ranking' },
-    loading: 'loading the inventory…', loaded: (n) => `${n} awards in the inventory`,
     by: 'issued by', year: 'year', kind: 'type', see: 'see project', seeEdu: 'see in Education', top: 'featured',
     details: 'details', wheel: 'Awards wheel: arrows, h/l or mouse wheel to rotate',
     wkeys: ['rotate', 'scroll', 'click an item'], replay: 'replay',
@@ -43,7 +38,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 // del más reciente al más antiguo; dentro del año, los destacados primero
 const ALL = [...AWARDS].sort((a, b) => b.year - a.year || (a.top || 9) - (b.top || 9));
 const SEG = 360 / ALL.length;
-const STEP = 190; // ms por reconocimiento en la barra
+const STEP = 140; // ms entre objeto y objeto al colocarse en la rueda
 const pad = (n) => String(n).padStart(2, '0');
 // color en la rueda: los destacados usan el marco dorado con ★ de los estudios principales; el resto, el azul
 const rarity = (a) => (a.top ? 'mythic' : 'rare');
@@ -51,7 +46,7 @@ const fileOf = (a) => `${a.id}.txt`;
 const ico = (a) => `<span class="aw-ico">${BADGE[a.id]}</span>`;
 const LOOK_UP = AWAKE.map((r, k) => (k === 3 ? '...KKWKKKWKKK...' : k === 4 ? '...KKWWKKWWKK...' : r));
 
-const clear = () => { unwalk(); unwalk = () => {}; timers.forEach((x) => (x && x.interval ? clearInterval(x.interval) : clearTimeout(x))); timers = []; };
+const clear = () => { timers.forEach((x) => (x && x.interval ? clearInterval(x.interval) : clearTimeout(x))); timers = []; };
 const later = (fn, ms) => timers.push(setTimeout(fn, ms));
 
 export function mountAwards(section, { lang, motionOn, openProjects }) {
@@ -68,13 +63,8 @@ export function mountAwards(section, { lang, motionOn, openProjects }) {
       <p class="awd-intro">${t.intro}</p>
     </header>
     <div class="inv-wrap">
-      <div class="inv-head aw-boot">
-        <p class="aw-msg"></p>
-        <div class="aw-track">${tuxSvg('awd-tux')}<p class="aw-load" role="progressbar" aria-valuemin="0" aria-valuemax="${ALL.length}" aria-label="${t.title}"></p></div>
-        <button type="button" class="aw-replay" data-replay><kbd>r</kbd> ${t.replay}</button>
-      </div>
       <div class="inv-win">
-        <div class="inv-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="inv-title">inventory — ~/${t.dir}</span></div>
+        <div class="inv-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="inv-title">inventory — ~/${t.dir}</span><button type="button" class="aw-replay" data-replay><kbd>r</kbd> ${t.replay}</button></div>
         <div class="whl" role="group" aria-labelledby="h-premios">
           <div class="wh-stage">
             <div class="wh-ring" tabindex="0" aria-label="${t.wheel}" style="--rot:${rot}deg">
@@ -111,7 +101,7 @@ export function mountAwards(section, { lang, motionOn, openProjects }) {
   }
 
   const willAuto = !autoPlayed && ctx.motionOn() && 'IntersectionObserver' in window;
-  played = !willAuto; // si el arranque va a reproducirse, la barra empieza vacía y la rueda sin objetos
+  played = !willAuto; // si el arranque va a reproducirse, la rueda empieza sin objetos
   paintBoot();
   select(selId, { fx: false, log: played });
   if (willAuto) {
@@ -126,43 +116,9 @@ export function mountAwards(section, { lang, motionOn, openProjects }) {
   }
 }
 
-/* ── barra de carga de terminal: spinner braille + bloques con octavos; Tux camina sobre la punta ── */
-const SPIN = '⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏';
-const EIGHTHS = ' ▏▎▍▌▋▊▉';
-const cells = () => (matchMedia('(max-width: 420px)').matches ? 12 : matchMedia('(max-width: 560px)').matches ? 16 : 26);
-function loadBar(p, frame, done = false) {
-  const n = cells();
-  const x = Math.min(1, Math.max(0, p)) * n;
-  const full = Math.floor(x);
-  const k = full < n ? Math.floor((x - full) * 8) : 0;
-  const fill = '█'.repeat(full) + (k ? EIGHTHS[k] : '');
-  const empty = '░'.repeat(n - full - (k ? 1 : 0));
-  const pct = String(Math.round(p * 100)).padStart(3, '\u00a0');
-  return `<span class="ld-s${done ? ' ok' : ''}">${done ? '✓' : SPIN[frame % SPIN.length]}</span> [<span class="ld-f">${fill}</span><span class="ld-e">${empty}</span>] <span class="ld-n">${Math.round(p * ALL.length)}/${ALL.length}</span> <span class="ld-p">${pct}%</span>`;
-}
-function placeTux() {
-  const tux = root?.querySelector('.awd-tux'), track = root?.querySelector('.aw-track');
-  if (!tux || !track) return;
-  const f = track.querySelector('.ld-f'), r = track.getBoundingClientRect();
-  const x = f && f.textContent ? f.getBoundingClientRect().right - r.left : (track.querySelector('.ld-e')?.getBoundingClientRect().left ?? r.left) - r.left;
-  tux.style.left = `${Math.max(0, x - tux.getBoundingClientRect().width / 2)}px`;
-}
-// estado de la barra y de la rueda según se haya cargado o no
+// rueda vacía (antes del arranque) o con todos los objetos
 function paintBoot() {
-  const t = L[ctx.lang], done = played;
-  root.querySelector('.aw-msg').textContent = done ? t.loaded(ALL.length) : t.loading;
-  const bar = root.querySelector('.aw-load');
-  bar.innerHTML = loadBar(done ? 1 : 0, 0, done);
-  bar.setAttribute('aria-valuenow', done ? ALL.length : 0);
-  root.querySelectorAll('.wh-pos').forEach((p) => p.classList.toggle('is-wait', !done));
-  root.querySelector('.whl').classList.toggle('is-boot', !done);
-  pose(root.querySelector('.awd-tux'), done ? 'front' : 'r0');
-  placeTux();
-  ro?.disconnect();
-  if ('ResizeObserver' in window) {
-    ro = new ResizeObserver(() => { if (played) root.querySelector('.aw-load').innerHTML = loadBar(1, 0, true); placeTux(); });
-    ro.observe(root.querySelector('.aw-track'));
-  }
+  root.querySelectorAll('.wh-pos').forEach((p) => p.classList.toggle('is-wait', !played));
 }
 
 /* ── ficha de detalles (mismas clases que la ficha de Formación) ── */
@@ -229,36 +185,13 @@ function select(id, { focus = false, fx = true, log = true } = {}) {
 }
 const move = (d) => select(ALL[(ALL.findIndex((y) => y.id === selId) + d + ALL.length) % ALL.length].id);
 
-/* arranque: Tux empuja la barra y los objetos se colocan en la rueda uno a uno */
+/* arranque: los objetos se colocan en la rueda uno a uno */
 function run() {
   clear();
   played = false;
   paintBoot();
-  const t = L[ctx.lang];
-  const bar = root.querySelector('.aw-load'), tux = root.querySelector('.awd-tux');
-  const slots = [...root.querySelectorAll('.wh-pos')];
-  let step = 0;
-  const walk = setInterval(() => pose(tux, (step = 1 - step) ? 'r1' : 'r0'), 170);
-  unwalk = () => clearInterval(walk);
-  let target = 0, shown = 0, frame = 0;
-  const tick = setInterval(() => { frame++; shown += Math.min(0.05, Math.max(0, target - shown)); bar.innerHTML = loadBar(shown, frame); placeTux(); }, 45);
-  timers.push({ interval: tick });
-  ALL.forEach((a, i) => later(() => {
-    target = (i + 1) / ALL.length;
-    bar.setAttribute('aria-valuenow', i + 1);
-    slots[i].classList.remove('is-wait');
-  }, 200 + i * STEP));
-  later(() => {
-    clear();
-    played = true;
-    bar.innerHTML = loadBar(1, 0, true);
-    placeTux();
-    pose(tux, 'yay');
-    later(() => pose(tux, 'front'), 1300);
-    root.querySelector('.aw-msg').textContent = t.loaded(ALL.length);
-    root.querySelector('.whl').classList.remove('is-boot');
-    select(selId);
-  }, 200 + ALL.length * STEP + 250);
+  root.querySelectorAll('.wh-pos').forEach((el, i) => later(() => el.classList.remove('is-wait'), 150 + i * STEP));
+  later(() => { played = true; select(selId); }, 150 + ALL.length * STEP + 100);
 }
 const finish = () => { clear(); played = true; paintBoot(); };
 
