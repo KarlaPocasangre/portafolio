@@ -17,19 +17,19 @@ let pickId = null; // reconocimiento seleccionado en el picker
 
 const L = {
   es: {
-    title: 'Reconocimientos', intro: 'Becas, reconocimientos y competencias. KarlaOS los carga al arrancar; los tres que más me importan quedan marcados con ★.',
+    title: 'Reconocimientos', intro: 'Becas, reconocimientos y competencias. Los tres que más me importan llevan ★.',
     kinds: { premio: 'premio', beca: 'beca', mencion: 'mención', ranking: 'ranking' },
     start: 'Iniciando…', meta: (n) => `~/premios · ${n} reconocimientos`, loaded: (n) => `${n} reconocimientos cargados`, all: (n) => `ver los ${n}`, back: 'volver a la pantalla gráfica',
-    booting: 'KarlaOS — arrancando desde /dev/premios …', units: (n) => `${n} unidades`, see: 'ver proyecto',
+    booting: 'KarlaOS — arrancando desde /dev/premios …', units: (n) => `${n} unidades`, see: 'ver proyecto', seeEdu: 'ver en Formación',
     top: 'Destacados', replay: 'reiniciar el arranque', allKey: (n) => `ver los ${n} reconocimientos`, log: 'premios.log', lazy: (n, m, s) => `KarlaOS cargó ${n}/${m} reconocimientos en ${s}`, info: (n) => `"~/premios" ${n} reconocimientos cargados`, dlg: 'Destacado', view: 'Ver', nf: { user: 'destacado', what: 'Logro', ev: 'Evento', year: 'Año', kind: 'Tipo' }, hint: 'clic en una línea para desplegarla · ★ destacado', escHint: 'Esc',
     pickHint: 'pasa el cursor o usa ↑ ↓ para ver cada uno · ★ destacado',
     by: 'otorgado por', results: 'reconocimientos', preview: 'detalles',
   },
   en: {
-    title: 'Awards', intro: 'Scholarships, recognitions and competitions. KarlaOS loads them at boot; the three that matter most to me are marked with ★.',
+    title: 'Awards', intro: 'Scholarships, recognitions and competitions. The three that matter most to me carry a ★.',
     kinds: { premio: 'award', beca: 'scholarship', mencion: 'mention', ranking: 'ranking' },
     start: 'Starting…', meta: (n) => `~/awards · ${n} awards`, loaded: (n) => `${n} awards loaded`, all: (n) => `show all ${n}`, back: 'back to the graphical screen',
-    booting: 'KarlaOS — booting from /dev/awards …', units: (n) => `${n} units`, see: 'see project',
+    booting: 'KarlaOS — booting from /dev/awards …', units: (n) => `${n} units`, see: 'see project', seeEdu: 'see in Education',
     top: 'Featured', replay: 'replay the boot', allKey: (n) => `show all ${n} awards`, log: 'awards.log', lazy: (n, m, s) => `KarlaOS loaded ${n}/${m} awards in ${s}`, info: (n) => `"~/awards" ${n} awards loaded`, dlg: 'Featured', view: 'See', nf: { user: 'featured', what: 'Award', ev: 'Event', year: 'Year', kind: 'Type' }, hint: 'click a line to unfold it · ★ featured', escHint: 'Esc',
     pickHint: 'hover or use ↑ ↓ to see each one · ★ featured',
     by: 'issued by', results: 'awards', preview: 'details',
@@ -144,13 +144,15 @@ function splashView(t) {
 /* ── lista ya cargada: picker (como Telescope / snacks.picker) ── */
 const starS = (a) => (a.top ? ' <span class="star" aria-label="★">★</span>' : '');
 const projBtn = (a, t) => (a.project ? `<button type="button" class="lg-link" data-project="${a.project}">${t.see} →</button>` : '');
+// también aparece en Formación (beca, certificado): se enlaza en vez de repetir la ficha
+const eduLink = (a, t) => (a.edu ? `<a class="lg-link" href="#formacion">${t.seeEdu} →</a>` : '');
 // lista a la izquierda, detalles a la derecha
 function pickPrev(a, t) {
   const x = a[ctx.lang];
   return `<div class="pk-hd kind-${a.kind}"><span class="tpb-badge" aria-hidden="true">${BADGE[a.id]}</span><div><p class="pk-t">${esc(x.title)}${starS(a)}</p><p class="pk-k">${t.kinds[a.kind]} · ${a.year}</p></div></div>
     <p class="pk-l">${esc(x.line)}</p>
     <dl class="pk-kv"><dt>${t.by}</dt><dd>${esc(a.org)}</dd><dt>${t.nf.year}</dt><dd>${a.year}</dd><dt>${t.nf.kind}</dt><dd class="kind-${a.kind}"><span class="k">${t.kinds[a.kind]}</span></dd></dl>
-    ${projBtn(a, t)}`;
+    ${projBtn(a, t)}${eduLink(a, t)}`;
 }
 function viewPicker(t) {
   if (!ASC.some((a) => a.id === pickId)) pickId = ASC[0].id;

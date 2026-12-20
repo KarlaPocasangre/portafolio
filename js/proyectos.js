@@ -7,8 +7,8 @@ let state = { type: 'todos' };
 let ctx = null; // { lang, motionOn, toast }
 
 const L = {
-  es: { group: 'Filtrar proyectos por tipo', results: (n) => `${n} resultado${n === 1 ? '' : 's'}`, more: 'ver detalles', case: 'case study', repo: 'repo', demo: 'demo', sample: 'contenido de ejemplo', soon: 'Case study de ejemplo: esta página aún no existe.', pending: 'Los detalles de este proyecto llegan pronto.', metrics: 'Resultados', priv: 'código privado del cliente', list: 'Proyectos', intro: 'Un proyecto con cliente real, trabajos de la universidad, una hackatón con integración de IA y lo que construyo por gusto. Filtra por tipo o escribe el comando.' },
-  en: { group: 'Filter projects by type', results: (n) => `${n} result${n === 1 ? '' : 's'}`, more: 'view details', case: 'case study', repo: 'repo', demo: 'demo', sample: 'sample content', soon: 'Sample case study: this page does not exist yet.', pending: 'Details for this project are coming soon.', metrics: 'Results', priv: 'client code is private', list: 'Projects', intro: 'A real client project, university work, a hackathon with AI integration and what I build for fun. Filter by type or type the command.' },
+  es: { group: 'Filtrar proyectos por tipo', results: (n) => `${n} resultado${n === 1 ? '' : 's'}`, more: 'ver detalles', case: 'case study', repo: 'repo', demo: 'demo', sample: 'contenido de ejemplo', soon: 'Case study de ejemplo: esta página aún no existe.', pending: 'Los detalles de este proyecto llegan pronto.', metrics: 'Resultados', priv: 'código privado del cliente', list: 'Proyectos', intro: 'Un proyecto con cliente real, trabajos de la universidad, una hackatón con integración de IA y lo que construyo por gusto.' },
+  en: { group: 'Filter projects by type', results: (n) => `${n} result${n === 1 ? '' : 's'}`, more: 'view details', case: 'case study', repo: 'repo', demo: 'demo', sample: 'sample content', soon: 'Sample case study: this page does not exist yet.', pending: 'Details for this project are coming soon.', metrics: 'Results', priv: 'client code is private', list: 'Projects', intro: 'A real client project, university work, a hackathon with AI integration and what I build for fun.' },
 };
 const typeName = (id) => TYPES.find((t) => t.id === id)?.[ctx.lang] ?? id;
 // un proyecto entra en su tipo y en sus etiquetas extra (p. ej. «ia»)
@@ -93,7 +93,7 @@ function card(p, i) {
   if (p.links.demo) links.push(ext(p.links.demo, 'demo', t.demo));
   if (p.links.case && !p.links.repo) links.push(`<span class="priv">${t.priv}</span>`);
   const feat = !!p.featured;
-  const metrics = p.metrics ? `<ul class="pf-metrics" aria-label="${t.metrics}">${p.metrics[ctx.lang].map(([v, k]) => `<li><b>${v}</b><span>${k}</span></li>`).join('')}</ul>` : '';
+  const metrics = p.metrics ? `<ul class="pf-metrics" aria-label="${t.metrics}">${p.metrics[ctx.lang].slice(0, 2).map(([v, k]) => `<li><b>${v}</b><span>${k}</span></li>`).join('')}</ul>` : '';
   return `<li class="pf-card ${p.type}${feat ? ' featured' : ''}" style="view-transition-name: pj-${p.slug}; --i:${i}; --s: var(--${SHOT[PROJECTS.indexOf(p) % SHOT.length]})">
     <span class="pf-t pf-tl"> ${p.slug} </span><span class="pf-t pf-tr"> ${[p.type, ...(p.also ?? [])].map((x) => typeName(x).toLowerCase()).join(' · ')} </span>
     ${p.img ? `<div class="pf-shot pf-shot-img"><img src="${p.img.src}" alt="${p.img[ctx.lang] ?? p.img.es}" loading="lazy" decoding="async"></div>` : `<div class="pf-shot" aria-hidden="true"><pre class="shot-ascii">${p.shot.join('\n')}</pre></div>`}

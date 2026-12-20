@@ -249,3 +249,4 @@ html[data-motion="off"] .awd-v.swap { animation: none; }
    no dicen nada de los reconocimientos; solo se ven mientras corre el arranque animado («repetir el arranque») */
 .nv-tabs { display: none; }
 .nv-sl:not(.cmd), .nv-sl:not(.cmd) + .nv-cmd { display: none; }
+a.lg-link { text-decoration: none; }

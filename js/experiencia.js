@@ -13,7 +13,7 @@ let api = null; // { go, stop } del ascensor montado
 
 const L = {
   es: {
-    title: 'Experiencia', intro: 'Mis dos experiencias, la más reciente primero. Si prefieres algo más lúdico, cambia a la vista de ascensor.',
+    title: 'Experiencia', intro: 'Mis dos experiencias, la más reciente primero.',
     tabs: ['git log', 'ascensor'], view: 'Vista de la experiencia', bld: 'Edificio: un piso por trabajo', floor: 'Piso',
     now: 'hoy', head: 'HEAD', kinds: { empleo: 'empleo', cliente: 'cliente real · universidad', freelance: 'freelance', pasantia: 'pasantía' },
     sum: (n, y) => `${n} pisos · ${y}+ años`, hint: 'clic en un piso o <kbd>j</kbd>/<kbd>k</kbd> para subir y bajar', ground: 'PB · Sonsonate',
@@ -21,7 +21,7 @@ const L = {
     months: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
   },
   en: {
-    title: 'Experience', intro: 'My two roles, most recent first. For something more playful, switch to the elevator view.',
+    title: 'Experience', intro: 'My two roles, most recent first.',
     tabs: ['git log', 'elevator'], view: 'Experience view', bld: 'Building: one floor per job', floor: 'Floor',
     now: 'now', head: 'HEAD', kinds: { empleo: 'job', cliente: 'real client · university', freelance: 'freelance', pasantia: 'internship' },
     sum: (n, y) => `${n} floors · ${y}+ years`, hint: 'click a floor or press <kbd>j</kbd>/<kbd>k</kbd> to go up and down', ground: 'G · Sonsonate',
@@ -89,7 +89,7 @@ export function mountExperience(section, { lang, motionOn, cvUrl, cvFile }) {
     <div class="exp-one" id="expOne" hidden>
       <ol class="ev-log">${JOBS.map((j) => `<li class="ev-log-item" data-log="${j.hash}">${detail(j, t)}</li>`).join('')}</ol>
     </div>
-    <div class="exp-end"><a class="tx-btn" href="${cvUrl}" download="${cvFile}"><svg class="tx-ico" aria-hidden="true"><use href="#i-download"/></svg>${t.cv}</a></div>
+    <!-- sin botón de CV aquí: ya está en el hero, la barra superior y Contacto -->
   </div>`;
 
   section.querySelector('.exp-seg').addEventListener('click', (e) => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view); });

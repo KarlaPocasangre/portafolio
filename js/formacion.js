@@ -17,7 +17,7 @@ let certArea = 'all'; // filtro de certificaciones por área (se conserva al cam
 
 const L = {
   es: {
-    title: 'Formación y certificaciones', intro: 'Estudios y certificaciones, con la ciberseguridad primero. Cada certificación enlaza a su credencial en LinkedIn.',
+    title: 'Formación y certificaciones', intro: 'Estudios y certificaciones, con la ciberseguridad primero.',
     listEdu: 'estudios', listCerts: 'certificaciones', listSec: 'seguridad', wheelToggle: 'ver como inventario (rueda interactiva)',
     all: 'todo', filter: 'Filtrar certificaciones por área', liNew: '(credencial en LinkedIn, abre en otra pestaña)', star: 'destacada',
     featured: 'destacada', char: 'personaje', equipped: 'equipado', inventory: 'inventario', details: 'detalles',
@@ -37,7 +37,7 @@ const L = {
     months: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
   },
   en: {
-    title: 'Education & certifications', intro: 'Degrees and certifications, cybersecurity first. Each certification links to its credential on LinkedIn.',
+    title: 'Education & certifications', intro: 'Degrees and certifications, cybersecurity first.',
     listEdu: 'education', listCerts: 'certifications', listSec: 'security', wheelToggle: 'view as inventory (interactive wheel)',
     all: 'all', filter: 'Filter certifications by area', liNew: '(credential on LinkedIn, opens in a new tab)', star: 'featured',
     featured: 'featured', char: 'character', equipped: 'equipped', inventory: 'inventory', details: 'details',
@@ -164,7 +164,10 @@ const stOf = (x, t) => (x.kind === 'edu' ? [t.st.edu, 'ok'] : [x.st === 'progres
 const AREA_ORDER = ['seguridad', 'cloud', 'dev', 'gestion', 'redes'];
 const AREA_CSS = { seguridad: 'var(--green)', cloud: 'var(--blue)', dev: 'var(--orange)', gestion: 'var(--yellow)', redes: 'var(--cyan)' };
 // línea de tiempo: lo más reciente arriba (por año de inicio), como un git log
-const eduSorted = () => [...EDUCATION].sort((a, b) => b.start - a.start);
+// por relevancia, no por fecha: lo terminado/en curso más reciente arriba (el TSU en Ciberseguridad encabeza),
+// luego lo próximo y al final lo ya completado hace tiempo
+const EDU_RANK = { egresada: 0, curso: 1, prox: 2, fin: 3 };
+const eduSorted = () => [...EDUCATION].sort((a, b) => (EDU_RANK[a.state] ?? 9) - (EDU_RANK[b.state] ?? 9) || b.start - a.start);
 const certsIn = (area) => CERTS.filter((c) => c.area === area).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || b.issued.localeCompare(a.issued));
 const areasUsed = () => AREA_ORDER.filter((a) => CERTS.some((c) => c.area === a));
 
@@ -207,7 +210,7 @@ function plainList(t) {
     .map(([id, label, n]) => `<button type="button" data-farea="${id}" aria-pressed="${certArea === id}" style="--c:${AREA_CSS[id] || 'var(--green)'}">${esc(label)} <span class="ct">${n}</span></button>`).join('');
   return `<div class="frm-list">
       <section class="fe" aria-labelledby="fl-edu">
-        <h3 class="fl-h" id="fl-edu"><span class="tx-comment">$</span> ls -t ~/${t.listEdu} <span class="tx-comment">(${EDUCATION.length})</span></h3>
+        <h3 class="fl-h" id="fl-edu"><span class="tx-comment">$</span> ls ~/${t.listEdu} <span class="tx-comment">(${EDUCATION.length})</span></h3>
         <ol class="fe-tl">${eduTimeline(t)}</ol>
       </section>
       <section class="fc" aria-labelledby="fl-certs">

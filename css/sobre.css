@@ -57,3 +57,5 @@
   .abt-file { display: none; }
   .abt-conf pre { font-size: var(--t-xs); white-space: pre-wrap; overflow-wrap: anywhere; } /* en móvil las líneas largas se parten en vez de desplazarse */
 }
+/* recorte de carga: los controles de la foto aparecen tras el primer «$ enhance» */
+.abt-win:not(.is-open) .abt-seg, .abt-win:not(.is-open) .abt-res { display: none; }

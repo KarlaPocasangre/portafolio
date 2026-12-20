@@ -9,8 +9,11 @@ export const PHOTO = {
 export const ABOUT = {
   es: {
     hello: 'Hola, soy Karla.',
+    // La bio ya no repite lo que dicen el hero (rol), Experiencia (líder técnica) ni karla.toml (busco).
+    // PENDIENTE (Karla): añadir aquí algo que no esté en otra sección: por qué te interesa la seguridad,
+    // cómo trabajas en equipo, qué te gustaría construir. No se redactó para no inventar.
     bio: [
-      'Soy desarrolladora full-stack con formación en ciberseguridad. Construyo aplicaciones web y veo cada producto desde dos lados: cómo se construye y cómo se protege. Fui líder técnica de un e-commerce para un cliente real y hoy busco equipos remotos que valoren la seguridad.',
+      'Veo cada producto desde dos lados: cómo se construye y cómo se protege.',
     ],
     config: [
       ['ubicacion', '"Sonsonate, El Salvador"'],
@@ -26,7 +29,7 @@ export const ABOUT = {
   en: {
     hello: "Hi, I'm Karla.",
     bio: [
-      "I'm a full-stack developer with a background in cybersecurity. I build web apps and I look at every product from two sides: how it is built and how it is protected. I was the technical lead of an e-commerce platform for a real client, and today I am looking for remote teams that value security.",
+      'I look at every product from two sides: how it is built and how it is protected.',
     ],
     config: [
       ['location', '"Sonsonate, El Salvador"'],

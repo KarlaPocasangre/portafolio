@@ -9,7 +9,7 @@ export const AWARDS = [
     en: { title: 'Certificate of Recognition · Universidad de Sonsonate', line: 'For designing, building and deploying the online sales system for Fisher Aquarium & Pet Shop.' },
   },
   {
-    id: 'beca-irsi', year: 2026, kind: 'beca', top: 2, art: 'scroll', badge: 'BECA',
+    id: 'beca-irsi', edu: true, year: 2026, kind: 'beca', top: 2, art: 'scroll', badge: 'BECA',
     org: 'IRSI',
     es: { title: 'Beca · Programa de Certificación en Ciberseguridad', line: 'Aceptada con beca en el programa de 9 meses de IRSI, que inicia en 2027.' },
     en: { title: 'Scholarship · Cybersecurity Certification Program', line: 'Accepted with a scholarship into IRSI’s 9-month program, starting in 2027.' },
@@ -21,7 +21,7 @@ export const AWARDS = [
     en: { title: 'Finalist · 8th Bachiller Emprendedor Competition', line: 'Cyber Med: web platform and mobile app for selling medicine to pharmacies.' },
   },
   {
-    id: 'naufest-ai', year: 2026, kind: 'mencion', org: 'Junior Achievement Américas · HP',
+    id: 'naufest-ai', edu: true, year: 2026, kind: 'mencion', org: 'Junior Achievement Américas · HP',
     es: { title: 'Challenge #AIForImpact · NAUFest 2026', line: 'Propuesta de solución a un problema real usando inteligencia artificial.' },
     en: { title: 'Challenge #AIForImpact · NAUFest 2026', line: 'A proposed solution to a real problem using artificial intelligence.' },
   },

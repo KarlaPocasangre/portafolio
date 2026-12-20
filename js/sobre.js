@@ -49,7 +49,7 @@ export function mountAbout(section, { lang, motionOn, cvUrl, cvFile, go }) {
     <div class="abt-body">
       <figure class="abt-photo">
         <div class="abt-win">
-          <div class="abt-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="abt-file">convert retrato.jpg -scale</span>
+          <div class="abt-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="abt-file">retrato.jpg</span>
             <div class="abt-seg tm-tabs tm-sm" role="group" aria-label="${t.pal}">${Object.entries(PAL_KEYS).map(([k, v]) => `<button type="button" data-pal="${k}" aria-pressed="${k === pal}">${v}</button>`).join('')}</div>
           </div>
           <div class="abt-stage" id="abtStage">
@@ -72,8 +72,7 @@ export function mountAbout(section, { lang, motionOn, cvUrl, cvFile, go }) {
 ${a.config.map(([k, v]) => `<span class="k">${k.padEnd(19)}</span><span class="eq">=</span> ${hlVal(v)}`).join('\n')}</pre>
         </div>
         <div class="abt-cta">
-          <a class="tx-btn abt-primary" href="${cvUrl}" download="${cvFile}"><svg class="tx-ico" aria-hidden="true"><use href="#i-download"/></svg>${t.cv}</a>
-          <a class="tx-btn tx-btn--ghost" href="#contacto" data-go="contacto"><svg class="tx-ico" aria-hidden="true"><use href="#i-mail"/></svg>${t.write} <span class="tx-key">c</span></a>
+          <a class="tx-btn tx-btn--primary" href="#contacto" data-go="contacto"><svg class="tx-ico" aria-hidden="true"><use href="#i-mail"/></svg>${t.write} <span class="tx-key">c</span></a>
         </div>
       </div>
     </div>
@@ -84,7 +83,8 @@ ${a.config.map(([k, v]) => `<span class="k">${k.padEnd(19)}</span><span class="e
     if (b) setMode(b.dataset.pal);
   });
   section.querySelector('#abtRes').addEventListener('input', (e) => { rampId++; setLevel(+e.target.value); });
-  section.querySelector('#abtGo').addEventListener('click', () => enhance());
+  // paleta y barra de resolución plegadas hasta que la persona pulsa «$ enhance»
+  section.querySelector('#abtGo').addEventListener('click', () => { section.querySelector('.abt-win').classList.add('is-open'); enhance(); });
   section.querySelector('[data-go]').addEventListener('click', (e) => { e.preventDefault(); ctx.go('contacto'); });
   initCanvas(section);
 }

@@ -9,7 +9,7 @@ let view = []; // resultados visibles [{ s, pos }]
 
 const L = {
   es: {
-    title: 'Stack', intro: 'Lo que uso para construir, desplegar y proteger. Escribe para filtrar, muévete con ↑↓ o elige un área.',
+    title: 'Stack', intro: 'Lo que uso para construir, desplegar y proteger.',
     group: 'Filtrar el stack por área', search: 'Buscar tecnología', ph: 'escribe para filtrar: docker, react…', clear: 'Limpiar búsqueda',
     list: 'Tecnologías', area: 'área', level: 'nivel', since: 'desde', years: (n) => (n < 1 ? 'menos de un año' : `${n} año${n === 1 ? '' : 's'}`),
     proj: 'proyectos', projN: (n) => (n ? `usado en ${n} proyecto${n === 1 ? '' : 's'}` : 'aún sin proyectos publicados'),
@@ -17,7 +17,7 @@ const L = {
     keys: 'moverse', esc: 'limpiar', tap: 'toca una tecnología para ver su ficha',
   },
   en: {
-    title: 'Stack', intro: 'What I use to build, ship and secure. Type to filter, move with ↑↓ or pick an area.',
+    title: 'Stack', intro: 'What I use to build, ship and secure.',
     group: 'Filter the stack by area', search: 'Search technology', ph: 'type to filter: docker, react…', clear: 'Clear search',
     list: 'Technologies', area: 'area', level: 'level', since: 'since', years: (n) => (n < 1 ? 'under a year' : `${n} year${n === 1 ? '' : 's'}`),
     proj: 'projects', projN: (n) => (n ? `used in ${n} project${n === 1 ? '' : 's'}` : 'no published projects yet'),
@@ -214,13 +214,14 @@ function render({ keepSel }) {
 
   sec.querySelectorAll('.tx-pill').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === state.cat)));
   sec.querySelector('#stkClear').hidden = !state.q;
-  sec.querySelector('#stkCmd').textContent = `yq '${state.cat === 'todo' ? '.[]' : `.${state.cat}[]`}' stack.yml | fzf --preview${q ? ` -q "${q}"` : ''}`;
+  // título de ventana legible (antes: yq '.[]' stack.yml | fzf --preview): solo la ruta del área elegida
+  sec.querySelector('#stkCmd').textContent = `~/stack${state.cat === 'todo' ? '' : `/${state.cat}`}`;
   sec.querySelector('#stkCount').textContent = `${view.length}/${STACK.length}`;
   const list = sec.querySelector('#stkList');
   list.innerHTML = view.length
     ? view.map(({ s, pos }) => {
       const i = STACK.indexOf(s);
-      return `<li class="fz-row cat-${s.cat}${i === sel ? ' sel' : ''}" id="stk-o-${i}" role="option" aria-selected="${i === sel}" data-i="${i}"><span class="pt" aria-hidden="true">${i === sel ? '▌' : ' '}</span><span class="li" aria-hidden="true">${logoSvg(s.name) ?? ''}</span><span class="nm">${hl(s.name, pos)}</span><i class="lv lv-${s.level}" aria-hidden="true"></i><span class="ct">${s.cat}</span></li>`;
+      return `<li class="fz-row cat-${s.cat}${i === sel ? ' sel' : ''}" id="stk-o-${i}" role="option" aria-selected="${i === sel}" data-i="${i}"><span class="pt" aria-hidden="true">${i === sel ? '▌' : ' '}</span><span class="li" aria-hidden="true">${logoSvg(s.name) ?? ''}</span><span class="nm">${hl(s.name, pos)}</span><i class="lv lv-${s.level}" aria-hidden="true"></i></li>`;
     }).join('')
     : `<li class="fz-empty"><span class="err">✗</span> ${esc(t.none(q))} <button type="button" class="tx-chip" data-reset>${t.reset}</button></li>`;
   const input = sec.querySelector('#stkQ');
