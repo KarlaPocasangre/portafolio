@@ -84,8 +84,7 @@ export function mountContact(section, { lang, motionOn, toast }) {
 
       <form class="mutt http" id="mailForm" novalidate>
         <div class="mutt-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="mutt-title">${t.http.win}</span></div>
-        <p class="ht-note">${t.formNote}</p>
-        <p class="ht-req"><span class="ht-m">POST</span><span class="ht-u" aria-hidden="true"></span><button type="submit" class="ht-send" id="mailSend">${t.http.send}</button></p>
+        <div class="ht-req"><span class="ht-m">POST</span><p class="ht-note">${t.formNote}</p><button type="submit" class="ht-send" id="mailSend">${t.http.send}</button></div>
         <div class="ht-body">
           <div class="ht-json">
             <p>{</p>

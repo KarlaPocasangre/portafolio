@@ -8,6 +8,7 @@ import { BADGE } from './premios-badges.js';
 let ctx = null; // { lang, motionOn, openProjects }
 let root = null;
 let played = false; // el arranque se anima una sola vez por visita
+let autoPlayed = false, autoIO = null; // reproducción automática al entrar en pantalla
 let verbose = false; // pantalla gráfica (false) o registro (true)
 let open = null; // línea abierta en el registro
 let timers = [];
@@ -82,9 +83,21 @@ export function mountAwards(section, { lang, motionOn, openProjects }) {
     });
   }
 
-  // la pantalla sale ya cargada: el contenido se lee sin esperar. El arranque animado queda para «repetir el arranque» (r).
-  played = true;
+  // la pantalla sale ya cargada; el arranque animado se reproduce una vez por visita al entrar la sección en pantalla
+  // (solo con animaciones activadas). Después sigue disponible con «r».
+  const willAuto = !autoPlayed && ctx.motionOn() && 'IntersectionObserver' in window;
+  played = !willAuto; // si el arranque va a reproducirse, la barra empieza vacía (sin saltar de 100 % a 0)
   render();
+  if (willAuto) {
+    autoIO?.disconnect();
+    autoIO = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      autoIO.disconnect(); autoIO = null;
+      if (autoPlayed || !ctx.motionOn()) return;
+      autoPlayed = true; run();
+    }, { threshold: 0.35 });
+    autoIO.observe(root.querySelector('.awd-win') ?? section);
+  }
 }
 
 function render() {

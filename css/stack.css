@@ -95,3 +95,7 @@
   .pv-h .nm { font-size: var(--t-lg); }
   .pv-dl { gap: 6px var(--space-4); }
 }
+
+/* borde como en Experiencia (.ev-det): solo el izquierdo de 2px, esquinas izquierdas rectas, sin sombra */
+.fz { border: 0; border-left: 2px solid var(--line); border-radius: 0 4px 4px 0; box-shadow: none; }
+.fz:focus-within { border-left-color: var(--accent); }
