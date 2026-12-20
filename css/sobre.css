@@ -59,3 +59,12 @@
 }
 /* recorte de carga: los controles de la foto aparecen tras el primer «$ enhance» */
 .abt-win:not(.is-open) .abt-seg, .abt-win:not(.is-open) .abt-res { display: none; }
+
+/* karla.toml como ventana, igual que las de Contacto, Reconocimientos y Writeups */
+.abt-conf { margin-top: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg); box-shadow: var(--shadow-window); }
+.abt-conf-bar { justify-content: flex-start; gap: var(--space-2); height: var(--win-bar-h); }
+.abt-conf-bar .dot { width: var(--win-dot); height: var(--win-dot); border-radius: 50%; }
+.abt-conf-bar .r { background: var(--dot-close); } .abt-conf-bar .y { background: var(--dot-min); } .abt-conf-bar .g { background: var(--dot-max); }
+.abt-conf-bar .ttl { margin-left: var(--space-1); }
+/* barra de desplazamiento discreta para las líneas largas */
+.abt-conf pre { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }

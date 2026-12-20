@@ -67,7 +67,7 @@ export function mountAbout(section, { lang, motionOn, cvUrl, cvFile, go }) {
         <h3>${esc(a.hello)}</h3>
         <p class="abt-p">${esc(a.bio[0])}</p>
         <div class="abt-conf">
-          <div class="abt-conf-bar"><span>~/.config/karla.toml</span></div>
+          <div class="abt-conf-bar"><span class="dot r" aria-hidden="true"></span><span class="dot y" aria-hidden="true"></span><span class="dot g" aria-hidden="true"></span><span class="ttl">~/.config/karla.toml</span></div>
           <pre><span class="sec">[karla]</span>
 ${a.config.map(([k, v]) => `<span class="k">${k.padEnd(19)}</span><span class="eq">=</span> ${hlVal(v)}`).join('\n')}</pre>
         </div>
