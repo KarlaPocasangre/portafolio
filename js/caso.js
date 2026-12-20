@@ -6,6 +6,7 @@
 import { PROJECTS } from './data/proyectos-data.js';
 import { DETAILS, ARCH, STACK } from './data/proyectos-detalle-data.js';
 import { POSTS } from './data/writeups-data.js';
+import { reveal } from './reveal.js';
 
 const L = {
   es: {
@@ -342,4 +343,5 @@ document.addEventListener('keydown', (e) => {
 });
 
 render();
+reveal(document.querySelectorAll('.cs-sec, .cs-pn')); // solo en la primera carga: al cambiar idioma o tema no se vuelve a animar
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

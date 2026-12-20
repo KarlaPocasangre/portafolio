@@ -442,3 +442,9 @@ html .pc-key .ic { color: var(--hl); }
 .wb .tx-ws a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 @media (min-width: 1500px) { .wb .tx-ws a:not(.is-on) span { display: inline; } }
 [data-motion="off"] .wb .tx-ws a, [data-motion="off"] .wb .tx-ws a b { transition: none; }
+
+/* ── aparición sutil al hacer scroll (js/reveal.js): sube 12px y aparece, una sola vez ──
+   la transformación termina en «none» para no afectar a hijos con position: fixed */
+.rv { opacity: 0; transform: translateY(12px); }
+.rv.rv-in { opacity: 1; transform: none; transition: opacity .5s var(--ease, ease-out), transform .5s var(--ease, ease-out); }
+html[data-motion="off"] .rv { opacity: 1; transform: none; transition: none; }

@@ -10,6 +10,7 @@ import { LINKS } from './data/contacto-data.js';
 import { mountFooter, playBye, SCENE_KINDS as FOOTERS, setFooterScene, footerScene } from './footer.js';
 import { mountCursor, KINDS as CURSORS } from './cursor.js';
 import { mountWriteups, openPost, openReader, setDir as setWuDir, postSlugs } from './writeups.js';
+import { reveal } from './reveal.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -162,6 +163,7 @@ function renderNav() {
   mountContact($('#contacto'), { lang, motionOn, toast });
   mountFooter($('#footer'), { lang, motionOn, go, sections: SECTIONS, links: LINKS, toast });
   mountAwards($('#premios'), { lang, motionOn, openProjects: (tipo) => setFilter(tipo, { scroll: true }) });
+  reveal(document.querySelectorAll('#sections > section, #footer'));
   $('#wkGrid').innerHTML = [
     ...SECTIONS.map((s) => [s.key, s[lang], () => go(s.id)]),
     ['d', t('cv'), () => openCV()],
