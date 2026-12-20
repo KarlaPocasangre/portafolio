@@ -6,17 +6,18 @@ const USO = '<a class="ev-link" href="https://www.usonsonate.edu.sv" target="_bl
 
 export const JOBS = [
   {
-    hash: 'f15a2c6', start: '2026-07', end: '2026-12', kind: 'cliente',
+    // las cifras (pruebas, cobertura, concurrencia) viven solo en la tarjeta del proyecto: aquí, el rol y un enlace al caso
+    hash: 'f15a2c6', start: '2026-07', end: '2026-12', kind: 'cliente', project: 'fisher-aquarium',
     company: 'Fisher Aquarium & Pet Shop', place: { es: 'Sonsonate', en: 'Sonsonate' },
     es: {
       role: 'Líder técnica full-stack',
       sum: `E-commerce web, panel administrativo y app Android para una tienda real de mascotas, con un equipo de 5. Proyecto con cliente real a través de la ${USO}: <b>aceptado por el cliente</b> y reconocido por la universidad.`,
-      diff: ['Arquitectura, API, pagos, seguridad y entrega; la mayor parte del sitio', 'Compra que no confía en el cliente: precio, stock y envío se recalculan en la API', '2175 pruebas automatizadas en CI y 87 % de cobertura en el sitio', 'Auditoría de concurrencia: errores por interbloqueo de 28 a 0'],
+      diff: ['Arquitectura, API, pagos, seguridad y entrega; la mayor parte del sitio', 'Compra que no confía en el cliente: precio, stock y envío se recalculan en la API'],
     },
     en: {
       role: 'Full-stack technical lead',
       sum: `Web store, admin panel and Android app for a real pet shop, with a team of 5. Real client project through ${USO}: <b>accepted by the client</b> and recognized by the university.`,
-      diff: ['Architecture, API, payments, security and delivery; most of the website', 'Checkout that does not trust the client: price, stock and delivery recalculated by the API', '2,175 automated tests in CI and 87% coverage on the website', 'Concurrency audit: deadlock errors down from 28 to 0'],
+      diff: ['Architecture, API, payments, security and delivery; most of the website', 'Checkout that does not trust the client: price, stock and delivery recalculated by the API'],
     },
     tags: ['Next.js', 'NestJS', 'PostgreSQL', 'Kotlin', 'Playwright'],
   },

@@ -526,16 +526,6 @@ function focusPrompt() { closeWK(); input.focus({ preventScroll: true }); $('#wi
 input.addEventListener('focus', () => { $('#mode').textContent = 'INSERT'; $('#mode').classList.add('insert'); });
 input.addEventListener('blur', () => { $('#mode').textContent = 'NORMAL'; $('#mode').classList.remove('insert'); setTimeout(() => (sug.hidden = true), 120); });
 
-/* ─────────────────────────── botones de la ventana ─────────────────────────── */
-$('.tx-titlebar').addEventListener('click', (e) => {
-  const b = e.target.closest('[data-win]');
-  if (!b) return;
-  const win = $('#win');
-  if (b.dataset.win === 'min') { win.classList.toggle('is-min'); win.classList.remove('is-max'); }
-  if (b.dataset.win === 'max') { win.classList.remove('is-min'); $('.hero-grid').classList.toggle('is-max'); dispatchEvent(new Event('resize')); }
-  if (b.dataset.win === 'close') { win.classList.remove('is-min'); print(`<span class="h">tux</span>: ${lang === 'es' ? '¿cerrar la terminal? escribe' : 'close the terminal? type'} ${cmdBtn('exit')}`); }
-});
-
 /* ─────────────────────────── teclado global ─────────────────────────── */
 let lastG = 0;
 addEventListener('keydown', (e) => {

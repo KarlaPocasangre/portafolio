@@ -10,7 +10,7 @@ export const ABOUT = {
   es: {
     hello: 'Hola, soy Karla.',
     bio: [
-      'Soy desarrolladora full-stack con formación en ciberseguridad. Construyo aplicaciones web con React, TypeScript, Node.js y PostgreSQL, y veo cada producto desde dos lados: cómo se construye y cómo se protege. Fui líder técnica de un e-commerce para un cliente real y hoy busco equipos remotos que valoren la seguridad.',
+      'Soy desarrolladora full-stack con formación en ciberseguridad. Construyo aplicaciones web y veo cada producto desde dos lados: cómo se construye y cómo se protege. Fui líder técnica de un e-commerce para un cliente real y hoy busco equipos remotos que valoren la seguridad.',
     ],
     config: [
       ['ubicacion', '"Sonsonate, El Salvador"'],
@@ -26,7 +26,7 @@ export const ABOUT = {
   en: {
     hello: "Hi, I'm Karla.",
     bio: [
-      "I'm a full-stack developer with a background in cybersecurity. I build web apps with React, TypeScript, Node.js and PostgreSQL, and I look at every product from two sides: how it is built and how it is protected. I was the technical lead of an e-commerce platform for a real client, and today I am looking for remote teams that value security.",
+      "I'm a full-stack developer with a background in cybersecurity. I build web apps and I look at every product from two sides: how it is built and how it is protected. I was the technical lead of an e-commerce platform for a real client, and today I am looking for remote teams that value security.",
     ],
     config: [
       ['location', '"Sonsonate, El Salvador"'],

@@ -103,18 +103,13 @@ html[lang="es"] .tx-lang b[data-l="es"], html[lang="en"] .tx-lang b[data-l="en"]
 /* ventana */
 .tx-window { position: relative; z-index: 2; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg); box-shadow: var(--shadow-window); overflow: hidden; transition: box-shadow .3s; }
 .tx-titlebar { position: relative; display: flex; align-items: center; gap: var(--space-2); height: var(--win-bar-h); padding: 0 var(--space-3); background: var(--surface-hi); border-bottom: 1px solid var(--line); user-select: none; }
-.tx-titlebar .dot { width: var(--win-dot); height: var(--win-dot); padding: 0; border: 0; border-radius: 50%; cursor: pointer; }
+.tx-titlebar .dot { display: inline-block; width: var(--win-dot); height: var(--win-dot); border-radius: 50%; } /* decorativos, no clicables */
 .tx-titlebar .dot:nth-of-type(1) { background: var(--dot-close); }
 .tx-titlebar .dot:nth-of-type(2) { background: var(--dot-min); }
 .tx-titlebar .dot:nth-of-type(3) { background: var(--dot-max); }
-.tx-titlebar .dot:hover { filter: brightness(.82); }
-.tx-titlebar .dot { position: relative; } .tx-titlebar .dot::after { content: ''; position: absolute; inset: -6px; } /* área clicable 25×25 */
 .win-title { position: absolute; left: 50%; transform: translateX(-50%); font: 500 var(--t-sm)/1 var(--font-mono); color: var(--fg-muted); white-space: nowrap; }
 .win-title b { color: var(--fg); font-weight: 500; }
 .tx-window-body { display: grid; gap: var(--space-4); padding: var(--space-6) var(--space-6) var(--space-4); }
-.tx-window.is-min .tx-window-body, .tx-window.is-min .tx-status { display: none; }
-.hero-grid.is-max { grid-template-columns: minmax(0, 1fr); }
-.hero-grid.is-max .stage { display: none; }
 
 /* nombre ASCII */
 .tx-ascii { font: 700 clamp(9px, 1.25vw, calc(15px * var(--fs)))/1 var(--font-mono); color: var(--blue); white-space: pre; text-shadow: 1px 1px 0 var(--blue-1); overflow: hidden; }
@@ -406,3 +401,9 @@ html:not([data-keys="on"]) .dt-x kbd { display: none; }
   .hero-stats span { font-size: var(--t-sm); }
   .hero-cta .tx-btn { flex: 1 1 auto; justify-content: center; }
 }
+
+/* recorte de carga: en escritorio la barra superior (1–8) ya lista las secciones; el menú del hero
+   solo se muestra donde esa barra se oculta (≤960px), para no ofrecer 16 enlaces a 8 destinos */
+@media (min-width: 961px) { .hero-dash-h, .tx-dash { display: none; } }
+/* la barra de estado no repite idioma y tema: ya están en la barra superior */
+#statusLang, #statusTheme { display: none; }

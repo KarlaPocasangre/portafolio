@@ -4,6 +4,7 @@
 import { JOBS } from './data/experiencia-data.js';
 import { tuxSvg, pose } from './tux-poses.js';
 import { logoSvg } from './logos.js';
+import { openProject } from './proyectos.js';
 
 let ctx = null; // { lang, motionOn }
 let view = 'log'; // 'log' (lista completa, por defecto) | 'ev' (ascensor)
@@ -16,7 +17,7 @@ const L = {
     tabs: ['git log', 'ascensor'], view: 'Vista de la experiencia', bld: 'Edificio: un piso por trabajo', floor: 'Piso',
     now: 'hoy', head: 'HEAD', kinds: { empleo: 'empleo', cliente: 'cliente real · universidad', freelance: 'freelance', pasantia: 'pasantía' },
     sum: (n, y) => `${n} pisos · ${y}+ años`, hint: 'clic en un piso o <kbd>j</kbd>/<kbd>k</kbd> para subir y bajar', ground: 'PB · Sonsonate',
-    oneHint: 'clic en una línea para ir a ese piso', cv: 'Descargar CV completo', y: 'a', m: 'm',
+    oneHint: 'clic en una línea para ir a ese piso', caseLink: 'ver el caso: cifras, pruebas y decisiones →', cv: 'Descargar CV completo', y: 'a', m: 'm',
     months: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
   },
   en: {
@@ -24,7 +25,7 @@ const L = {
     tabs: ['git log', 'elevator'], view: 'Experience view', bld: 'Building: one floor per job', floor: 'Floor',
     now: 'now', head: 'HEAD', kinds: { empleo: 'job', cliente: 'real client · university', freelance: 'freelance', pasantia: 'internship' },
     sum: (n, y) => `${n} floors · ${y}+ years`, hint: 'click a floor or press <kbd>j</kbd>/<kbd>k</kbd> to go up and down', ground: 'G · Sonsonate',
-    oneHint: 'click a line to go to that floor', cv: 'Download full CV', y: 'y', m: 'mo',
+    oneHint: 'click a line to go to that floor', caseLink: 'see the case: numbers, tests and decisions →', cv: 'Download full CV', y: 'y', m: 'mo',
     months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
   },
 };
@@ -51,6 +52,7 @@ function detail(j, t) {
     <p class="ev-meta"><span class="dt">${dates(j, t)}</span> · ${name(j.place)} · <span class="kd">${t.kinds[j.kind]}</span>${j.end ? '' : ` · <span class="hd">${t.head}</span>`} <span class="hash">${j.hash}</span></p>
     <p class="ev-sum">${c.sum}</p>
     <ul class="ev-diff">${c.diff.map((d) => `<li><span class="pl" aria-hidden="true">+</span>${nums(d)}</li>`).join('')}</ul>
+    ${j.project ? `<p class="ev-case"><button type="button" class="ev-case-btn" data-case="${j.project}">${t.caseLink}</button></p>` : ''}
     <ul class="tx-tags ev-stack" aria-label="Stack">${j.tags.map((x) => `<li><span class="ev-ico" aria-hidden="true">${logoSvg(x) ?? `<i>${x[0]}</i>`}</span>${x}</li>`).join('')}</ul>
   </div>`;
 }
@@ -91,6 +93,10 @@ export function mountExperience(section, { lang, motionOn, cvUrl, cvFile }) {
   </div>`;
 
   section.querySelector('.exp-seg').addEventListener('click', (e) => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view); });
+  if (!section.dataset.caseBound) { // la sección persiste entre montajes (cambio de idioma): un solo listener
+    section.dataset.caseBound = '1';
+    section.addEventListener('click', (e) => { const c = e.target.closest('[data-case]'); if (c && !openProject(c.dataset.case)) location.hash = 'proyectos'; });
+  }
   api = elevator(section, t);
   setView(view);
 }

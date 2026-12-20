@@ -85,10 +85,8 @@ export function mountContact(section, { lang, motionOn, toast }) {
       <form class="mutt http" id="mailForm" novalidate>
         <div class="mutt-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="mutt-title">${t.http.win}</span></div>
         <p class="ht-note">${t.formNote}</p>
-        <p class="ht-req"><span class="ht-m">POST</span><span class="ht-u">https://karlapocasangre.dev${t.http.path}</span><button type="submit" class="ht-send" id="mailSend">${t.http.send}</button></p>
+        <p class="ht-req"><span class="ht-m">POST</span><span class="ht-u" aria-hidden="true"></span><button type="submit" class="ht-send" id="mailSend">${t.http.send}</button></p>
         <div class="ht-body">
-          <p class="ht-h"><span class="k">Content-Type</span>: application/json</p>
-          <p class="ht-h"><span class="k">Accept</span>: application/json</p>
           <div class="ht-json">
             <p>{</p>
             <p class="kv"><span class="k">"${t.http.keys.name}"</span>: <span class="q">"</span><input name="name" autocomplete="name" maxlength="80" placeholder="${t.phName}" aria-label="${t.from}" required /><span class="q">"</span>,</p>

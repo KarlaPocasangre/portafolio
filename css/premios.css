@@ -244,3 +244,8 @@ html[data-motion="off"] .awd-v.swap { animation: none; }
 @media (max-width: 760px) { .pk { grid-template-columns: 1fr; } }
 .spl.done .tpb-in { width: min(100%, 940px); }
 .pk-hd .tpb-badge svg { width: 64px; height: 64px; }
+
+/* recorte de carga: la barra de estado de nvim, la línea de comando y la pestaña única «dashboard»
+   no dicen nada de los reconocimientos; solo se ven mientras corre el arranque animado («repetir el arranque») */
+.nv-tabs { display: none; }
+.nv-sl:not(.cmd), .nv-sl:not(.cmd) + .nv-cmd { display: none; }

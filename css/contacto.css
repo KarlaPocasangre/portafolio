@@ -212,7 +212,6 @@ html:not([data-motion="off"]) .wkp-list li { animation: wkp-in .3s var(--ease) b
 .ht-send:disabled { opacity: .6; cursor: progress; }
 .ht-body { padding: 12px 16px 14px; }
 .ht-body p { margin: 0; }
-.ht-h { color: var(--fg-muted); }
 .ht-body .k { color: var(--blue); }
 .ht-json { margin-top: 10px; }
 .ht-json .kv { display: flex; flex-wrap: wrap; align-items: baseline; padding-left: 2ch; }

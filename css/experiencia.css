@@ -200,3 +200,7 @@ html:not([data-motion="off"]) .exp-log > li:not(.in)::before { transform: scaleY
 .ev-log .ev-det { padding: var(--space-6); }
 @media (max-width: 560px) { .ev-log .ev-det { padding: var(--space-4); } .ev-sum, .ev-diff { margin-top: var(--space-3) !important; } .ev-diff { margin-bottom: var(--space-3); } }
 #expEv[hidden], #expOne[hidden] { display: none; }
+/* enlace al caso completo: las cifras viven en Proyectos, aquí solo se apunta a ellas */
+.ev-case { margin: 0 0 var(--space-4) !important; }
+.ev-case-btn { min-height: 32px; padding: 0; border: 0; background: none; color: var(--blue); font: 500 var(--t-sm)/1.4 var(--font-mono); text-align: left; cursor: pointer; border-bottom: 1px dashed color-mix(in srgb, var(--blue) 50%, transparent); }
+.ev-case-btn:hover { border-bottom-style: solid; }
