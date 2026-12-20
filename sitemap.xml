@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://karlapocasangre.dev/</loc></url>
+  <url><loc>https://karlapocasangre.dev/proyectos/fisher-aquarium/</loc></url>
+  <url><loc>https://karlapocasangre.dev/proyectos/aegis-home/</loc></url>
+  <url><loc>https://karlapocasangre.dev/proyectos/incubase/</loc></url>
+  <url><loc>https://karlapocasangre.dev/proyectos/matriz-riesgos/</loc></url>
+  <url><loc>https://karlapocasangre.dev/proyectos/mybookshelf/</loc></url>
   <url><loc>https://karlapocasangre.dev/writeups/checkout-que-no-confia/</loc></url>
   <url><loc>https://karlapocasangre.dev/en/writeups/checkout-que-no-confia/</loc></url>
   <url><loc>https://karlapocasangre.dev/writeups/mismo-pedido-cinco-veces/</loc></url>

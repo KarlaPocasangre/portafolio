@@ -6,6 +6,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { POSTS } from '../js/data/writeups-data.js';
+import { PROJECTS } from '../js/data/proyectos-data.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://karlapocasangre.dev';
@@ -144,7 +145,7 @@ const write = (rel, text) => { const f = join(ROOT, rel); mkdirSync(dirname(f), 
 for (const p of POSTS) for (const lang of ['es', 'en']) write(`${pathOf(lang, p.slug).slice(1)}index.html`, page(p, lang));
 write('rss.xml', rss('es'));
 write('en/rss.xml', rss('en'));
-const urls = [`${SITE}/`, ...POSTS.flatMap((p) => ['es', 'en'].map((l) => SITE + pathOf(l, p.slug)))];
+const urls = [`${SITE}/`, ...PROJECTS.map((p) => `${SITE}/proyectos/${p.slug}/`), ...POSTS.flatMap((p) => ['es', 'en'].map((l) => SITE + pathOf(l, p.slug)))];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}

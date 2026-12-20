@@ -576,7 +576,7 @@ applyLang();
 updatePct();
 decrypt($('#asciiName'), NAME);
 
-/* enlaces directos: ?writeup=<slug> o ?proyecto=<slug> abren su ventana al cargar */
+/* enlaces directos: ?writeup=<slug> abre su ventana al cargar; ?proyecto=<slug> (enlaces antiguos) lleva a la página del proyecto */
 {
   const q = new URLSearchParams(location.search);
   const wr = q.get('writeup'), pj = q.get('proyecto');

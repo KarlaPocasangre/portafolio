@@ -1,7 +1,6 @@
 // Sección Proyectos: ventanas flotantes (estilo LazyVim) en una cuadrícula; el proyecto destacado ocupa todo el ancho.
 import { TYPES, PROJECTS } from './data/proyectos-data.js';
 import { DETAILS } from './data/proyectos-detalle-data.js';
-import { openDetail } from './proyectos-detalle.js';
 
 let state = { type: 'todos' };
 let ctx = null; // { lang, motionOn, toast, openPost }
@@ -57,11 +56,6 @@ export function mountProjects(section, { lang, motionOn, toast, openPost }) {
     const n = e.key === 'Home' ? 0 : e.key === 'End' ? list.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + list.length) % list.length;
     list[n].focus();
   });
-  section.addEventListener('click', (e) => {
-    const more = e.target.closest('[data-detail]');
-    if (more && !DETAILS[more.dataset.detail]) return ctx.toast(t.pending);
-    if (more) return openDetail(more.dataset.detail, PROJECTS.filter((p) => inType(p, state.type)), ctx, more);
-  });
   // la captura ASCII se "descifra" al entrar con el cursor o el foco
   const hit = (e) => { const c = e.target.closest('.pc'); if (c && !c.contains(e.relatedTarget)) scramble(c.querySelector('.shot-ascii')); };
   row.addEventListener('pointerover', hit);
@@ -96,7 +90,7 @@ function card(p, i) {
   const ext = p.links.demo ? [p.links.demo, t.demo] : p.links.repo ? [p.links.repo, t.repo] : p.links.case ? [p.links.case, t.case] : null;
   const extLink = ext ? `<a class="pc-ext" href="${ext[0]}" target="_blank" rel="noopener">${ext[1]} ↗</a>` : '';
   const key = c.key ? `<p class="pc-key"><span class="ic" aria-hidden="true">${p.keySec ? '⛨' : '◆'}</span>${c.key}</p>` : '';
-  const open = `<button type="button" class="pc-open" data-detail="${p.slug}" aria-haspopup="dialog" aria-label="${t.more}: ${c.title}">${feat ? `<span class="pr" aria-hidden="true">$</span> ${t.moreFeat}` : t.more} <span aria-hidden="true">→</span></button>`;
+  const open = `<a class="pc-open" href="/proyectos/${p.slug}/" data-detail="${p.slug}" aria-label="${t.more}: ${c.title}">${feat ? `<span class="pr" aria-hidden="true">$</span> ${t.moreFeat}` : t.more} <span aria-hidden="true">→</span></a>`;
   // portada: captura real si existe; si no, el ASCII del proyecto (nunca una imagen inventada)
   const media = p.img
     ? `<div class="pc-media"><img src="${p.img.src}" alt="${p.img[ctx.lang] ?? p.img.es}" loading="lazy" decoding="async"></div>`
@@ -162,9 +156,9 @@ function scramble(pre) {
   requestAnimationFrame(frame);
 }
 
-/** Abre el detalle de un proyecto por su slug (enlace directo ?proyecto=slug). */
+/** Lleva a la página propia del proyecto (/proyectos/<slug>/). Devuelve false si no existe. */
 export function openProject(slug) {
-  if (!ctx || !DETAILS[slug]) return false;
-  openDetail(slug, PROJECTS.filter((p) => inType(p, state.type)), ctx, null);
+  if (!PROJECTS.some((p) => p.slug === slug)) return false;
+  location.href = `/proyectos/${slug}/`;
   return true;
 }
