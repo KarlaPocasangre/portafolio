@@ -80,11 +80,14 @@ export const PROJECTS = [
     tags: ['Packet Tracer', 'Gestión de riesgos', 'Ciberseguridad'],
     links: {}, // [enlace por confirmar: documento o resumen publicable de la matriz]
     shot: [
-      '        prob →  baja  media alta',
-      ' impacto alto   ▒▒    ▓▓    ██',
-      '        medio   ░░    ▒▒    ▓▓',
-      '        bajo    ░░    ░░    ▒▒',
-      ' riesgo = impacto × probabilidad',
+      // esquema de la matriz 5 × 5 usada (solo bandas de nivel, sin colocar riesgos)
+      ' prob →     1   2   3   4   5',
+      ' impacto 5  ▒▒  ▓▓  ██  ██  ██',
+      '         4  ░░  ▒▒  ▓▓  ██  ██',
+      '         3  ░░  ▒▒  ▒▒  ▓▓  ██',
+      '         2  ░░  ░░  ▒▒  ▒▒  ▓▓',
+      '         1  ░░  ░░  ░░  ▒▒  ▒▒',
+      ' riesgo = probabilidad × impacto',
     ],
   },
   {

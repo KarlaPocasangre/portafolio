@@ -83,7 +83,7 @@ export function setFilter(type, { scroll = false } = {}) {
 
 // Tarjeta (rediseño desde cero): una idea por línea y nada de marcos, ficha ni chips.
 //   línea superior: rol · tipo · año  →  título  →  problema (2 líneas)  →  decisión clave  →  stack en texto
-//   pie: un solo enlace externo (demo › repo › case study) y «ver caso →»; toda la tarjeta abre el detalle.
+//   portada arriba (captura real o ASCII) · pie: un solo enlace externo (demo › repo › case study) y «ver caso →»; toda la tarjeta abre el detalle.
 // La destacada añade captura, estado y 2 cifras.
 const detailOf = (slug) => DETAILS[slug]?.((es, en) => (ctx.lang === 'es' ? es : en));
 const MAX_TAGS = 4;
@@ -97,8 +97,13 @@ function card(p, i) {
   const extLink = ext ? `<a class="pc-ext" href="${ext[0]}" target="_blank" rel="noopener">${ext[1]} ↗</a>` : '';
   const key = c.key ? `<p class="pc-key"><span class="ic" aria-hidden="true">${p.keySec ? '⛨' : '◆'}</span>${c.key}</p>` : '';
   const open = `<button type="button" class="pc-open" data-detail="${p.slug}" aria-haspopup="dialog" aria-label="${t.more}: ${c.title}">${feat ? `<span class="pr" aria-hidden="true">$</span> ${t.moreFeat}` : t.more} <span aria-hidden="true">→</span></button>`;
+  // portada: captura real si existe; si no, el ASCII del proyecto (nunca una imagen inventada)
+  const media = p.img
+    ? `<div class="pc-media"><img src="${p.img.src}" alt="${p.img[ctx.lang] ?? p.img.es}" loading="lazy" decoding="async"></div>`
+    : `<div class="pc-media is-ascii" aria-hidden="true"><pre class="shot-ascii">${p.shot.join('\n')}</pre></div>`;
   if (!feat) {
     return `<li class="pc" style="view-transition-name: pj-${p.slug}; --i:${i}">
+      ${media}
       <p class="pc-kick">${kicker}</p>
       <h3 class="pc-t">${c.short ?? c.title}</h3>
       <p class="pc-sum">${c.sum ?? c.out}</p>
@@ -107,9 +112,6 @@ function card(p, i) {
       <div class="pc-foot">${extLink}${open}</div>
     </li>`;
   }
-  const media = p.img
-    ? `<div class="pc-media"><img src="${p.img.src}" alt="${p.img[ctx.lang] ?? p.img.es}" loading="lazy" decoding="async"></div>`
-    : `<div class="pc-media" aria-hidden="true"><pre class="shot-ascii">${p.shot.join('\n')}</pre></div>`;
   const nums = p.metrics ? `<ul class="pc-nums" aria-label="${t.metrics}">${(p.metricsPick ?? [0, 1]).map((k) => p.metrics[ctx.lang][k]).map(([v, l]) => `<li><b>${v}</b><span>${l}</span></li>`).join('')}</ul>` : '';
   return `<li class="pc is-feat" style="view-transition-name: pj-${p.slug}; --i:${i}">
     ${media}

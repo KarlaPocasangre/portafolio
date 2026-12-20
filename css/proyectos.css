@@ -152,3 +152,13 @@ html[data-motion="off"] .pc-media img { transition: none; transform: none; }
   /* en móvil el texto se lee completo: no se recorta con «…» */
   .pc-sum, .pc.is-feat .pc-sum { display: block; -webkit-line-clamp: unset; overflow: visible; }
 }
+
+/* portada de las tarjetas pequeñas: a sangre arriba, misma altura para foto y ASCII */
+.pc:not(.is-feat) .pc-media { min-height: 0; height: 176px; margin: calc(-1 * var(--space-6)) calc(-1 * var(--space-6)) var(--space-1); border-radius: var(--radius-lg) var(--radius-lg) 0 0; border-bottom: 1px solid var(--line); }
+.pc:not(.is-feat) .pc-media img { object-position: center; }
+.pc-media.is-ascii { background: color-mix(in srgb, var(--accent) 6%, var(--bg)); }
+.pc-media.is-ascii .shot-ascii { color: var(--fg-muted); font-size: calc(11px * var(--fs)); }
+.pc:hover .pc-media.is-ascii .shot-ascii { color: var(--fg); }
+@media (max-width: 560px) {
+  .pc:not(.is-feat) .pc-media { height: 160px; margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) var(--space-1); }
+}
