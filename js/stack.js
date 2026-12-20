@@ -34,7 +34,6 @@ export function normCat(s = '') {
 }
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-const YEAR = new Date().getFullYear();
 const slug = (s) => norm(s.name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /** Coincidencia difusa como fzf: las letras de q en orden. Devuelve posiciones y puntaje (menor = mejor), o null. */
@@ -89,7 +88,6 @@ export function mountStack(section, { lang, motionOn }) {
         </div>
         <div class="fz-prev" id="stkPrev" aria-live="polite"></div>
       </div>
-      <p class="fz-help">${touch ? t.tap : `<span class="tx-key">↑</span><span class="tx-key">↓</span> ${t.keys} · <span class="tx-key">Esc</span> ${t.esc}`}</p>
     </div>
   </div>`;
 
@@ -186,14 +184,12 @@ function preview() {
   const s = STACK[sel];
   if (!view.length || !s) { box.className = 'fz-prev'; box.innerHTML = ''; return; }
   const cat = CATS.find((c) => c.id === s.cat);
-  const yrs = Math.max(0, YEAR - s.since);
   const same = STACK.filter((x) => x.cat === s.cat && x !== s);
   box.className = `fz-prev cat-${s.cat}`;
   box.innerHTML = `
     <div class="pv-h">${logoSvg(s.name) ? `<span class="mono logo" aria-hidden="true">${logoSvg(s.name)}</span>` : `<span class="mono" aria-hidden="true">${esc(s.mono)}</span>`}<div><p class="nm">${esc(s.name)}</p><p class="path">~/stack/${s.cat}/${slug(s)}.yml</p></div></div>
     <dl class="pv-dl">
       <dt>${t.area}</dt><dd>${cat[ctx.lang]}</dd>
-      <dt>${t.since}</dt><dd>${s.since} <span class="tx-comment">· ${t.years(yrs)}</span></dd>
       <dt>${t.proj}</dt><dd><span class="pbar" aria-hidden="true"><i style="width:${Math.min(100, Math.round((s.projects / 5) * 100))}%"></i></span>${t.projN(s.projects)}</dd>
     </dl>
     <div class="pv-same"><p class="tx-comment"><span class="hm" aria-hidden="true">#</span> ${t.same}</p><div>${same.map((x) => `<button type="button" class="pv-chip" data-pick="${STACK.indexOf(x)}">${esc(x.name)}</button>`).join('')}</div></div>`;
