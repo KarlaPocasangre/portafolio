@@ -35,7 +35,6 @@
 /* ventana flotante: nombre y tipo sobre el borde de arriba, enlaces y año sobre el de abajo */
 .pf-card { --c: var(--blue); position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; min-width: 0; padding: 18px 16px 20px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); scroll-snap-align: start; transition: transform .15s var(--ease), box-shadow .15s, border-color .15s; animation: card-in .4s var(--ease) both; animation-delay: calc(var(--i) * 50ms); }
 @keyframes card-in { from { opacity: 0; transform: translateY(10px); } }
-.pf-card.act { border-color: color-mix(in srgb, var(--c) 45%, var(--line)); }
 .pf-card:hover, .pf-card:focus-within { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 color-mix(in srgb, var(--c) 45%, transparent); border-color: color-mix(in srgb, var(--c) 60%, var(--line)); }
 .pf-t { position: absolute; padding: 0 4px; background: var(--bg); font: 400 calc(12px * var(--fs))/calc(16px * var(--fs)) var(--font-mono); white-space: nowrap; }
 .pf-tl { top: -8px; left: 12px; max-width: calc(100% - 130px); overflow: hidden; text-overflow: ellipsis; color: var(--fg); font-weight: 600; }
@@ -54,12 +53,6 @@
 .pf-bl a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* controles de la fila */
-.pf-nav { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: calc(var(--space-2) * -1); font: 400 calc(12.5px * var(--fs))/calc(20px * var(--fs)) var(--font-mono); color: var(--comment); }
-.pf-nav button { padding: 3px 10px; border: 1px solid var(--line); border-radius: 4px; background: none; color: var(--fg-muted); font: inherit; cursor: pointer; }
-.pf-nav button:hover:not(:disabled) { border-color: var(--border); color: var(--fg); }
-.pf-nav button:disabled { opacity: .4; cursor: default; }
-.pf-nav kbd { font: inherit; color: var(--blue); }
-.pf-pos { min-width: 4ch; text-align: center; color: var(--fg-muted); }
 .pf-dots { display: flex; gap: 5px; }
 .pf-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--line); }
 .pf-dots i.on { background: var(--fg-muted); }
@@ -88,29 +81,6 @@
 }
 
 /* ══ navegación como lualine: modo · ‹ h · camino con Tux · l › · posición · % ══ */
-.pf-nav.pf-sl { display: flex; align-items: stretch; gap: 0; height: 30px; margin-top: 0; border-radius: 3px; background: var(--surface); overflow: hidden; font: 500 calc(12px * var(--fs))/calc(30px * var(--fs)) var(--font-mono); color: var(--fg-muted); }
-.pf-sl > * { flex: none; }
-.pf-sl .m { padding: 0 12px; background: var(--blue); color: var(--bg); font-weight: 700; letter-spacing: .02em; transition: background-color .2s; }
-.pf-sl.moving .m { background: var(--yellow); }
-.pf-sl button { margin: 0; padding: 0 12px; border: 0; border-radius: 0; background: var(--surface-hi); color: var(--fg-muted); line-height: 30px; }
-.pf-sl button:hover:not(:disabled), .pf-sl button:focus-visible { background: var(--line); color: var(--fg); outline: none; }
-.pf-sl button:disabled { opacity: 1; color: var(--comment); }
-.pf-sl button:disabled kbd { color: var(--comment); }
-.pf-road { position: relative; flex: 1 1 auto; min-width: 60px; margin: 0 14px; }
-.pf-road::before, .pf-trail { content: ''; position: absolute; left: 0; top: 50%; height: 2px; margin-top: 6px; }
-.pf-road::before { right: 0; background: repeating-linear-gradient(90deg, var(--line) 0 4px, transparent 4px 8px); }
-.pf-trail { width: var(--p, 0%); background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--cyan) 65%, var(--fg-muted)) 0 4px, transparent 4px 8px); }
-.pf-tux { position: absolute; bottom: 4px; left: 0; width: 22px; height: auto; shape-rendering: crispEdges; }
-.pf-sl .pf-pos { padding: 0 12px; background: var(--surface-hi); color: var(--blue); }
-.pf-sl .pf-pct { min-width: 6ch; padding: 0 12px; background: var(--blue); color: var(--bg); font-weight: 700; text-align: center; }
-/* arrastre con el ratón */
-@media (hover: hover) and (pointer: fine) { .pf-row { cursor: grab; } }
-.pf-row.dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
-.pf-row.dragging .pf-card { pointer-events: none; }
-@media (max-width: 560px) {
-  .pf-sl .m, .pf-sl .pf-pct { display: none; }
-  .pf-road { margin: 0 10px; }
-}
 
 /* ── un poco más de color, sin pasarse ── */
 /* captura: cada proyecto con su propio tono y un fondo apenas teñido */
@@ -129,8 +99,7 @@
 
 /* aire entre filtros, tarjetas y la barra con Tux */
 #proyectos .pf-row { margin-top: var(--space-4); }
-#proyectos .pf-nav { margin-top: var(--space-4); }
-@media (max-width: 560px) { #proyectos .pf-row { margin-top: var(--space-2); } #proyectos .pf-nav { margin-top: var(--space-2); } }
+@media (max-width: 560px) { #proyectos .pf-row { margin-top: var(--space-2); } }
 /* título del proyecto más grande */
 #proyectos .pf-card h3 { font-size: calc(19px * var(--fs)); line-height: 26px; }
 @media (max-width: 560px) { #proyectos .pf-card h3 { font-size: calc(17.5px * var(--fs)); line-height: 24px; } }

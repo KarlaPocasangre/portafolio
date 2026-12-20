@@ -90,7 +90,7 @@ export function mountExperience(section, { lang, motionOn, cvUrl, cvFile }) {
   </div>`;
 
   section.querySelector('.exp-seg').addEventListener('click', (e) => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view); });
-    api = elevator(section, t);
+  api = elevator(section, t);
   setView(view);
 }
 

@@ -12,8 +12,8 @@ let ctx = null, list = [], cur = -1, tab = 0, back = null, layer = null;
 // enlace directo: ?proyecto=slug en la URL mientras el modal está abierto
 const setParam = (k, v) => { const u = new URL(location.href); if (v) u.searchParams.set(k, v); else u.searchParams.delete(k); history.replaceState(null, '', u); };
 const copyLink = (ok) => navigator.clipboard?.writeText(location.href).then(() => ctx.toast?.(ok), () => {});
-let shots = [], zoom = -1;
-let pushed = false; // ver writeups.js: «atrás» cierra el detalle en vez de salir del sitio // capturas del proyecto abierto y la que se ve en grande (-1: ninguna)
+let shots = [], zoom = -1; // capturas del proyecto abierto y la que se ve en grande (-1: ninguna)
+let pushed = false; // ver writeups.js: «atrás» cierra el detalle en vez de salir del sitio
 const pick = (es, en) => (ctx.lang === 'es' ? es : en);
 const get = (tbl, slug) => tbl[slug]?.(pick);
 

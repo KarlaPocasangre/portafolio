@@ -58,6 +58,7 @@ const T = {
 // ?lang=en|es en la URL (enlaces desde las páginas de writeups) gana sobre la preferencia guardada
 const langParam = new URLSearchParams(location.search).get('lang');
 let lang = langParam === 'en' || langParam === 'es' ? langParam : localStorage.getItem('kp-lang') === 'en' ? 'en' : 'es';
+if (lang === langParam) { try { localStorage.setItem('kp-lang', lang); } catch {} } // queda como su preferencia
 const t = (k) => T[lang][k];
 
 /* ─────────────────────────── nombre ASCII ─────────────────────────── */
@@ -580,9 +581,10 @@ decrypt($('#asciiName'), NAME);
 {
   const q = new URLSearchParams(location.search);
   const wr = q.get('writeup'), pj = q.get('proyecto');
-  if (wr || pj) {
-    // la entrada base queda sin el parámetro y la ventana se abre encima: «atrás» la cierra y deja ver el portafolio
-    const u = new URL(location.href); u.searchParams.delete('writeup'); u.searchParams.delete('proyecto');
+  if (wr || pj || q.has('lang')) {
+    // la entrada base queda sin los parámetros y la ventana se abre encima: «atrás» la cierra y deja ver el portafolio.
+    // ?lang ya se aplicó y quedó guardado (applyLang): si se quedara en la dirección, al recargar le ganaría al idioma que eligió la persona
+    const u = new URL(location.href); ['writeup', 'proyecto', 'lang'].forEach((k) => u.searchParams.delete(k));
     history.replaceState(null, '', u);
   }
   if (wr && postSlugs().includes(wr)) openReader(wr);
