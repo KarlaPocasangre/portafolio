@@ -63,6 +63,7 @@ export const PROJECTS = [
     en: { title: 'IncuBase', role: 'Technical lead', sum: 'A sea turtle hatchery kept its nests on paper. IncuBase follows each nest from planting to release and warns about risky temperatures.', key: 'JWT in an httpOnly cookie, bcrypt and two roles with different permissions', out: 'Tracks every sea turtle nest from planting to release, with temperature alerts at <b>3</b> levels.' },
     tags: ['React', 'Express', 'Prisma', 'PostgreSQL'],
     links: { repo: `${GH}/IncuBase` },
+    img: { src: '/img/proyectos/incubase/tarjeta.jpg', es: 'Vista de corral de IncuBase: cuadrícula con la fase de cada nido', en: 'IncuBase pen view: a grid with each nest’s stage' },
     shot: [
       // umbrales reales del sistema (DETAILS.incubase); antes había conteos y lecturas de ejemplo
       ' promedio (°C)        nivel',
