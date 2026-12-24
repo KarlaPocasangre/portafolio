@@ -12,15 +12,15 @@ export const DIRS = [
 
 export const POSTS = [
   {
-    slug: 'mismo-pedido-cinco-veces', dir: 'backend', date: '2026-11', project: 'fisher-aquarium',
+    slug: 'mismo-pedido-cinco-veces', dir: 'backend', date: '2026-12', project: 'fisher-aquarium',
     tags: ['Concurrencia', 'PostgreSQL', 'NestJS', 'Idempotencia'],
     es: {
       title: 'Pedidos duplicados y deadlocks: concurrencia en un e-commerce',
       sum: 'En la auditoría de Fisher Aquarium, enviar el mismo pedido 5 veces en paralelo creaba 5 pedidos. Cómo reproduje el fallo, cuál era la causa y cómo quedó en 1 pedido y pasó de 28 deadlocks a 0.',
       body: [
         ['h', 'El contexto'],
-        ['p', 'Fisher Aquarium & Pet Shop es una tienda de Sonsonate. Su sitio web, panel y app Android usan una sola API en NestJS con PostgreSQL. Antes de la entrega audité el sistema: registré **25 hallazgos** y reproduje **14** en una copia aislada, con condiciones más exigentes que el uso normal.'],
-        ['p', 'Las 2,175 pruebas de CI pasaban, pero casi ninguna enviaba dos peticiones a la vez, así que no cubrían este caso.'],
+        ['p', 'Fisher Aquarium & Pet Shop es una tienda de Sonsonate. Su sitio web, panel y app Android usan una sola API en NestJS con PostgreSQL. Audité el sistema en diciembre de 2026, después de que el cliente aceptara el piloto: registré **25 hallazgos** y reproduje **14** en una copia aislada, con condiciones más exigentes que el uso normal.'],
+        ['p', 'Las pruebas de CI pasaban, pero casi ninguna enviaba dos peticiones a la vez, así que no cubrían este caso.'],
         ['h', 'La prueba: 5 peticiones en paralelo'],
         ['p', 'Con mala señal es común tocar «Pagar» varias veces, y la app además reintenta por su cuenta. Para simularlo envié **el mismo pedido 5 veces en paralelo**.'],
         ['code', ' POST /orders  ×5 a la vez\n antes:  ▇▇▇▇▇  5 pedidos\n ahora:  ▇      1 pedido   ✓'],
@@ -39,7 +39,7 @@ export const POSTS = [
         ['ul', [
           'La concurrencia necesita pruebas específicas, con peticiones simultáneas; la suite habitual no la detecta.',
           'Los reintentos del cliente son esperables, y la API debe responder igual a la primera petición y a las repetidas.',
-          'De los 14 hallazgos reproducidos, 9 quedaron corregidos y el resto está documentado.',
+          'De los 25 hallazgos, 7 quedaron corregidos y 2, corregidos en parte. Los pendientes se gestionan en privado.',
         ]],
       ],
     },
@@ -48,8 +48,8 @@ export const POSTS = [
       sum: 'In the Fisher Aquarium audit, sending the same order 5 times in parallel created 5 orders. How I reproduced the bug, what caused it, and how it went down to 1 order and from 28 deadlocks to 0.',
       body: [
         ['h', 'The context'],
-        ['p', 'Fisher Aquarium & Pet Shop is a store in Sonsonate. Its website, admin panel and Android app use a single NestJS API with PostgreSQL. Before delivery I audited the system: I logged **25 issues** and reproduced **14** in an isolated copy, under more demanding conditions than normal use.'],
-        ['p', 'All 2,175 CI tests passed, but almost none of them sent two requests at the same time, so this case was not covered.'],
+        ['p', 'Fisher Aquarium & Pet Shop is a store in Sonsonate. Its website, admin panel and Android app use a single NestJS API with PostgreSQL. I audited the system in December 2026, after the client had accepted the pilot: I logged **25 issues** and reproduced **14** in an isolated copy, under more demanding conditions than normal use.'],
+        ['p', 'The CI tests passed, but almost none of them sent two requests at the same time, so this case was not covered.'],
         ['h', 'The test: 5 parallel requests'],
         ['p', 'With a weak signal it is common to tap “Pay” several times, and the app also retries on its own. To simulate that I sent **the same order 5 times in parallel**.'],
         ['code', ' POST /orders  ×5 at once\n before: ▇▇▇▇▇  5 orders\n now:    ▇      1 order    ✓'],
@@ -68,7 +68,7 @@ export const POSTS = [
         ['ul', [
           'Concurrency needs specific tests with simultaneous requests; the usual suite does not catch it.',
           'Client retries are expected, and the API must answer the first request and the repeated ones in the same way.',
-          'Of the 14 reproduced issues, 9 are fixed and the rest are documented.',
+          'Of the 25 issues, 7 are fixed and 2 are partly fixed. Pending ones are tracked privately.',
         ]],
       ],
     },

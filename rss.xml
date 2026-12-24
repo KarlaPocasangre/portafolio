@@ -7,18 +7,18 @@
     <language>es</language>
     <atom:link href="https://karlapocasangre.dev/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Pedidos duplicados y deadlocks: concurrencia en un e-commerce</title>
+      <link>https://karlapocasangre.dev/writeups/mismo-pedido-cinco-veces/</link>
+      <guid>https://karlapocasangre.dev/writeups/mismo-pedido-cinco-veces/</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>En la auditoría de Fisher Aquarium, enviar el mismo pedido 5 veces en paralelo creaba 5 pedidos. Cómo reproduje el fallo, cuál era la causa y cómo quedó en 1 pedido y pasó de 28 deadlocks a 0.</description>
+    </item>
+    <item>
       <title>Validación del checkout en el servidor: precio, stock y pagos</title>
       <link>https://karlapocasangre.dev/writeups/checkout-que-no-confia/</link>
       <guid>https://karlapocasangre.dev/writeups/checkout-que-no-confia/</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
       <description>Cómo el checkout de Fisher Aquarium recalcula precio, stock y envío en el servidor, y cómo verifica los pagos con tarjeta mediante la firma del webhook y una consulta a la pasarela.</description>
-    </item>
-    <item>
-      <title>Pedidos duplicados y deadlocks: concurrencia en un e-commerce</title>
-      <link>https://karlapocasangre.dev/writeups/mismo-pedido-cinco-veces/</link>
-      <guid>https://karlapocasangre.dev/writeups/mismo-pedido-cinco-veces/</guid>
-      <pubDate>Sun, 01 Nov 2026 00:00:00 GMT</pubDate>
-      <description>En la auditoría de Fisher Aquarium, enviar el mismo pedido 5 veces en paralelo creaba 5 pedidos. Cómo reproduje el fallo, cuál era la causa y cómo quedó en 1 pedido y pasó de 28 deadlocks a 0.</description>
     </item>
     <item>
       <title>Validación de la salida de un modelo de IA con Zod</title>

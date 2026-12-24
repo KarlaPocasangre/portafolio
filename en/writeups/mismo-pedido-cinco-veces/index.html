@@ -18,7 +18,7 @@
   <meta property="og:description" content="In the Fisher Aquarium audit, sending the same order 5 times in parallel created 5 orders. How I reproduced the bug, what caused it, and how it went down to 1 order and from 28 deadlocks to 0." />
   <meta property="og:url" content="https://karlapocasangre.dev/en/writeups/mismo-pedido-cinco-veces/" />
   <meta property="og:image" content="https://karlapocasangre.dev/img/og-karla.png?v=2" />
-  <meta property="article:published_time" content="2026-11-01" />
+  <meta property="article:published_time" content="2026-12-01" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Duplicate orders and deadlocks: concurrency in an e-commerce store" />
   <meta name="twitter:description" content="In the Fisher Aquarium audit, sending the same order 5 times in parallel created 5 orders. How I reproduced the bug, what caused it, and how it went down to 1 order and from 28 deadlocks to 0." />
@@ -50,13 +50,13 @@
   <main>
     <nav class="top"><a href="https://karlapocasangre.dev/?lang=en">← back to the portfolio</a><a href="/writeups/mismo-pedido-cinco-veces/" hreflang="es">Leer en español</a></nav>
     <article>
-      <p class="meta">November 2026 · 2 min read · from the project fisher-aquarium</p>
+      <p class="meta">December 2026 · 2 min read · from the project fisher-aquarium</p>
       <h1>Duplicate orders and deadlocks: concurrency in an e-commerce store</h1>
       <ul class="tags"><li>Concurrencia</li><li>PostgreSQL</li><li>NestJS</li><li>Idempotencia</li></ul>
       <p class="lead">In the Fisher Aquarium audit, sending the same order 5 times in parallel created 5 orders. How I reproduced the bug, what caused it, and how it went down to 1 order and from 28 deadlocks to 0.</p>
       <h2>The context</h2>
-      <p>Fisher Aquarium &amp; Pet Shop is a store in Sonsonate. Its website, admin panel and Android app use a single NestJS API with PostgreSQL. Before delivery I audited the system: I logged <b>25 issues</b> and reproduced <b>14</b> in an isolated copy, under more demanding conditions than normal use.</p>
-      <p>All 2,175 CI tests passed, but almost none of them sent two requests at the same time, so this case was not covered.</p>
+      <p>Fisher Aquarium &amp; Pet Shop is a store in Sonsonate. Its website, admin panel and Android app use a single NestJS API with PostgreSQL. I audited the system in December 2026, after the client had accepted the pilot: I logged <b>25 issues</b> and reproduced <b>14</b> in an isolated copy, under more demanding conditions than normal use.</p>
+      <p>The CI tests passed, but almost none of them sent two requests at the same time, so this case was not covered.</p>
       <h2>The test: 5 parallel requests</h2>
       <p>With a weak signal it is common to tap “Pay” several times, and the app also retries on its own. To simulate that I sent <b>the same order 5 times in parallel</b>.</p>
       <pre> POST /orders  ×5 at once
@@ -70,7 +70,7 @@
       <p>In the second test I sent <b>48 orders</b>, half with their products in reverse order. The transactions locked the products in different orders and ended up waiting for each other, which produced <b>28 deadlock errors</b>.</p>
       <p>The fix is to always take the locks in the same order (for example, by product id). When I repeated the test, the 48 orders finished with <b>0 errors</b>.</p>
       <h2>Conclusions</h2>
-      <ul><li>Concurrency needs specific tests with simultaneous requests; the usual suite does not catch it.</li><li>Client retries are expected, and the API must answer the first request and the repeated ones in the same way.</li><li>Of the 14 reproduced issues, 9 are fixed and the rest are documented.</li></ul>
+      <ul><li>Concurrency needs specific tests with simultaneous requests; the usual suite does not catch it.</li><li>Client retries are expected, and the API must answer the first request and the repeated ones in the same way.</li><li>Of the 25 issues, 7 are fixed and 2 are partly fixed. Pending ones are tracked privately.</li></ul>
     </article>
     <a class="cta" href="https://karlapocasangre.dev/?lang=en&writeup=mismo-pedido-cinco-veces">Open in the interactive portfolio →</a>
   </main>
