@@ -1,12 +1,12 @@
 // Sección Proyectos: ventanas flotantes (estilo LazyVim) en una cuadrícula; todas las tarjetas miden lo mismo.
-import { TYPES, PROJECTS } from './data/proyectos-data.js';
+import { TYPES, PROJECTS, CARD_COPY } from './data/proyectos-data.js';
 
 let state = { type: 'todos' };
 let ctx = null; // { lang, motionOn, toast, openPost }
 
 const L = {
-  es: { group: 'Filtrar proyectos por tipo', results: (n) => `${n} resultado${n === 1 ? '' : 's'}`, more: 'ver caso', role: 'rol', status: 'estado', key: 'clave', video: 'vídeo', posts: (n) => `${n} writeup${n > 1 ? 's' : ''}`, moreTags: (n) => `y ${n} más`, case: 'case study', repo: 'repo', demo: 'demo', sample: 'contenido de ejemplo', soon: 'Case study de ejemplo: esta página aún no existe.', pending: 'Los detalles de este proyecto llegan pronto.', metrics: 'Resultados', priv: 'código privado del cliente', list: 'Proyectos', intro: 'Un proyecto con cliente real, trabajos de la universidad, una hackatón con integración de IA y lo que construyo por gusto.' },
-  en: { group: 'Filter projects by type', results: (n) => `${n} result${n === 1 ? '' : 's'}`, more: 'view case', role: 'role', status: 'status', key: 'key', video: 'video', posts: (n) => `${n} writeup${n > 1 ? 's' : ''}`, moreTags: (n) => `and ${n} more`, case: 'case study', repo: 'repo', demo: 'demo', sample: 'sample content', soon: 'Sample case study: this page does not exist yet.', pending: 'Details for this project are coming soon.', metrics: 'Results', priv: 'client code is private', list: 'Projects', intro: 'A real client project, university work, a hackathon with AI integration and what I build for fun.' },
+  es: { group: 'Filtrar proyectos por tipo', results: (n) => `${n} resultado${n === 1 ? '' : 's'}`, more: 'ver caso', role: 'rol', status: 'estado', key: 'clave', video: 'vídeo', posts: (n) => `${n} writeup${n > 1 ? 's' : ''}`, moreTags: (n) => `y ${n} más`, case: 'repo del caso', repo: 'repo', demo: 'demo', sample: 'contenido de ejemplo', soon: 'Case study de ejemplo: esta página aún no existe.', pending: 'Los detalles de este proyecto llegan pronto.', metrics: 'Resultados', priv: 'código privado del cliente', list: 'Proyectos', intro: 'Un proyecto con cliente real, trabajos de la universidad, una hackatón con integración de IA y lo que construyo por gusto.' },
+  en: { group: 'Filter projects by type', results: (n) => `${n} result${n === 1 ? '' : 's'}`, more: 'view case', role: 'role', status: 'status', key: 'key', video: 'video', posts: (n) => `${n} writeup${n > 1 ? 's' : ''}`, moreTags: (n) => `and ${n} more`, case: 'case repo', repo: 'repo', demo: 'demo', sample: 'sample content', soon: 'Sample case study: this page does not exist yet.', pending: 'Details for this project are coming soon.', metrics: 'Results', priv: 'client code is private', list: 'Projects', intro: 'A real client project, university work, a hackathon with AI integration and what I build for fun.' },
 };
 const typeName = (id) => TYPES.find((t) => t.id === id)?.[ctx.lang] ?? id;
 // un proyecto entra en su tipo y en sus etiquetas extra (p. ej. «ia»)
@@ -74,38 +74,54 @@ export function setFilter(type, { scroll = false } = {}) {
   return true;
 }
 
-// Tarjeta (rediseño desde cero): una idea por línea y nada de marcos, ficha ni chips.
-//   línea superior: rol · tipo · año  →  título  →  problema (2 líneas)  →  decisión clave  →  stack en texto
-//   portada arriba (captura real o ASCII) · pie: enlaces externos (demo y repo, o case study) y «ver caso →»; toda la tarjeta abre el detalle.
+// Tarjeta en tres grupos, en orden de lectura:
+//   1 identidad (título → rol · tipo · año → qué hace) · 2 prueba (✓ resultado, # decisión técnica, ✓ reconocimiento) · 3 stack y enlaces
+const RECOG = { es: 'Reconocido por la Universidad de Sonsonate', en: 'Recognized by Universidad de Sonsonate' };
+const TX = {
+  es: { result: 'Resultado', key: 'Decisión técnica', end: 'proyectos', more: 'más código en GitHub' },
+  en: { result: 'Result', key: 'Technical decision', end: 'projects', more: 'more code on GitHub' },
+};
+const GH_ICO = '<svg class="pc-gh" aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.22.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>'; // mismo icono que la barra superior
 const MAX_TAGS = 4;
 
 function card(p, i) {
   const c = p[ctx.lang], t = L[ctx.lang];
-  const kicker = [c.role, typeName(p.type).toLowerCase(), p.year].filter(Boolean).join(' · ');
+  const kicker = [c.role, `<span class="ty">${typeName(p.type).toLowerCase()}</span>`, p.year].filter(Boolean).join(' · ');
   const extra = p.tags.length - MAX_TAGS;
-  const stack = p.tags.slice(0, MAX_TAGS).join(' · ') + (extra > 0 ? ` <span aria-hidden="true">+${extra}</span><span class="sr-only">${t.moreTags(extra)}</span>` : '');
+  const stack = p.tags.slice(0, MAX_TAGS).map((g) => g.replaceAll(' ', '&nbsp;')).join(' · ') + (extra > 0 ? ` <span aria-hidden="true">+${extra}</span><span class="sr-only">${t.moreTags(extra)}</span>` : '');
   // demo y repo si existen; el case study solo cuando no hay ninguno de los dos
   const exts = [[p.links.demo, t.demo], [p.links.repo, t.repo]].filter(([u]) => u);
   if (!exts.length && p.links.case) exts.push([p.links.case, t.case]);
-  const extLink = exts.map(([u, n]) => `<a class="pc-ext" href="${u}" target="_blank" rel="noopener" aria-label="${n}: ${c.title}">${n} ↗</a>`).join('');
-  const key = c.key ? `<p class="pc-key"><span class="ic" aria-hidden="true">${p.keySec ? '⛨' : '◆'}</span>${c.key}</p>` : '';
+  const extLink = exts.map(([u, n]) => `<a class="pc-ext" href="${u}" target="_blank" rel="noopener" aria-label="${n}: ${c.title}">${u.includes('github.com') ? GH_ICO : ''}${n} <span aria-hidden="true">↗</span></a>`).join('');
+  const x = TX[ctx.lang], own = CARD_COPY[p.slug]?.[ctx.lang] ?? {};
+  const line = (cls, ic, label, txt) => (txt ? `<p class="pc-ev ${cls}"><span class="ic" aria-hidden="true">${ic}</span><span><span class="sr-only">${label}: </span>${txt}</span></p>` : '');
   const open = `<a class="pc-open" href="/proyectos/${p.slug}/" data-detail="${p.slug}" aria-label="${t.more}: ${c.title}">${t.more} <span aria-hidden="true">→</span></a>`;
   // portada: captura real si existe; si no, el ASCII del proyecto (nunca una imagen inventada)
   const media = p.img
     ? `<div class="pc-media"><img src="${p.img.src}" alt="${p.img[ctx.lang] ?? p.img.es}" loading="lazy" decoding="async"></div>`
     : `<div class="pc-media is-ascii" aria-hidden="true"><pre class="shot-ascii">${p.shot.join('\n')}</pre></div>`;
-  const recog = c.recog ? `<p class="pc-recog"><a href="#premios"><span class="tag" aria-hidden="true">[<b>  OK  </b>]</span><span class="tx">${c.recog}</span></a></p>` : '';
-  return `<li class="pc" style="view-transition-name: pj-${p.slug}; --i:${i}">
+  const recog = c.recog ? `<p class="pc-ev is-res pc-recog"><span class="ic" aria-hidden="true">✓</span><a href="#premios"><span class="tx">${RECOG[ctx.lang]}</span></a></p>` : '';
+  const proof = line('is-res', '✓', x.result, own.res) + line('is-key', '#', x.key, own.key ?? c.key) + recog;
+  return `<li class="pc${p.type === 'cliente' ? ' is-client' : ''}" style="view-transition-name: pj-${p.slug}; --i:${i}">
     ${media}
-    <p class="pc-kick">${kicker}</p>
-    <h3 class="pc-t">${c.short ?? c.title}</h3>
-    <p class="pc-sum">${c.about ?? c.sum ?? c.out}</p>
-    ${recog}
-    ${key}
-    <p class="pc-stack">${stack}</p>
-    <div class="pc-foot">${extLink}${open}</div>
+    <div class="pc-id">
+      <h3 class="pc-t">${c.short ?? c.title}</h3>
+      <p class="pc-kick">${kicker}</p>
+    </div>
+    <p class="pc-sum">${own.what ?? c.about ?? c.sum ?? c.out}</p>
+    ${proof ? `<div class="pc-proof">${proof}</div>` : ''}
+    <div class="pc-end">
+      <p class="pc-stack">${stack}</p>
+      <div class="pc-foot">${extLink}${open}</div>
+    </div>
   </li>`;
 }
+
+// en «todos», con un número impar de tarjetas, la última celda cierra la lista en vez de quedar vacía (solo con dos columnas)
+const tail = (n) => {
+  const x = TX[ctx.lang];
+  return `<li class="pc-tail"><p><span class="pr" aria-hidden="true">$</span> ls ~/${x.end} <span class="m">| wc -l</span></p><p class="out">${n}</p><a href="https://github.com/KarlaPocasangre" target="_blank" rel="noopener">${GH_ICO}${x.more} <span aria-hidden="true">↗</span></a></li>`;
+};
 
 const row = () => document.getElementById('projGrid');
 
@@ -117,7 +133,7 @@ function render(animate) {
   const apply = () => {
     sec.querySelectorAll('.tx-pill').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.type === state.type)));
     sec.querySelector('#projCount').textContent = t.results(list.length);
-    row().innerHTML = list.map(card).join('');
+    row().innerHTML = list.map(card).join('') + (state.type === 'todos' && list.length % 2 ? tail(list.length) : '');
   };
 
   if (animate && ctx.motionOn() && document.startViewTransition) document.startViewTransition(apply);

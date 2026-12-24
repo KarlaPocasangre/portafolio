@@ -106,3 +106,28 @@ export const PROJECTS = [
     ],
   },
 ];
+
+// Textos de la tarjeta, en tono técnico y directo: what = qué es, res = qué se logró, key = una decisión técnica.
+// Todos los hechos salen de PROJECTS y de proyectos-detalle-data.js; plural donde fue trabajo de equipo.
+export const CARD_COPY = {
+  'fisher-aquarium': {
+    es: { what: 'Tienda en línea, panel de administración y app Android sobre una sola API en NestJS. Lideré un equipo de 5 para un cliente real.', res: '2175 pruebas automatizadas en CI; piloto aceptado por el cliente.', key: 'La API recalcula precio, stock y envío antes de crear el pedido.' },
+    en: { what: 'Online store, admin panel and Android app on a single NestJS API. I led a team of 5 for a real client.', res: '2,175 automated tests in CI; pilot accepted by the client.', key: 'The API recalculates price, stock and delivery before creating the order.' },
+  },
+  'aegis-home': {
+    es: { what: 'Analiza la foto de una habitación con Muse Spark y SAM 3.1, detecta riesgos de caída para adultos mayores y genera un plan de corrección.', res: 'Probada en 3 hogares reales: 13 peligros detectados.', key: 'Las fotos se procesan en memoria y la salida del modelo se valida con Zod.' },
+    en: { what: 'Analyzes a photo of a room with Muse Spark and SAM 3.1, detects fall risks for older adults and generates a plan to fix them.', res: 'Tested in 3 real homes: 13 hazards detected.', key: 'Photos are processed in memory and model output is validated with Zod.' },
+  },
+  incubase: { // [resultado de uso por confirmar]: res cuenta una función, no un logro
+    es: { what: 'Sistema web para un vivero de tortugas marinas, pensado para reemplazar el registro en papel: sigue cada nido desde la siembra hasta la liberación.', res: 'Alertas automáticas de temperatura en 3 niveles: media, alta y crítica.', key: 'Sesión con JWT en cookie httpOnly y permisos por rol.' },
+    en: { what: 'Web system for a sea turtle hatchery, designed to replace paper records: it tracks each nest from planting to release.', res: 'Automatic temperature alerts at 3 levels: medium, high and critical.', key: 'JWT sessions in an httpOnly cookie, with role-based permissions.' },
+  },
+  'matriz-riesgos': {
+    es: { what: 'Análisis de vulnerabilidades de la red de una institución educativa, simulada en Packet Tracer, para priorizar qué corregir primero.', res: '10 riesgos evaluados; los extremos bajan de 4 a 0 con los controles propuestos.', key: 'Matriz 5 × 5 (probabilidad × impacto), aplicada antes y después de mitigar.' },
+    en: { what: 'Vulnerability analysis of an educational institution’s network, simulated in Packet Tracer, to prioritize what to fix first.', res: '10 risks assessed; extreme ones drop from 4 to 0 with the proposed controls.', key: '5 × 5 matrix (likelihood × impact), applied before and after mitigation.' },
+  },
+  mybookshelf: { // proyecto de práctica: sin resultado que mostrar
+    es: { what: 'CRUD full-stack para gestionar libros por estado y favoritos, con frontend en React y API REST en Express. Proyecto de práctica.', key: 'API separada en rutas, controladores, servicios y acceso a datos con Prisma.' },
+    en: { what: 'Full-stack CRUD to manage books by status and favorites, with a React frontend and an Express REST API. Practice project.', key: 'API split into routes, controllers, services and data access with Prisma.' },
+  },
+};
