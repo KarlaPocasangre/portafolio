@@ -76,7 +76,7 @@ export function setFilter(type, { scroll = false } = {}) {
 
 // Tarjeta (rediseño desde cero): una idea por línea y nada de marcos, ficha ni chips.
 //   línea superior: rol · tipo · año  →  título  →  problema (2 líneas)  →  decisión clave  →  stack en texto
-//   portada arriba (captura real o ASCII) · pie: un solo enlace externo (demo › repo › case study) y «ver caso →»; toda la tarjeta abre el detalle.
+//   portada arriba (captura real o ASCII) · pie: enlaces externos (demo y repo, o case study) y «ver caso →»; toda la tarjeta abre el detalle.
 const MAX_TAGS = 4;
 
 function card(p, i) {
@@ -84,8 +84,10 @@ function card(p, i) {
   const kicker = [c.role, typeName(p.type).toLowerCase(), p.year].filter(Boolean).join(' · ');
   const extra = p.tags.length - MAX_TAGS;
   const stack = p.tags.slice(0, MAX_TAGS).join(' · ') + (extra > 0 ? ` <span aria-hidden="true">+${extra}</span><span class="sr-only">${t.moreTags(extra)}</span>` : '');
-  const ext = p.links.demo ? [p.links.demo, t.demo] : p.links.repo ? [p.links.repo, t.repo] : p.links.case ? [p.links.case, t.case] : null;
-  const extLink = ext ? `<a class="pc-ext" href="${ext[0]}" target="_blank" rel="noopener">${ext[1]} ↗</a>` : '';
+  // demo y repo si existen; el case study solo cuando no hay ninguno de los dos
+  const exts = [[p.links.demo, t.demo], [p.links.repo, t.repo]].filter(([u]) => u);
+  if (!exts.length && p.links.case) exts.push([p.links.case, t.case]);
+  const extLink = exts.map(([u, n]) => `<a class="pc-ext" href="${u}" target="_blank" rel="noopener" aria-label="${n}: ${c.title}">${n} ↗</a>`).join('');
   const key = c.key ? `<p class="pc-key"><span class="ic" aria-hidden="true">${p.keySec ? '⛨' : '◆'}</span>${c.key}</p>` : '';
   const open = `<a class="pc-open" href="/proyectos/${p.slug}/" data-detail="${p.slug}" aria-label="${t.more}: ${c.title}">${t.more} <span aria-hidden="true">→</span></a>`;
   // portada: captura real si existe; si no, el ASCII del proyecto (nunca una imagen inventada)
