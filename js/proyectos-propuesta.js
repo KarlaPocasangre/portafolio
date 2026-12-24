@@ -6,8 +6,8 @@ let state = { type: 'todos' };
 let ctx = null; // { lang, motionOn, toast, openPost }
 
 const L = {
-  es: { group: 'Filtrar proyectos por tipo', results: (n) => `${n} resultado${n === 1 ? '' : 's'}`, more: 'ver caso', role: 'rol', status: 'estado', key: 'clave', video: 'vídeo', posts: (n) => `${n} writeup${n > 1 ? 's' : ''}`, moreTags: (n) => `y ${n} más`, case: 'case study', repo: 'repo', demo: 'demo', sample: 'contenido de ejemplo', soon: 'Case study de ejemplo: esta página aún no existe.', pending: 'Los detalles de este proyecto llegan pronto.', metrics: 'Resultados', priv: 'código privado del cliente', list: 'Proyectos', intro: 'Un proyecto con cliente real, trabajos de la universidad, una hackatón con integración de IA y lo que construyo por gusto.' },
-  en: { group: 'Filter projects by type', results: (n) => `${n} result${n === 1 ? '' : 's'}`, more: 'view case', role: 'role', status: 'status', key: 'key', video: 'video', posts: (n) => `${n} writeup${n > 1 ? 's' : ''}`, moreTags: (n) => `and ${n} more`, case: 'case study', repo: 'repo', demo: 'demo', sample: 'sample content', soon: 'Sample case study: this page does not exist yet.', pending: 'Details for this project are coming soon.', metrics: 'Results', priv: 'client code is private', list: 'Projects', intro: 'A real client project, university work, a hackathon with AI integration and what I build for fun.' },
+  es: { group: 'Filtrar proyectos por tipo', results: (n) => `${n} resultado${n === 1 ? '' : 's'}`, more: 'ver caso', role: 'rol', status: 'estado', key: 'clave', video: 'vídeo', posts: (n) => `${n} writeup${n > 1 ? 's' : ''}`, moreTags: (n) => `y ${n} más`, case: 'repo del caso', repo: 'repo', demo: 'demo', sample: 'contenido de ejemplo', soon: 'Case study de ejemplo: esta página aún no existe.', pending: 'Los detalles de este proyecto llegan pronto.', metrics: 'Resultados', priv: 'código privado del cliente', list: 'Proyectos', intro: 'Un proyecto con cliente real, trabajos de la universidad, una hackatón con integración de IA y lo que construyo por gusto.' },
+  en: { group: 'Filter projects by type', results: (n) => `${n} result${n === 1 ? '' : 's'}`, more: 'view case', role: 'role', status: 'status', key: 'key', video: 'video', posts: (n) => `${n} writeup${n > 1 ? 's' : ''}`, moreTags: (n) => `and ${n} more`, case: 'case repo', repo: 'repo', demo: 'demo', sample: 'sample content', soon: 'Sample case study: this page does not exist yet.', pending: 'Details for this project are coming soon.', metrics: 'Results', priv: 'client code is private', list: 'Projects', intro: 'A real client project, university work, a hackathon with AI integration and what I build for fun.' },
 };
 const typeName = (id) => TYPES.find((t) => t.id === id)?.[ctx.lang] ?? id;
 // un proyecto entra en su tipo y en sus etiquetas extra (p. ej. «ia»)
@@ -76,13 +76,19 @@ export function setFilter(type, { scroll = false } = {}) {
 }
 
 // Tarjeta en tres grupos, en orden de lectura:
-//   1 identidad (título → rol · tipo · año → qué hace) · 2 prueba (✓ resultado, # decisión técnica, [ OK ] reconocimiento) · 3 stack y enlaces
+//   1 identidad (título → rol · tipo · año → qué hace) · 2 prueba (✓ resultado, # decisión técnica, ✓ reconocimiento) · 3 stack y enlaces
 // Resultado de cada proyecto, tomado de sus datos (metrics, out y RISKS); sin dato verificado, la línea no se muestra.
 const RESULT = {
   'fisher-aquarium': { es: '2175 pruebas automatizadas · aceptado por el cliente', en: '2,175 automated tests · accepted by the client' },
   'aegis-home': { es: '13 peligros detectados en 3 hogares reales', en: '13 hazards found in 3 real homes' },
   'matriz-riesgos': { es: '10 riesgos valorados antes y después de mitigar', en: '10 risks rated before and after mitigation' },
-  // incubase: [resultado por confirmar] · mybookshelf: proyecto de práctica, sin resultado que mostrar
+  incubase: { es: 'alertas de temperatura en 3 niveles', en: 'temperature alerts at 3 levels' }, // función confirmada en out; [resultado de uso por confirmar]
+  // mybookshelf: proyecto de práctica, sin resultado que mostrar
+};
+// Decisión técnica en versión de tarjeta, cuando la de los datos confunde o repite el resumen (texto de proyectos-detalle-data.js)
+const KEY = {
+  'fisher-aquarium': { es: 'la API recalcula precio, stock y envío en cada compra', en: 'the API recalculates price, stock and delivery on every order' },
+  'matriz-riesgos': { es: 'matriz 5 × 5 (probabilidad × impacto) con controles', en: '5 × 5 matrix (likelihood × impact) with controls' },
 };
 const RECOG = { es: 'Reconocido por la USO', en: 'Recognized by USO' }; // versión corta; el nombre completo va en aria-label
 const TX = {
@@ -108,8 +114,8 @@ function card(p, i) {
   const media = p.img
     ? `<div class="pc-media"><img src="${p.img.src}" alt="${p.img[ctx.lang] ?? p.img.es}" loading="lazy" decoding="async"></div>`
     : `<div class="pc-media is-ascii" aria-hidden="true"><pre class="shot-ascii">${p.shot.join('\n')}</pre></div>`;
-  const recog = c.recog ? `<p class="pc-recog"><a href="#premios" aria-label="${RECOG[ctx.lang]}: ${c.recog}"><span class="tag" aria-hidden="true">[<b> OK </b>]</span><span class="tx">${RECOG[ctx.lang]}</span></a></p>` : '';
-  const proof = line('is-res', '✓', x.result, res) + line('is-key', '#', x.key, c.key) + recog;
+  const recog = c.recog ? `<p class="pc-ev is-res pc-recog"><span class="ic" aria-hidden="true">✓</span><a href="#premios" aria-label="${RECOG[ctx.lang]}: ${c.recog}"><span class="tx">${RECOG[ctx.lang]}</span></a></p>` : '';
+  const proof = line('is-res', '✓', x.result, res) + line('is-key', '#', x.key, KEY[p.slug]?.[ctx.lang] ?? c.key) + recog;
   return `<li class="pc${p.type === 'cliente' ? ' is-client' : ''}" style="view-transition-name: pj-${p.slug}; --i:${i}">
     ${media}
     <div class="pc-id">
@@ -125,7 +131,7 @@ function card(p, i) {
   </li>`;
 }
 
-// con un número impar de tarjetas, la última celda cierra la lista en vez de quedar vacía (solo con dos columnas)
+// en «todos», con un número impar de tarjetas, la última celda cierra la lista en vez de quedar vacía (solo con dos columnas)
 const tail = (n) => {
   const x = TX[ctx.lang];
   return `<li class="pc-tail"><p><span class="pr" aria-hidden="true">$</span> ls ~/${x.end} <span class="m">| wc -l</span></p><p class="out">${n}</p><a href="https://github.com/KarlaPocasangre" target="_blank" rel="noopener">${GH_ICO}${x.more} <span aria-hidden="true">↗</span></a></li>`;
@@ -141,7 +147,7 @@ function render(animate) {
   const apply = () => {
     sec.querySelectorAll('.tx-pill').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.type === state.type)));
     sec.querySelector('#projCount').textContent = t.results(list.length);
-    row().innerHTML = list.map(card).join('') + (list.length % 2 ? tail(list.length) : '');
+    row().innerHTML = list.map(card).join('') + (state.type === 'todos' && list.length % 2 ? tail(list.length) : '');
   };
 
   if (animate && ctx.motionOn() && document.startViewTransition) document.startViewTransition(apply);

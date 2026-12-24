@@ -27,7 +27,8 @@
 #proyectos .pc-ev .ic { font-family: var(--font-mono); font-weight: 700; color: var(--accent); }
 #proyectos .pc-ev.is-res { font-weight: 500; }
 #proyectos .pc-ev.is-res .ic { color: var(--ok); }
-#proyectos .pc-recog a { font-size: var(--t-sm); line-height: 1.45; }
+#proyectos .pc-recog a { justify-self: start; align-items: center; min-height: 24px; font: inherit; }
+#proyectos .pc-recog { align-items: center; }
 
 /* 3 · stack y enlaces: el espacio que sobra al igualar alturas queda encima de este grupo */
 #proyectos .pc-end { display: grid; gap: var(--space-3); margin-top: auto; }
@@ -44,12 +45,15 @@
 #proyectos .pc-tail a:hover { text-decoration: underline; text-underline-offset: 3px; }
 #proyectos .pc-tail a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-@media (max-width: 960px) { #proyectos .pc-tail { display: none; } } /* una sola columna: no hay hueco que cerrar */
+/* una sola columna: ni hueco que cerrar ni tarjetas vecinas con las que igualar altura */
+@media (max-width: 960px) {
+  #proyectos .pc-tail { display: none; }
+  #proyectos .pf-grid { grid-auto-rows: auto; }
+}
 @media (max-width: 560px) {
   #proyectos { padding-top: var(--space-8); }
   #proyectos .pc { padding: var(--space-4); }
-  /* una sola columna: el alto que sobra al igualar tarjetas lo ocupa la captura, no un hueco */
-  #proyectos .pc .pc-media { flex: 1 0 140px; height: auto; margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) 0; }
+  #proyectos .pc .pc-media { height: 140px; margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) 0; }
   #proyectos .pc-media:not(.is-ascii) img { position: absolute; inset: 26px var(--space-4) 0; width: calc(100% - 2 * var(--space-4)); height: calc(100% - 26px); object-position: left top; }
   #proyectos .pc-end { margin-top: 0; }
   #proyectos .pc-media:not(.is-ascii)::before { left: calc(var(--space-4) + 2px); }
@@ -61,7 +65,7 @@
 #proyectos .pc, #proyectos .pc-tail { --tx: #e4e6ee; --tx-2: #b9bdcb; }
 [data-theme="light"] #proyectos .pc, [data-theme="light"] #proyectos .pc-tail { --tx: #22252f; --tx-2: #565b6b; }
 #proyectos .pc-t, #proyectos .pc-sum, #proyectos .pc-ev, #proyectos .pc-tail { color: var(--tx); }
-#proyectos .pc-kick, #proyectos .pc-stack, #proyectos .pc-recog .tag, #proyectos .pc-tail .m, #proyectos .pc-tail .out { color: var(--tx-2); }
+#proyectos .pc-kick, #proyectos .pc-stack, #proyectos .pc-tail .m, #proyectos .pc-tail .out { color: var(--tx-2); }
 #proyectos .pc-kick .ty { color: var(--warn); }
 #proyectos .pc-ev.is-key .ic { color: var(--hl); }
 #proyectos .pc-tail .pr { color: var(--ok); }
