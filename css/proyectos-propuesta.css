@@ -1,0 +1,56 @@
+@charset "UTF-8";
+/* PROPUESTA (rama propuesta-tarjetas): se carga después de proyectos.css y solo cambia la sección Proyectos.
+   Grupos con 16px entre ellos y 4–6px dentro; la mono queda para lo que se reconoce de un vistazo y Geist para las frases. */
+
+/* encabezado: filtros pegados a la cuadrícula y primera tarjeta más arriba */
+#proyectos { padding-top: 64px; }
+#proyectos .projects-in { gap: var(--space-4); }
+#proyectos .pf-grid { gap: var(--space-6); margin-top: 0; }
+
+#proyectos .pc { gap: var(--space-4); padding: var(--space-4) var(--space-6); }
+#proyectos .pc.is-client { border-left-color: var(--accent); } /* cliente real: misma medida, borde en acento */
+
+/* portada: apoyo para reconocer el proyecto, no lo primero que se lee */
+#proyectos .pc .pc-media { height: 160px; margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-6)) 0; }
+#proyectos .pc-media:not(.is-ascii) { padding: 26px var(--space-6) 0; }
+#proyectos .pc-media:not(.is-ascii)::before { top: 9px; left: calc(var(--space-6) + 2px); }
+
+/* 1 · identidad */
+#proyectos .pc-id { display: grid; gap: var(--space-1); }
+#proyectos .pc-t { font-size: var(--t-lg); line-height: 1.25; letter-spacing: -.01em; }
+#proyectos .pc-kick { font-size: var(--t-sm); letter-spacing: 0; }
+#proyectos .pc-sum { font-size: calc(15px * var(--fs)); line-height: 1.5; color: var(--fg); max-width: none; -webkit-line-clamp: 3; }
+
+/* 2 · prueba: líneas de salida de terminal */
+#proyectos .pc-proof { display: grid; gap: 6px; }
+#proyectos .pc-ev { display: grid; grid-template-columns: 2ch minmax(0, 1fr); gap: var(--space-2); margin: 0; font: 400 var(--t-base)/1.45 var(--font-sans); color: var(--fg); }
+#proyectos .pc-ev .ic { font-family: var(--font-mono); font-weight: 700; color: var(--accent); }
+#proyectos .pc-ev.is-res { font-weight: 500; }
+#proyectos .pc-ev.is-res .ic { color: var(--ok); }
+#proyectos .pc-recog a { font-size: var(--t-sm); line-height: 1.45; }
+
+/* 3 · stack y enlaces: el espacio que sobra al igualar alturas queda encima de este grupo */
+#proyectos .pc-end { display: grid; gap: var(--space-3); margin-top: auto; }
+#proyectos .pc-stack { margin: 0; padding: 0; font-size: var(--t-sm); white-space: normal; overflow: visible; }
+#proyectos .pc-foot { margin: 0; }
+#proyectos .pc-open { font-size: var(--t-base); }
+
+/* celda de cierre */
+#proyectos .pc-tail { display: grid; align-content: center; justify-items: start; gap: var(--space-2); padding: var(--space-6); border: 1px dashed var(--line); border-radius: 0 4px 4px 0; font: 400 var(--t-base)/1.45 var(--font-mono); color: var(--fg); }
+#proyectos .pc-tail p { margin: 0; }
+#proyectos .pc-tail .pr { color: var(--accent); }
+#proyectos .pc-tail .m, #proyectos .pc-tail .out { color: var(--fg-muted); }
+#proyectos .pc-tail a { margin-top: var(--space-2); padding: 4px 0; color: var(--accent); font-weight: 600; text-decoration: none; }
+#proyectos .pc-tail a:hover { text-decoration: underline; text-underline-offset: 3px; }
+#proyectos .pc-tail a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 960px) { #proyectos .pc-tail { display: none; } } /* una sola columna: no hay hueco que cerrar */
+@media (max-width: 560px) {
+  #proyectos { padding-top: var(--space-8); }
+  #proyectos .pc { padding: var(--space-4); }
+  /* una sola columna: el alto que sobra al igualar tarjetas lo ocupa la captura, no un hueco */
+  #proyectos .pc .pc-media { flex: 1 0 140px; height: auto; margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) 0; }
+  #proyectos .pc-media:not(.is-ascii) img { position: absolute; inset: 26px var(--space-4) 0; width: calc(100% - 2 * var(--space-4)); height: calc(100% - 26px); object-position: left top; }
+  #proyectos .pc-end { margin-top: 0; }
+  #proyectos .pc-media:not(.is-ascii)::before { left: calc(var(--space-4) + 2px); }
+}
