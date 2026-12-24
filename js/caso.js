@@ -122,7 +122,11 @@ function evidence(p, d, t, posts) {
 
 function screens(p, d, t) {
   shots = d.screens;
-  return `<div class="dt-shots">${shots.map((s, i) => `<figure${s.wide ? ' class="wide"' : ''}>${frame(s, i, t)}<figcaption><span class="cs-fig">${t.fig} ${i + 1}</span> <b>${s.t[0]}</b> · ${s.t[1]}</figcaption></figure>`).join('')}</div>${d.shotsNote ? `<p class="cs-cm">-- ${d.shotsNote}</p>` : ''}`;
+  const figs = shots.map((s, i) => `<figure${s.wide ? ' class="wide"' : ''}>${frame(s, i, t)}<figcaption><span class="cs-fig">${t.fig} ${i + 1}</span> <b>${s.t[0]}</b> · ${s.t[1]}</figcaption></figure>`);
+  // con varias pantallas de teléfono, van aparte en una cuadrícula más estrecha (en los datos van siempre al final)
+  const first = shots.findIndex((s) => s.kind === 'phone-img'), cut = first >= 0 && shots.length - first >= 4 ? first : shots.length;
+  const grid = (list, cls = '') => (list.length ? `<div class="dt-shots${cls}">${list.join('')}</div>` : '');
+  return `${grid(figs.slice(0, cut))}${grid(figs.slice(cut), ' is-phones')}${d.shotsNote ? `<p class="cs-cm">-- ${d.shotsNote}</p>` : ''}`;
 }
 
 /* stack como stack.yml de verdad: claves en color, valores normales, comentarios en gris; plegado por defecto */

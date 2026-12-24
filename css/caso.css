@@ -102,6 +102,9 @@ html[data-motion="off"] .cs-fold .fo { transition: none; }
 
 /* capturas: marco de 1px con barra de texto, sin sombra ni puntos; aviso de carga y de error */
 .cs .dt-shots { gap: var(--space-6); }
+/* pantallas de la app: 4 por fila en escritorio, 2 en el teléfono */
+.cs .dt-shots.is-phones { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--space-8); }
+@media (max-width: 760px) { .cs .dt-shots.is-phones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-4); } }
 .cs .dt-frame { border-radius: var(--cs-r); box-shadow: none; background: var(--bg); }
 .cs .dt-frame .bar { justify-content: flex-start; height: 22px; background: none; }
 .cs .dt-frame .bar span { margin: 0; padding: 0; border-radius: 0; background: none; }
