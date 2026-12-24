@@ -15,7 +15,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const plain = (s) => String(s).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 function page(p) {
-  const c = p.es, url = `${SITE}/proyectos/${p.slug}/`, desc = plain(c.sum ?? c.out), img = p.img?.src ?? OG;
+  const c = p.es, url = `${SITE}/proyectos/${p.slug}/`, desc = plain(c.sum ?? c.out), img = p.img ? new URL(p.img.src, SITE).href : OG; // las rutas propias (/img/…) van absolutas para la vista previa
   return `<!doctype html>
 <html lang="es" data-theme="dark">
 <head>

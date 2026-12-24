@@ -1,6 +1,6 @@
 // Detalle real de cada proyecto (fuentes: README públicos de GitHub, caso de estudio de Fisher y contenido-real.md, dic 2026).
 // Cada entrada es una función del idioma: L('texto en español', 'English text') devuelve el que toca.
-// Capturas: imágenes reales servidas desde los repositorios públicos (raw.githubusercontent.com); IncuBase y la matriz no tienen
+// Capturas: imágenes reales, de los repositorios públicos (raw.githubusercontent.com) o de img/proyectos/<slug>/; IncuBase y la matriz no tienen
 // capturas publicadas, así que se muestran salidas de terminal hechas con datos reales del README.
 
 const RAW = (repo, path) => `https://raw.githubusercontent.com/KarlaPocasangre/${repo}/main/${path}`;
@@ -109,6 +109,13 @@ export const DETAILS = {
       [['13', 'peligros detectados en 3 hogares reales'], ['8', 'corregidos después'], ['124', 'pruebas automatizadas'], ['0', 'fotos guardadas']],
       [['13', 'hazards found in 3 real homes'], ['8', 'fixed afterwards'], ['124', 'automated tests'], ['0', 'photos stored']]),
     screens: [
+      { t: L(['Inicio', 'qué hace la app, con un ejemplo'], ['Home', 'what the app does, with an example']), ...img('/img/proyectos/aegis-home/inicio.jpg', 'aegishome.vercel.app', L('Página de inicio de Aegis Home', 'Aegis Home landing page')) },
+      { t: L(['Analizar una habitación', 'una foto propia o una de ejemplo'], ['Analyze a room', 'your own photo or a sample one']), ...img('/img/proyectos/aegis-home/analizar.webp', 'aegishome.vercel.app', L('Formulario para elegir la habitación y la foto', 'Form to choose the room and the photo')) },
+      { t: L(['Análisis en curso', 'la app avisa mientras busca los peligros'], ['Analysis in progress', 'the app shows it is looking for hazards']), ...img('/img/proyectos/aegis-home/analizando.webp', 'aegishome.vercel.app', L('Foto de una sala mientras se analiza', 'Living room photo while it is analyzed')) },
+      { t: L(['Peligros detectados', 'resumen y contornos sobre la foto'], ['Hazards found', 'summary and outlines on the photo']), ...img('/img/proyectos/aegis-home/peligros.webp', 'aegishome.vercel.app', L('Sala con seis peligros numerados', 'Living room with six numbered hazards')) },
+      { t: L(['Detalle por peligro', 'piso que ocupa, qué hacer y costo'], ['Detail per hazard', 'floor covered, what to do and cost']), ...img('/img/proyectos/aegis-home/detalle-peligros.webp', 'aegishome.vercel.app', L('Lista de peligros con prioridad, solución y costo', 'List of hazards with priority, fix and cost')) },
+      { t: L(['Plan de acción', 'ordenado por prioridad, con avance'], ['Action plan', 'sorted by priority, with progress']), ...img('/img/proyectos/aegis-home/plan.webp', 'aegishome.vercel.app', L('Plan de acción con los arreglos pendientes', 'Action plan with the pending fixes')) },
+      { t: L(['Configuración', 'idioma, tema, enlace familiar y borrado de datos'], ['Settings', 'language, theme, family link and data deletion']), ...img('/img/proyectos/aegis-home/configuracion.webp', 'aegishome.vercel.app', L('Pantalla de configuración; el enlace privado está oculto', 'Settings screen; the private link is hidden')) },
       { t: L(['Hogar 1 analizado', 'SAM marca botas, alfombra, silla y ventilador'], ['Home 1 analyzed', 'SAM outlines boots, rug, chair and fan']), ...img(RAW('aegis-home', 'docs/images/home-1.jpg'), 'aegishome.vercel.app', L('Habitación con los peligros marcados', 'Room with hazards outlined')) },
       { t: L(['Antes y después', 'lo que la familia corrigió'], ['Before and after', 'what the family fixed']), ...img(RAW('aegis-home', 'docs/images/home-1-before-after.jpg'), 'aegishome.vercel.app', L('Comparación antes y después del hogar 1', 'Home 1 before and after')) },
       { t: L(['En el teléfono', 'contornos y botón para contactar a un familiar'], ['On a phone', 'outlines and a button to contact a relative']), ...phoneImg(RAW('aegis-home', 'docs/images/mobile-plan.jpg'), L('Vista en el teléfono', 'Phone view')) },

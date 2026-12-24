@@ -47,7 +47,7 @@ export const PROJECTS = [
     en: { title: 'Aegis Home', role: 'Solo', sum: 'Turns a photo of a room into a fall-prevention plan for older adults, with local materials and in Spanish.', key: 'photos are never stored; AI output is validated as untrusted input', out: 'Integrates AI (Muse Spark and SAM 3.1) to turn one photo into a fall-prevention plan for older adults: <b>13</b> hazards found in 3 real homes.' },
     tags: ['React', 'TypeScript', 'Muse Spark', 'SAM 3.1', 'Express'],
     links: { repo: `${GH}/aegis-home`, demo: 'https://aegishome.vercel.app', video: 'https://youtu.be/KUdrJavkCFU' },
-    img: { src: 'https://raw.githubusercontent.com/KarlaPocasangre/aegis-home/main/docs/images/home-1.jpg', es: 'Habitación analizada con los peligros marcados', en: 'Analyzed room with hazards outlined' },
+    img: { src: '/img/proyectos/aegis-home/inicio.jpg', es: 'Página de inicio de Aegis Home, con una sala de ejemplo y sus peligros numerados', en: 'Aegis Home landing page, with a sample living room and its hazards numbered' },
     shot: [
       ' ┌──────────────────────────┐',
       ' │  ▓▓ alfombra    28 % ⚠   │',

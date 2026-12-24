@@ -5,3 +5,5 @@ Thumbs.db
 *.log
 node_modules/
 .claude/
+# capturas originales: Configuracion.png muestra un enlace privado; se publican las copias de img/proyectos/
+img/Capturas-Interfaces/
