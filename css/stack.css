@@ -3,7 +3,6 @@
 
 .stk { padding: var(--space-24) var(--space-6); border-top: 1px solid var(--line); }
 .stk-in { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
-.stk-intro { max-width: var(--measure); margin-top: var(--space-2); font: 400 var(--t-md)/calc(26px * var(--fs)) var(--font-sans); color: var(--fg-muted); }
 
 /* colores por área */
 .cat-todo { --c: var(--fg); }

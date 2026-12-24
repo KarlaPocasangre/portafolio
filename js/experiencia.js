@@ -10,14 +10,14 @@ let api = null; // { stop } del bucle del ascensor montado
 
 const L = {
   es: {
-    title: 'Experiencia', intro: 'Mis dos experiencias, la más reciente primero.',
+    title: 'Experiencia',
     now: 'hoy', head: 'HEAD', kinds: { empleo: 'empresa', cliente: 'negocio', freelance: 'freelance', pasantia: 'pasantía' },
     sum: (n, y) => `${n} pisos · ${y}+ años`, hint: 'clic en un piso o <kbd>j</kbd>/<kbd>k</kbd> para subir y bajar', ground: 'PB · Sonsonate',
     oneHint: 'clic en una línea para ir a ese piso', caseLink: 'ver el caso: cifras, pruebas y decisiones →', cv: 'Descargar CV completo', y: 'a', m: 'm',
     months: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
   },
   en: {
-    title: 'Experience', intro: 'My two roles, most recent first.',
+    title: 'Experience',
     now: 'now', head: 'HEAD', kinds: { empleo: 'company', cliente: 'business', freelance: 'freelance', pasantia: 'internship' },
     sum: (n, y) => `${n} floors · ${y}+ years`, hint: 'click a floor or press <kbd>j</kbd>/<kbd>k</kbd> to go up and down', ground: 'G · Sonsonate',
     oneHint: 'click a line to go to that floor', caseLink: 'see the case: numbers, tests and decisions →', cv: 'Download full CV', y: 'y', m: 'mo',
@@ -54,7 +54,6 @@ export function mountExperience(section, { lang, motionOn }) {
     <header class="tx-sec-head">
       <span class="tx-eyebrow"><span class="num">01 ──</span> ~/${lang === 'en' ? 'experience' : 'experiencia'}</span>
       <h2 class="tx-h2" id="h-experiencia">${t.title}</h2>
-      <p class="exp-intro">${t.intro}</p>
     </header>
     <div class="exp-one" id="expOne">
       <div class="ev-lift" aria-hidden="true">

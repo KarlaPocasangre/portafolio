@@ -12,7 +12,6 @@ let showRest = false; // «ver las restantes»: se recuerda al cambiar de idioma
 const L = {
   es: {
     title: "Formación y certificaciones",
-    intro: "Estudios y certificaciones, con la ciberseguridad primero.",
     edu: "Estudios",
     certs: "Certificaciones destacadas",
     rest: "Otras certificaciones",
@@ -50,7 +49,6 @@ const L = {
   },
   en: {
     title: "Education & certifications",
-    intro: "Degrees and certifications, cybersecurity first.",
     edu: "Education",
     certs: "Key certifications",
     rest: "Other certifications",
@@ -174,7 +172,6 @@ export function mountFormation(section, { lang, motionOn, toast }) {
     <header class="tx-sec-head">
       <span class="tx-eyebrow"><span class="num">04 ──</span> ~/${lang === "en" ? "education" : "formacion"}</span>
       <h2 class="tx-h2" id="h-formacion">${t.title}</h2>
-      <p class="frm-intro">${t.intro}</p>
     </header>
 
     <section class="frm2-blk" aria-labelledby="fm-h-edu">

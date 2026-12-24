@@ -6,7 +6,6 @@
 .projects { padding: var(--space-24) var(--space-6); border-top: 1px solid var(--line); }
 .projects-in { max-width: 1280px; margin: 0 auto; display: grid; gap: var(--space-6); }
 .tx-sec-head { display: grid; gap: var(--space-2); }
-.projects-intro { max-width: var(--measure); margin-top: var(--space-2); font: 400 var(--t-md)/calc(26px * var(--fs)) var(--font-sans); color: var(--fg-muted); }
 .projects-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
 .projects-cmd { margin-top: calc(var(--space-2) * -1); font: 400 var(--t-sm)/calc(20px * var(--fs)) var(--font-mono); }
 /* píldoras */

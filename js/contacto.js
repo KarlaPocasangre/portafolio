@@ -6,7 +6,7 @@ const MAX = 2000;
 
 const L = {
   es: {
-    title: 'Escríbeme', intro: 'Para ofertas, proyectos o solo para saludar. Escríbeme por el formulario o por donde prefieras.',
+    title: 'Escríbeme',
     links: 'Redes y contacto', copy: 'copiar', copied: 'Correo copiado al portapapeles.',
     wk: {
       title: 'which-key', press: 'pulsa una tecla', tap: 'toca una opción', leader: 'líder', copiedLine: 'correo copiado', opening: 'abriendo',
@@ -24,7 +24,7 @@ const L = {
     invalid: (n) => `✗ ${n} error${n === 1 ? '' : 'es'}: revisa los campos marcados`,
   },
   en: {
-    title: 'Write to me', intro: 'For offers, projects or just to say hi. Use the form or whatever channel you prefer.',
+    title: 'Write to me',
     links: 'Links and contact', copy: 'copy', copied: 'Email copied to clipboard.',
     wk: {
       title: 'which-key', press: 'press a key', tap: 'tap an option', leader: 'leader', copiedLine: 'email copied', opening: 'opening',
@@ -57,7 +57,6 @@ export function mountContact(section, { lang, motionOn, toast }) {
     <header class="tx-sec-head">
       <span class="tx-eyebrow"><span class="num">08 ──</span> ~/${lang === 'en' ? 'contact' : 'contacto'}</span>
       <h2 class="tx-h2" id="h-contacto">${t.title}</h2>
-      <p class="ctc-intro">${t.intro}</p>
     </header>
     <div class="ctc-body">
       <div class="ctc-side">

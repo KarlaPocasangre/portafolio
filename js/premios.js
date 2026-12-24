@@ -19,7 +19,6 @@ const hist = [];
 const L = {
   es: {
     title: 'Reconocimientos', dir: 'reconocimientos',
-    intro: 'Becas, reconocimientos y competencias. Los tres que más me importan llevan ★.',
     kinds: { premio: 'premio', beca: 'beca', mencion: 'mención', ranking: 'ranking' },
     by: 'otorgado por', year: 'año', kind: 'tipo', see: 'ver proyecto', seeEdu: 'ver en Formación', top: 'destacado',
     details: 'detalles', wheel: 'Rueda de reconocimientos: flechas, h/l o la rueda del ratón para girar',
@@ -27,7 +26,6 @@ const L = {
   },
   en: {
     title: 'Awards', dir: 'awards',
-    intro: 'Scholarships, recognitions and competitions. The three that matter most to me carry a ★.',
     kinds: { premio: 'award', beca: 'scholarship', mencion: 'mention', ranking: 'ranking' },
     by: 'issued by', year: 'year', kind: 'type', see: 'see project', seeEdu: 'see in Education', top: 'featured',
     details: 'details', wheel: 'Awards wheel: arrows, h/l or mouse wheel to rotate',
@@ -60,7 +58,6 @@ export function mountAwards(section, { lang, motionOn, openProjects }) {
     <header class="tx-sec-head">
       <span class="tx-eyebrow"><span class="num">05 ──</span> ~/${t.dir}</span>
       <h2 class="tx-h2" id="h-premios">${t.title}</h2>
-      <p class="awd-intro">${t.intro}</p>
     </header>
     <div class="inv-wrap">
       <div class="inv-win">
