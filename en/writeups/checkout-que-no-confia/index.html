@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>A checkout that does not trust the client — Karla Pocasangre</title>
-  <meta name="description" content="Price, stock and delivery are recalculated on the server; card payments are verified by signature and a second lookup at the gateway. The security decisions behind Fisher Aquarium’s checkout." />
+  <title>Server-side checkout validation: price, stock and payments — Karla Pocasangre</title>
+  <meta name="description" content="How Fisher Aquarium’s checkout recalculates price, stock and delivery on the server, and how it verifies card payments with the webhook signature and a lookup at the gateway." />
   <meta name="author" content="Karla Estefany Hernández Pocasangre" />
   <link rel="canonical" href="https://karlapocasangre.dev/en/writeups/checkout-que-no-confia/" />
   <link rel="alternate" hreflang="en" href="https://karlapocasangre.dev/en/writeups/checkout-que-no-confia/" />
@@ -14,14 +14,14 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Karla Pocasangre" />
-  <meta property="og:title" content="A checkout that does not trust the client" />
-  <meta property="og:description" content="Price, stock and delivery are recalculated on the server; card payments are verified by signature and a second lookup at the gateway. The security decisions behind Fisher Aquarium’s checkout." />
+  <meta property="og:title" content="Server-side checkout validation: price, stock and payments" />
+  <meta property="og:description" content="How Fisher Aquarium’s checkout recalculates price, stock and delivery on the server, and how it verifies card payments with the webhook signature and a lookup at the gateway." />
   <meta property="og:url" content="https://karlapocasangre.dev/en/writeups/checkout-que-no-confia/" />
   <meta property="og:image" content="https://karlapocasangre.dev/img/og-karla.png?v=2" />
   <meta property="article:published_time" content="2026-12-01" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="A checkout that does not trust the client" />
-  <meta name="twitter:description" content="Price, stock and delivery are recalculated on the server; card payments are verified by signature and a second lookup at the gateway. The security decisions behind Fisher Aquarium’s checkout." />
+  <meta name="twitter:title" content="Server-side checkout validation: price, stock and payments" />
+  <meta name="twitter:description" content="How Fisher Aquarium’s checkout recalculates price, stock and delivery on the server, and how it verifies card payments with the webhook signature and a lookup at the gateway." />
   <meta name="twitter:image" content="https://karlapocasangre.dev/img/og-karla.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -51,28 +51,28 @@
     <nav class="top"><a href="https://karlapocasangre.dev/?lang=en">← back to the portfolio</a><a href="/writeups/checkout-que-no-confia/" hreflang="es">Leer en español</a></nav>
     <article>
       <p class="meta">December 2026 · 2 min read · from the project fisher-aquarium</p>
-      <h1>A checkout that does not trust the client</h1>
+      <h1>Server-side checkout validation: price, stock and payments</h1>
       <ul class="tags"><li>Pagos</li><li>Webhooks</li><li>OWASP</li><li>NestJS</li></ul>
-      <p class="lead">Price, stock and delivery are recalculated on the server; card payments are verified by signature and a second lookup at the gateway. The security decisions behind Fisher Aquarium’s checkout.</p>
-      <h2>The principle</h2>
-      <p>Anything that comes from the browser or the app can be modified: the price, the quantity, the delivery fee. At Fisher Aquarium the rule was simple: <b>the client proposes, the server decides</b>.</p>
-      <h2>Recalculate everything on the server</h2>
-      <p>On confirmation, the API recalculates price, stock and delivery from its own data. If something changed since the customer built the cart (a price went up, a product sold out), it does not silently charge a different amount: it answers <b>409</b> with a new quote for the customer to accept.</p>
+      <p class="lead">How Fisher Aquarium’s checkout recalculates price, stock and delivery on the server, and how it verifies card payments with the webhook signature and a lookup at the gateway.</p>
+      <h2>The risk</h2>
+      <p>Data sent by the browser or the app can be modified, including the price, the quantity and the delivery fee. That is why, at Fisher Aquarium, <b>no amount received from the client is used to charge</b>.</p>
+      <h2>Recalculation on the server</h2>
+      <p>On confirmation, the API recalculates price, stock and delivery from its own data. If any value changed since the cart was built (for example, a price went up or a product sold out), it returns <b>409</b> with a new quote that the customer must accept before paying.</p>
       <pre> POST /checkout
  ← 409 Conflict
    { &quot;reason&quot;: &quot;price_changed&quot;,
      &quot;quote&quot;: { &quot;total&quot;: 25.50 } }</pre>
-      <p class="note">Simplified example to explain the idea; not the API’s exact response.</p>
-      <h2>Card payments: the webhook is not enough</h2>
-      <p>The gateway (Wompi) reports the payment with a webhook. Each notice passes three checks before the order is marked as paid:</p>
-      <ul><li><b>Signature:</b> the webhook is verified to come from the gateway.</li><li><b>Second lookup:</b> the API asks the gateway about that transaction again.</li><li><b>Amount:</b> it is compared against the order total stored in the database.</li></ul>
+      <p class="note">Simplified example; not the API’s exact response.</p>
+      <h2>Card payment verification</h2>
+      <p>The gateway (Wompi) reports the payment with a webhook. The API runs three checks before marking the order as paid:</p>
+      <ul><li><b>Signature:</b> the webhook is verified to come from the gateway.</li><li><b>Second lookup:</b> the API checks the status of that transaction directly at the gateway.</li><li><b>Amount:</b> it is compared against the order total stored in the database.</li></ul>
       <p>Bank transfers and Nequi have no webhook: they go through a <b>review queue</b> where staff approve or reject each receipt.</p>
-      <h2>The gateway, outside the transaction</h2>
-      <p>The gateway call happens <b>outside</b> the database transaction. That way a slow third party never holds a connection. The cost: if the gateway fails, the order is voided and the stock returned.</p>
-      <h2>What cannot be sold</h2>
-      <p>Selling live animals online is illegal. Instead of hiding a button, pets <b>have no price or stock</b> in the database: the sale cannot be recorded even if someone tampers with the request.</p>
-      <h2>What I take away</h2>
-      <ul><li>Important business rules are defended in the data model, not only in the interface.</li><li>An external notice is a hint, not proof: verify it.</li><li>Answering 409 with a quote is more honest than charging a different amount without warning.</li></ul>
+      <h2>Gateway call outside the transaction</h2>
+      <p>The gateway call happens <b>outside</b> the database transaction, so a slow response does not hold connections. In exchange, failures must be compensated: if the gateway fails, the order is voided and the stock is returned.</p>
+      <h2>Products not sold online</h2>
+      <p>Selling live animals online is illegal. Pets <b>have no price or stock</b> in the database, so the sale cannot be recorded even if the request is tampered with.</p>
+      <h2>Conclusions</h2>
+      <ul><li>Critical business rules should also be enforced in the data model, in addition to the interface.</li><li>A webhook alone does not confirm a payment; its origin, status and amount must be verified.</li><li>Returning 409 with a quote avoids charging an amount different from the one the customer saw.</li></ul>
     </article>
     <a class="cta" href="https://karlapocasangre.dev/?lang=en&writeup=checkout-que-no-confia">Open in the interactive portfolio →</a>
   </main>

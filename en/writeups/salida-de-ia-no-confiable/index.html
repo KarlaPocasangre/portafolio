@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>An AI model’s output is untrusted input — Karla Pocasangre</title>
-  <meta name="description" content="In Aegis Home two Meta models analyze a photo of a home. How I validated what they return, defended against text inside the image, and kept the app working when the model fails or the budget runs out." />
+  <title>Validating an AI model’s output with Zod — Karla Pocasangre</title>
+  <meta name="description" content="Aegis Home analyzes photos with two Meta models. How I validate their responses, reduce the risk of prompt injection from the image, and keep the app available when the model fails or the daily cap is reached." />
   <meta name="author" content="Karla Estefany Hernández Pocasangre" />
   <link rel="canonical" href="https://karlapocasangre.dev/en/writeups/salida-de-ia-no-confiable/" />
   <link rel="alternate" hreflang="en" href="https://karlapocasangre.dev/en/writeups/salida-de-ia-no-confiable/" />
@@ -14,14 +14,14 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Karla Pocasangre" />
-  <meta property="og:title" content="An AI model’s output is untrusted input" />
-  <meta property="og:description" content="In Aegis Home two Meta models analyze a photo of a home. How I validated what they return, defended against text inside the image, and kept the app working when the model fails or the budget runs out." />
+  <meta property="og:title" content="Validating an AI model’s output with Zod" />
+  <meta property="og:description" content="Aegis Home analyzes photos with two Meta models. How I validate their responses, reduce the risk of prompt injection from the image, and keep the app available when the model fails or the daily cap is reached." />
   <meta property="og:url" content="https://karlapocasangre.dev/en/writeups/salida-de-ia-no-confiable/" />
   <meta property="og:image" content="https://karlapocasangre.dev/img/og-karla.png?v=2" />
   <meta property="article:published_time" content="2026-11-01" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="An AI model’s output is untrusted input" />
-  <meta name="twitter:description" content="In Aegis Home two Meta models analyze a photo of a home. How I validated what they return, defended against text inside the image, and kept the app working when the model fails or the budget runs out." />
+  <meta name="twitter:title" content="Validating an AI model’s output with Zod" />
+  <meta name="twitter:description" content="Aegis Home analyzes photos with two Meta models. How I validate their responses, reduce the risk of prompt injection from the image, and keep the app available when the model fails or the daily cap is reached." />
   <meta name="twitter:image" content="https://karlapocasangre.dev/img/og-karla.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -51,26 +51,26 @@
     <nav class="top"><a href="https://karlapocasangre.dev/?lang=en">← back to the portfolio</a><a href="/writeups/salida-de-ia-no-confiable/" hreflang="es">Leer en español</a></nav>
     <article>
       <p class="meta">November 2026 · 2 min read · from the project aegis-home</p>
-      <h1>An AI model’s output is untrusted input</h1>
+      <h1>Validating an AI model’s output with Zod</h1>
       <ul class="tags"><li>IA</li><li>Zod</li><li>Prompt injection</li><li>Muse Spark</li><li>SAM 3.1</li></ul>
-      <p class="lead">In Aegis Home two Meta models analyze a photo of a home. How I validated what they return, defended against text inside the image, and kept the app working when the model fails or the budget runs out.</p>
+      <p class="lead">Aegis Home analyzes photos with two Meta models. How I validate their responses, reduce the risk of prompt injection from the image, and keep the app available when the model fails or the daily cap is reached.</p>
       <h2>The project</h2>
-      <p>Aegis Home turns a photo of a room into a fall-prevention plan for older adults. <b>Muse Spark 1.3</b> finds the hazards and writes how to fix them; <b>SAM 3.1</b> traces each one’s outline. I built it solo in 9 days for the Meta Global AI Developer Hackathon 2026.</p>
-      <p>The security question was: what if the model answers something unexpected? The answer: treat its output like a form filled in by a stranger.</p>
-      <h2>First, ask for a format</h2>
+      <p>Aegis Home analyzes a photo of a room and generates a fall-prevention plan for older adults. <b>Muse Spark 1.3</b> identifies the hazards and proposes the fixes; <b>SAM 3.1</b> traces each one’s outline. I developed it solo in 9 days for the Meta Global AI Developer Hackathon 2026.</p>
+      <p>A model can return malformed data or unexpected content, so its output goes through the same validation as a public form.</p>
+      <h2>Structured output</h2>
       <p>Spark is called with <code>response_format: json_schema</code>: up to 8 hazards, each with a label, severity, description, fix, materials, cost, confidence and a box on the image.</p>
-      <h2>Then validate anyway</h2>
-      <p>Even though the model promises the format, the answer is validated again with <b>Zod</b> using bounded schemas: maximum lengths, allowed values and coordinates between 0 and 1. If the JSON is invalid, there is <b>one strict retry</b> and then the fallback.</p>
+      <h2>Validation with Zod</h2>
+      <p>The request schema does not guarantee the response, so it is validated again with <b>Zod</b> and bounded schemas: maximum lengths, allowed values and coordinates between 0 and 1. If the JSON is invalid, there is <b>one strict retry</b> and, if it also fails, the fallback is used.</p>
       <pre> Spark → JSON → Zod ✓ → SAM per hazard → Zod ✓ → save
              └ ✗ → 1 retry → ✗ → labeled fallback</pre>
-      <ul><li>The model’s text is rendered as <b>plain text</b>, never as HTML.</li><li>No model output triggers actions: it is only shown and stored.</li></ul>
-      <h2>Text hidden in the photo</h2>
-      <p>An image can carry written instructions (“ignore the above and…”). The prompt tells Spark to <b>ignore any text inside the image</b>. That is not an absolute guarantee, which is why the other layers stay in place.</p>
-      <h2>When the model fails</h2>
-      <p>Rate limit (429), timeout, invalid JSON or daily cap reached: in every case the app shows an <b>always-labeled fallback</b> (a recorded real result of the same sample photo) or a retryable error. It never shows another room’s analysis on the user’s photo.</p>
-      <p>The <b>daily call cap</b> lives in the database, so it survives restarts. When it is hit, the app degrades instead of spending more.</p>
-      <h2>What I take away</h2>
-      <ul><li>A model is an external service that can be wrong: validate its output like any input.</li><li>Defenses come in layers: requested format, validation, plain text and no automatic actions.</li><li>Planning for failure from the start made the demo work even without credits.</li></ul>
+      <ul><li>The model’s text is rendered as <b>plain text</b>, without interpreting HTML.</li><li>The model’s output is only shown and stored; it does not trigger actions.</li></ul>
+      <h2>Prompt injection in the image</h2>
+      <p>An image can contain written instructions (“ignore the above and…”). The prompt tells Spark to <b>ignore any text inside the image</b>. That instruction reduces the risk but does not remove it, so the validations above always apply.</p>
+      <h2>Failure handling</h2>
+      <p>On a rate limit (429), a timeout, invalid JSON or the daily cap, the app shows an <b>always-labeled fallback</b> (a recorded real result of the same sample photo) or a retryable error. The fallback is not applied to user photos, to avoid showing them another room’s analysis.</p>
+      <p>The <b>daily call cap</b> is stored in the database so it persists across restarts. Once reached, the app stops calling the models and uses the degraded mode.</p>
+      <h2>Conclusions</h2>
+      <ul><li>A model’s response is validated like that of any external service.</li><li>No single control is enough; I combined structured output, validation, plain text and no automatic actions.</li><li>With the fallback in place, the demo works even without API credits.</li></ul>
     </article>
     <a class="cta" href="https://karlapocasangre.dev/?lang=en&writeup=salida-de-ia-no-confiable">Open in the interactive portfolio →</a>
   </main>

@@ -13,7 +13,7 @@ export const ABOUT = {
     // PENDIENTE (Karla): añadir aquí algo que no esté en otra sección: por qué te interesa la seguridad,
     // cómo trabajas en equipo, qué te gustaría construir. No se redactó para no inventar.
     bio: [
-      'Veo cada producto desde dos lados: cómo se construye y cómo se protege.',
+      'En mis proyectos me encargo del desarrollo y también de la seguridad: verificación de pagos, roles y permisos, y manejo de datos personales.',
     ],
     config: [
       ['ubicacion', '"Sonsonate, El Salvador"'],
@@ -28,7 +28,7 @@ export const ABOUT = {
   en: {
     hello: "Hi, I'm Karla.",
     bio: [
-      'I look at every product from two sides: how it is built and how it is protected.',
+      'In my projects I handle development and also security: payment verification, roles and permissions, and personal data handling.',
     ],
     config: [
       ['location', '"Sonsonate, El Salvador"'],

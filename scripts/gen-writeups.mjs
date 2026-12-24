@@ -17,13 +17,13 @@ const T = {
   es: {
     months: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
     back: '← volver al portafolio', open: 'Abrir en el portafolio interactivo', from: 'del proyecto', min: 'min de lectura',
-    feed: 'Writeups de Karla Pocasangre', feedDesc: 'Lo que aprendí construyendo mis proyectos: seguridad, backend e IA.',
+    feed: 'Writeups de Karla Pocasangre', feedDesc: 'Notas técnicas de mis proyectos sobre seguridad, backend e IA.',
     base: '', other: 'en', otherLabel: 'Read in English',
   },
   en: {
     months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
     back: '← back to the portfolio', open: 'Open in the interactive portfolio', from: 'from the project', min: 'min read',
-    feed: 'Karla Pocasangre’s writeups', feedDesc: 'What I learned building my projects: security, backend and AI.',
+    feed: 'Karla Pocasangre’s writeups', feedDesc: 'Technical notes from my projects on security, backend and AI.',
     base: '/en', other: 'es', otherLabel: 'Leer en español',
   },
 };

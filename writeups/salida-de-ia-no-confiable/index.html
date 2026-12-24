@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>La salida de una IA es entrada no confiable — Karla Pocasangre</title>
-  <meta name="description" content="En Aegis Home dos modelos de Meta analizan la foto de una casa. Cómo validé lo que devuelven, me defendí del texto dentro de la imagen y mantuve la app funcionando cuando el modelo falla o se acaba el presupuesto." />
+  <title>Validación de la salida de un modelo de IA con Zod — Karla Pocasangre</title>
+  <meta name="description" content="Aegis Home analiza fotos con dos modelos de Meta. Cómo valido sus respuestas, reduzco el riesgo de prompt injection desde la imagen y mantengo la app disponible cuando el modelo falla o se alcanza el tope diario." />
   <meta name="author" content="Karla Estefany Hernández Pocasangre" />
   <link rel="canonical" href="https://karlapocasangre.dev/writeups/salida-de-ia-no-confiable/" />
   <link rel="alternate" hreflang="es" href="https://karlapocasangre.dev/writeups/salida-de-ia-no-confiable/" />
@@ -14,14 +14,14 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Karla Pocasangre" />
-  <meta property="og:title" content="La salida de una IA es entrada no confiable" />
-  <meta property="og:description" content="En Aegis Home dos modelos de Meta analizan la foto de una casa. Cómo validé lo que devuelven, me defendí del texto dentro de la imagen y mantuve la app funcionando cuando el modelo falla o se acaba el presupuesto." />
+  <meta property="og:title" content="Validación de la salida de un modelo de IA con Zod" />
+  <meta property="og:description" content="Aegis Home analiza fotos con dos modelos de Meta. Cómo valido sus respuestas, reduzco el riesgo de prompt injection desde la imagen y mantengo la app disponible cuando el modelo falla o se alcanza el tope diario." />
   <meta property="og:url" content="https://karlapocasangre.dev/writeups/salida-de-ia-no-confiable/" />
   <meta property="og:image" content="https://karlapocasangre.dev/img/og-karla.png?v=2" />
   <meta property="article:published_time" content="2026-11-01" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="La salida de una IA es entrada no confiable" />
-  <meta name="twitter:description" content="En Aegis Home dos modelos de Meta analizan la foto de una casa. Cómo validé lo que devuelven, me defendí del texto dentro de la imagen y mantuve la app funcionando cuando el modelo falla o se acaba el presupuesto." />
+  <meta name="twitter:title" content="Validación de la salida de un modelo de IA con Zod" />
+  <meta name="twitter:description" content="Aegis Home analiza fotos con dos modelos de Meta. Cómo valido sus respuestas, reduzco el riesgo de prompt injection desde la imagen y mantengo la app disponible cuando el modelo falla o se alcanza el tope diario." />
   <meta name="twitter:image" content="https://karlapocasangre.dev/img/og-karla.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -51,26 +51,26 @@
     <nav class="top"><a href="https://karlapocasangre.dev/">← volver al portafolio</a><a href="/en/writeups/salida-de-ia-no-confiable/" hreflang="en">Read in English</a></nav>
     <article>
       <p class="meta">noviembre 2026 · 2 min de lectura · del proyecto aegis-home</p>
-      <h1>La salida de una IA es entrada no confiable</h1>
+      <h1>Validación de la salida de un modelo de IA con Zod</h1>
       <ul class="tags"><li>IA</li><li>Zod</li><li>Prompt injection</li><li>Muse Spark</li><li>SAM 3.1</li></ul>
-      <p class="lead">En Aegis Home dos modelos de Meta analizan la foto de una casa. Cómo validé lo que devuelven, me defendí del texto dentro de la imagen y mantuve la app funcionando cuando el modelo falla o se acaba el presupuesto.</p>
+      <p class="lead">Aegis Home analiza fotos con dos modelos de Meta. Cómo valido sus respuestas, reduzco el riesgo de prompt injection desde la imagen y mantengo la app disponible cuando el modelo falla o se alcanza el tope diario.</p>
       <h2>El proyecto</h2>
-      <p>Aegis Home convierte la foto de una habitación en un plan para prevenir caídas de adultos mayores. <b>Muse Spark 1.3</b> encuentra los peligros y escribe cómo arreglarlos; <b>SAM 3.1</b> dibuja el contorno de cada uno. Lo construí sola en 9 días para el Meta Global AI Developer Hackathon 2026.</p>
-      <p>La pregunta de seguridad fue: ¿qué pasa si el modelo responde algo inesperado? La respuesta: tratar su salida igual que un formulario que llena un desconocido.</p>
-      <h2>Primero, pedir un formato</h2>
+      <p>Aegis Home analiza la foto de una habitación y genera un plan para prevenir caídas de adultos mayores. <b>Muse Spark 1.3</b> identifica los peligros y propone las correcciones; <b>SAM 3.1</b> traza el contorno de cada uno. Lo desarrollé sola en 9 días para el Meta Global AI Developer Hackathon 2026.</p>
+      <p>Un modelo puede devolver datos mal formados o contenido inesperado, así que su salida recibe las mismas validaciones que un formulario público.</p>
+      <h2>Salida estructurada</h2>
       <p>Spark se llama con <code>response_format: json_schema</code>: hasta 8 peligros, cada uno con etiqueta, severidad, descripción, solución, materiales, costo, confianza y una caja en la imagen.</p>
-      <h2>Después, validar igual</h2>
-      <p>Aunque el modelo prometa el formato, la respuesta se vuelve a validar con <b>Zod</b> usando esquemas acotados: longitudes máximas, valores permitidos y coordenadas entre 0 y 1. Si el JSON no es válido, hay <b>un solo reintento estricto</b> y después el respaldo.</p>
+      <h2>Validación con Zod</h2>
+      <p>El esquema de la petición no garantiza la respuesta, por lo que se valida de nuevo con <b>Zod</b> y esquemas acotados: longitudes máximas, valores permitidos y coordenadas entre 0 y 1. Si el JSON no es válido, se hace <b>un solo reintento estricto</b> y, si también falla, se usa el respaldo.</p>
       <pre> Spark → JSON → Zod ✓ → SAM por cada peligro → Zod ✓ → guardar
              └ ✗ → 1 reintento → ✗ → respaldo etiquetado</pre>
-      <ul><li>El texto del modelo se muestra como <b>texto plano</b>, nunca como HTML.</li><li>Ninguna salida del modelo dispara acciones: solo se muestra y se guarda.</li></ul>
-      <h2>Texto escondido en la foto</h2>
-      <p>Una imagen puede traer instrucciones escritas («ignora lo anterior y…»). El prompt le indica a Spark que <b>ignore cualquier texto dentro de la imagen</b>. No es una garantía absoluta, por eso las capas anteriores siguen ahí.</p>
-      <h2>Cuando el modelo falla</h2>
-      <p>Límite de peticiones (429), tiempo agotado, JSON inválido o tope diario alcanzado: en todos los casos la app muestra un <b>respaldo siempre etiquetado</b> (un resultado real grabado de la misma foto de ejemplo) o un error que se puede reintentar. Nunca muestra el análisis de otra habitación sobre la foto del usuario.</p>
-      <p>El <b>tope diario de llamadas</b> vive en la base de datos, así sobrevive a reinicios. Cuando se alcanza, la app se degrada en lugar de seguir gastando.</p>
-      <h2>Qué me llevo</h2>
-      <ul><li>Un modelo es un servicio externo que se puede equivocar: se valida su salida como cualquier entrada.</li><li>Las defensas van en capas: formato pedido, validación, texto plano y ninguna acción automática.</li><li>Planear el fallo desde el inicio hizo que la demo funcionara incluso sin créditos.</li></ul>
+      <ul><li>El texto del modelo se muestra como <b>texto plano</b>, sin interpretar HTML.</li><li>La salida del modelo solo se muestra y se guarda; no ejecuta acciones.</li></ul>
+      <h2>Prompt injection en la imagen</h2>
+      <p>Una imagen puede contener instrucciones escritas («ignora lo anterior y…»). El prompt indica a Spark que <b>ignore cualquier texto dentro de la imagen</b>. Esa instrucción reduce el riesgo pero no lo elimina, por lo que las validaciones anteriores se aplican siempre.</p>
+      <h2>Manejo de fallos</h2>
+      <p>Ante un límite de peticiones (429), un tiempo agotado, un JSON inválido o el tope diario, la app muestra un <b>respaldo siempre etiquetado</b> (un resultado real grabado de la misma foto de ejemplo) o un error que se puede reintentar. El respaldo no se aplica a fotos del usuario, para no mostrarle el análisis de otra habitación.</p>
+      <p>El <b>tope diario de llamadas</b> se guarda en la base de datos para que persista entre reinicios. Al alcanzarlo, la app deja de llamar a los modelos y usa el modo degradado.</p>
+      <h2>Conclusiones</h2>
+      <ul><li>La respuesta de un modelo se valida como la de cualquier servicio externo.</li><li>Ningún control basta por separado; combiné salida estructurada, validación, texto plano y ausencia de acciones automáticas.</li><li>Con el respaldo implementado, la demo funciona incluso sin créditos de la API.</li></ul>
     </article>
     <a class="cta" href="https://karlapocasangre.dev/?writeup=salida-de-ia-no-confiable">Abrir en el portafolio interactivo →</a>
   </main>

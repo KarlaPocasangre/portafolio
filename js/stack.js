@@ -9,7 +9,7 @@ let view = []; // resultados visibles [{ s, pos }]
 
 const L = {
   es: {
-    title: 'Stack', intro: 'Lo que uso para construir, desplegar y proteger.',
+    title: 'Stack', intro: 'Tecnologías que uso en desarrollo, despliegue y seguridad.',
     group: 'Filtrar el stack por área', search: 'Buscar tecnología', ph: 'escribe para filtrar: docker, react…', clear: 'Limpiar búsqueda',
     list: 'Tecnologías', area: 'área', level: 'nivel', since: 'desde', years: (n) => (n < 1 ? 'menos de un año' : `${n} año${n === 1 ? '' : 's'}`),
     proj: 'proyectos', projN: (n) => (n ? `usado en ${n} proyecto${n === 1 ? '' : 's'}` : 'aún sin proyectos publicados'),
@@ -17,7 +17,7 @@ const L = {
     keys: 'moverse', esc: 'limpiar', tap: 'toca una tecnología para ver su ficha',
   },
   en: {
-    title: 'Stack', intro: 'What I use to build, ship and secure.',
+    title: 'Stack', intro: 'Technologies I use for development, deployment and security.',
     group: 'Filter the stack by area', search: 'Search technology', ph: 'type to filter: docker, react…', clear: 'Clear search',
     list: 'Technologies', area: 'area', level: 'level', since: 'since', years: (n) => (n < 1 ? 'under a year' : `${n} year${n === 1 ? '' : 's'}`),
     proj: 'projects', projN: (n) => (n ? `used in ${n} project${n === 1 ? '' : 's'}` : 'no published projects yet'),

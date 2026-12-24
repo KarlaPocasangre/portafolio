@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Un checkout que no confía en el cliente — Karla Pocasangre</title>
-  <meta name="description" content="Precio, stock y envío se recalculan en el servidor; el pago con tarjeta se verifica por firma y con una segunda consulta a la pasarela. Las decisiones de seguridad del checkout de Fisher Aquarium." />
+  <title>Validación del checkout en el servidor: precio, stock y pagos — Karla Pocasangre</title>
+  <meta name="description" content="Cómo el checkout de Fisher Aquarium recalcula precio, stock y envío en el servidor, y cómo verifica los pagos con tarjeta mediante la firma del webhook y una consulta a la pasarela." />
   <meta name="author" content="Karla Estefany Hernández Pocasangre" />
   <link rel="canonical" href="https://karlapocasangre.dev/writeups/checkout-que-no-confia/" />
   <link rel="alternate" hreflang="es" href="https://karlapocasangre.dev/writeups/checkout-que-no-confia/" />
@@ -14,14 +14,14 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Karla Pocasangre" />
-  <meta property="og:title" content="Un checkout que no confía en el cliente" />
-  <meta property="og:description" content="Precio, stock y envío se recalculan en el servidor; el pago con tarjeta se verifica por firma y con una segunda consulta a la pasarela. Las decisiones de seguridad del checkout de Fisher Aquarium." />
+  <meta property="og:title" content="Validación del checkout en el servidor: precio, stock y pagos" />
+  <meta property="og:description" content="Cómo el checkout de Fisher Aquarium recalcula precio, stock y envío en el servidor, y cómo verifica los pagos con tarjeta mediante la firma del webhook y una consulta a la pasarela." />
   <meta property="og:url" content="https://karlapocasangre.dev/writeups/checkout-que-no-confia/" />
   <meta property="og:image" content="https://karlapocasangre.dev/img/og-karla.png?v=2" />
   <meta property="article:published_time" content="2026-12-01" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Un checkout que no confía en el cliente" />
-  <meta name="twitter:description" content="Precio, stock y envío se recalculan en el servidor; el pago con tarjeta se verifica por firma y con una segunda consulta a la pasarela. Las decisiones de seguridad del checkout de Fisher Aquarium." />
+  <meta name="twitter:title" content="Validación del checkout en el servidor: precio, stock y pagos" />
+  <meta name="twitter:description" content="Cómo el checkout de Fisher Aquarium recalcula precio, stock y envío en el servidor, y cómo verifica los pagos con tarjeta mediante la firma del webhook y una consulta a la pasarela." />
   <meta name="twitter:image" content="https://karlapocasangre.dev/img/og-karla.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -51,28 +51,28 @@
     <nav class="top"><a href="https://karlapocasangre.dev/">← volver al portafolio</a><a href="/en/writeups/checkout-que-no-confia/" hreflang="en">Read in English</a></nav>
     <article>
       <p class="meta">diciembre 2026 · 2 min de lectura · del proyecto fisher-aquarium</p>
-      <h1>Un checkout que no confía en el cliente</h1>
+      <h1>Validación del checkout en el servidor: precio, stock y pagos</h1>
       <ul class="tags"><li>Pagos</li><li>Webhooks</li><li>OWASP</li><li>NestJS</li></ul>
-      <p class="lead">Precio, stock y envío se recalculan en el servidor; el pago con tarjeta se verifica por firma y con una segunda consulta a la pasarela. Las decisiones de seguridad del checkout de Fisher Aquarium.</p>
-      <h2>El principio</h2>
-      <p>Todo lo que viene del navegador o de la app se puede modificar: el precio, la cantidad, el costo de envío. En Fisher Aquarium la regla fue simple: <b>el cliente propone, el servidor decide</b>.</p>
-      <h2>Recalcular todo en el servidor</h2>
-      <p>Al confirmar, la API vuelve a calcular precio, stock y envío con sus propios datos. Si algo cambió desde que el cliente armó el carrito (subió un precio, se agotó un producto), no cobra un monto distinto en silencio: responde <b>409</b> con una nueva cotización para que el cliente la acepte.</p>
+      <p class="lead">Cómo el checkout de Fisher Aquarium recalcula precio, stock y envío en el servidor, y cómo verifica los pagos con tarjeta mediante la firma del webhook y una consulta a la pasarela.</p>
+      <h2>El riesgo</h2>
+      <p>Los datos que envían el navegador o la app se pueden modificar, incluidos el precio, la cantidad y el costo de envío. Por eso, en Fisher Aquarium <b>ningún monto recibido del cliente se usa para cobrar</b>.</p>
+      <h2>Recálculo en el servidor</h2>
+      <p>Al confirmar, la API vuelve a calcular precio, stock y envío con sus propios datos. Si algún valor cambió desde que se armó el carrito (por ejemplo, subió un precio o se agotó un producto), responde <b>409</b> con una nueva cotización que el cliente debe aceptar antes de pagar.</p>
       <pre> POST /checkout
  ← 409 Conflict
    { &quot;motivo&quot;: &quot;precio_cambiado&quot;,
      &quot;cotizacion&quot;: { &quot;total&quot;: 25.50 } }</pre>
-      <p class="note">Ejemplo simplificado para explicar la idea; no es la respuesta exacta de la API.</p>
-      <h2>Pagos con tarjeta: no basta con el webhook</h2>
-      <p>La pasarela (Wompi) avisa del pago con un webhook. Cada aviso pasa tres controles antes de marcar el pedido como pagado:</p>
-      <ul><li><b>Firma:</b> se verifica que el webhook venga de la pasarela.</li><li><b>Segunda consulta:</b> la API vuelve a preguntar a la pasarela por esa transacción.</li><li><b>Monto:</b> se compara con el total del pedido guardado en la base de datos.</li></ul>
+      <p class="note">Ejemplo simplificado; no es la respuesta exacta de la API.</p>
+      <h2>Verificación de pagos con tarjeta</h2>
+      <p>La pasarela (Wompi) notifica el pago con un webhook. La API hace tres comprobaciones antes de marcar el pedido como pagado:</p>
+      <ul><li><b>Firma:</b> se verifica que el webhook venga de la pasarela.</li><li><b>Segunda consulta:</b> la API consulta el estado de esa transacción directamente en la pasarela.</li><li><b>Monto:</b> se compara con el total del pedido guardado en la base de datos.</li></ul>
       <p>Las transferencias y Nequi no tienen webhook: pasan por una <b>cola de revisión</b> donde el personal aprueba o rechaza cada comprobante.</p>
-      <h2>La pasarela, fuera de la transacción</h2>
-      <p>La llamada a la pasarela se hace <b>fuera</b> de la transacción de la base de datos. Así un tercero lento nunca retiene una conexión. El costo: si la pasarela falla, el pedido se anula y el stock se devuelve.</p>
-      <h2>Lo que no se puede vender</h2>
-      <p>Vender animales vivos en línea es ilegal. En lugar de esconder un botón, las mascotas <b>no tienen precio ni stock</b> en la base de datos: la venta no se puede registrar aunque alguien manipule la petición.</p>
-      <h2>Qué me llevo</h2>
-      <ul><li>Las reglas de negocio importantes se defienden en el modelo de datos, no solo en la interfaz.</li><li>Un aviso externo es una pista, no una prueba: se verifica.</li><li>Responder 409 con una cotización es más honesto que cobrar otro monto sin avisar.</li></ul>
+      <h2>Llamada a la pasarela fuera de la transacción</h2>
+      <p>La llamada a la pasarela se hace <b>fuera</b> de la transacción de la base de datos, para que una respuesta lenta no retenga conexiones. A cambio, hay que compensar los fallos: si la pasarela no responde bien, el pedido se anula y el stock se devuelve.</p>
+      <h2>Productos sin venta en línea</h2>
+      <p>La venta de animales vivos en línea es ilegal. Las mascotas <b>no tienen precio ni stock</b> en la base de datos, de modo que la venta no se puede registrar aunque se manipule la petición.</p>
+      <h2>Conclusiones</h2>
+      <ul><li>Las reglas de negocio críticas conviene aplicarlas también en el modelo de datos, además de la interfaz.</li><li>Un webhook por sí solo no confirma un pago; hay que verificar su origen, el estado y el monto.</li><li>Responder 409 con una cotización evita cobrar un monto distinto al que vio el cliente.</li></ul>
     </article>
     <a class="cta" href="https://karlapocasangre.dev/?writeup=checkout-que-no-confia">Abrir en el portafolio interactivo →</a>
   </main>

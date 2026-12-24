@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Photos that are never stored: privacy by design — Karla Pocasangre</title>
-  <meta name="description" content="Aegis Home receives photos from inside older adults’ homes. The safest way to protect them was not to keep them: how in-memory processing works and which other layers come with it." />
+  <title>In-memory photo analysis, without storage — Karla Pocasangre</title>
+  <meta name="description" content="Aegis Home receives photos of the inside of older adults’ homes. How they are processed in memory, what is validated before sending them to the model and which data is stored." />
   <meta name="author" content="Karla Estefany Hernández Pocasangre" />
   <link rel="canonical" href="https://karlapocasangre.dev/en/writeups/fotos-que-nunca-se-guardan/" />
   <link rel="alternate" hreflang="en" href="https://karlapocasangre.dev/en/writeups/fotos-que-nunca-se-guardan/" />
@@ -14,14 +14,14 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Karla Pocasangre" />
-  <meta property="og:title" content="Photos that are never stored: privacy by design" />
-  <meta property="og:description" content="Aegis Home receives photos from inside older adults’ homes. The safest way to protect them was not to keep them: how in-memory processing works and which other layers come with it." />
+  <meta property="og:title" content="In-memory photo analysis, without storage" />
+  <meta property="og:description" content="Aegis Home receives photos of the inside of older adults’ homes. How they are processed in memory, what is validated before sending them to the model and which data is stored." />
   <meta property="og:url" content="https://karlapocasangre.dev/en/writeups/fotos-que-nunca-se-guardan/" />
   <meta property="og:image" content="https://karlapocasangre.dev/img/og-karla.png?v=2" />
   <meta property="article:published_time" content="2026-11-01" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Photos that are never stored: privacy by design" />
-  <meta name="twitter:description" content="Aegis Home receives photos from inside older adults’ homes. The safest way to protect them was not to keep them: how in-memory processing works and which other layers come with it." />
+  <meta name="twitter:title" content="In-memory photo analysis, without storage" />
+  <meta name="twitter:description" content="Aegis Home receives photos of the inside of older adults’ homes. How they are processed in memory, what is validated before sending them to the model and which data is stored." />
   <meta name="twitter:image" content="https://karlapocasangre.dev/img/og-karla.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -51,23 +51,23 @@
     <nav class="top"><a href="https://karlapocasangre.dev/?lang=en">← back to the portfolio</a><a href="/writeups/fotos-que-nunca-se-guardan/" hreflang="es">Leer en español</a></nav>
     <article>
       <p class="meta">November 2026 · 1 min read · from the project aegis-home</p>
-      <h1>Photos that are never stored: privacy by design</h1>
+      <h1>In-memory photo analysis, without storage</h1>
       <ul class="tags"><li>Privacidad</li><li>EXIF</li><li>sharp</li><li>Express</li></ul>
-      <p class="lead">Aegis Home receives photos from inside older adults’ homes. The safest way to protect them was not to keep them: how in-memory processing works and which other layers come with it.</p>
+      <p class="lead">Aegis Home receives photos of the inside of older adults’ homes. How they are processed in memory, what is validated before sending them to the model and which data is stored.</p>
       <h2>The risk</h2>
-      <p>A photo of an older person’s bedroom says a lot: what the home is like, what is in it and, if it carries GPS, where they live. For Aegis Home I decided the best protection was <b>not having those photos</b>.</p>
-      <h2>Memory only</h2>
-      <p>The image lives in the server’s RAM for the length of the analysis and is then discarded. Only the <b>hazard text</b> and its <b>normalized regions</b> (0–1) reach the database. There is no object storage to secure and nothing sensitive to leak.</p>
-      <h2>Before it reaches the model</h2>
+      <p>A photo of a bedroom reveals what the home is like, which objects are in it and, if it includes GPS, where it is. To reduce that risk, Aegis Home <b>does not store the photos</b>.</p>
+      <h2>In-memory processing</h2>
+      <p>The image stays in the server’s RAM during the analysis and is then discarded. The database only stores the <b>hazard text</b> and its <b>normalized regions</b> (0–1). The system uses no object storage.</p>
+      <h2>File validation</h2>
       <ul><li>A MIME allow-list and a check of the file’s <b>magic bytes</b>.</li><li>A <b>5 MB</b> limit and a pixel limit against decompression bombs.</li><li>It is re-encoded with <b>sharp</b>, which strips <b>EXIF and GPS</b>, and resized to 1024 px.</li></ul>
-      <p>Both models get the same 1024 px image, so their coordinates line up.</p>
-      <h2>No accounts</h2>
-      <p>There is no sign-up: each household gets a <b>token</b> (a random UUID) sent in a header. Every query is scoped by household, and anything belonging to another household returns <b>404</b>. Family contacts are stored <b>only on the device</b>.</p>
-      <ul><li>Households expire after 30 days and can be deleted with one button.</li><li>Logs never contain request bodies, images, tokens or hazard text.</li><li>The frontend uses a strict CSP, <code>no-referrer</code> and <code>noindex</code>.</li></ul>
-      <h2>Honest limits</h2>
-      <p>Photos do travel to Meta’s Model API for analysis (in Standard mode, which is not used for training). I wrote that down in the README: privacy by design also means stating what you do not control.</p>
-      <h2>What I take away</h2>
-      <ul><li>Data you do not keep cannot leak.</li><li>Validate the real file (bytes, size, pixels), not just its extension.</li><li>Less friction and more privacy can go together: no accounts was better for families.</li></ul>
+      <p>Both models receive the same 1024 px image so that their coordinates match.</p>
+      <h2>Token-based access</h2>
+      <p>The app requires no sign-up. Each household has a <b>token</b> (a random UUID) sent in a header. Every query is filtered by household, and a resource from another household returns <b>404</b>. Family contacts are stored <b>only on the device</b>.</p>
+      <ul><li>Households expire after 30 days and can be deleted with one button.</li><li>Logs do not include request bodies, images, tokens or hazard text.</li><li>The frontend uses a strict CSP, <code>no-referrer</code> and <code>noindex</code>.</li></ul>
+      <h2>Limitations</h2>
+      <p>Photos are sent to Meta’s Model API for analysis, in Standard mode, which is not used for training. That processing is outside the app’s control and is documented in the README.</p>
+      <h2>Conclusions</h2>
+      <ul><li>Not storing the images removes the risk of leaking them from the database or a bucket.</li><li>The file extension is not enough; bytes, size and pixels must be validated.</li><li>Token-based access avoids sign-up and reduces the personal data the app stores.</li></ul>
     </article>
     <a class="cta" href="https://karlapocasangre.dev/?lang=en&writeup=fotos-que-nunca-se-guardan">Open in the interactive portfolio →</a>
   </main>

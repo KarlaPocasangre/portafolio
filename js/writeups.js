@@ -5,14 +5,14 @@ let state = { dir: 'todos', sel: POSTS[0].slug };
 
 const L = {
   es: {
-    title: 'Writeups', intro: 'Lo que aprendí construyendo mis proyectos, por escrito: seguridad, backend e IA, con los problemas reales y cómo los resolví.',
+    title: 'Writeups', intro: 'Notas técnicas de mis proyectos sobre seguridad, backend e IA: el problema, la causa y la solución que apliqué.',
     dirs: 'Carpetas', files: 'Writeups', preview: 'Vista previa', toc: 'contenido', read: 'leer writeup', min: 'min de lectura',
     level: { easy: 'fácil', medium: 'media', hard: 'difícil' }, hint: '↑↓ / j k mover · ← → / h l cambiar de columna · enter abrir',
     empty: 'carpeta vacía', from: 'del proyecto', close: 'Cerrar writeup', back: 'q volver', copy: 'copiar enlace', copied: 'Enlace del writeup copiado.', pager: 'q / esc salir · ↑↓ / j k desplazar · espacio página',
     months: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
   },
   en: {
-    title: 'Writeups', intro: 'What I learned building my projects, written down: security, backend and AI, with the real problems and how I solved them.',
+    title: 'Writeups', intro: 'Technical notes from my projects on security, backend and AI: the problem, the cause and the fix I applied.',
     dirs: 'Folders', files: 'Writeups', preview: 'Preview', toc: 'contents', read: 'read writeup', min: 'min read',
     level: { easy: 'easy', medium: 'medium', hard: 'hard' }, hint: '↑↓ / j k move · ← → / h l switch column · enter open',
     empty: 'empty folder', from: 'from the project', close: 'Close writeup', back: 'q back', copy: 'copy link', copied: 'Writeup link copied.', pager: 'q / esc quit · ↑↓ / j k scroll · space page',

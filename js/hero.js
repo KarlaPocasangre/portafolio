@@ -40,7 +40,7 @@ const T = {
   es: {
     motion: 'animaciones',
     motionTip: ['Animaciones activadas: clic para pausarlas (Tux, cursor, transiciones). Útil si te marean o el equipo va lento.', 'Animaciones pausadas: clic para activarlas de nuevo.'], commands: 'comandos', rolePrefix: 'rol --actual',
-    hello: 'Construyo aplicaciones web de punta a punta (React, Node.js y PostgreSQL) y las diseño pensando en la seguridad desde el inicio.',
+    hello: 'Desarrollo aplicaciones web con React, Node.js y PostgreSQL, con la validación, los permisos y las sesiones resueltos en el servidor.',
     ph: 'Escribe un comando (prueba «proyectos»)…',
     dragHint: 'arrastra · clic', shortcuts: 'atajos', close: 'cerrar', thisHelp: 'esta ayuda',
     role: 'Full-stack · seguridad de aplicaciones',
@@ -52,7 +52,7 @@ const T = {
   en: {
     motion: 'animations',
     motionTip: ['Animations on: click to pause them (Tux, cursor, transitions). Handy if motion bothers you or your device is slow.', 'Animations paused: click to turn them back on.'], commands: 'commands', rolePrefix: 'role --current',
-    hello: 'I build web applications end to end (React, Node.js and PostgreSQL) and design them with security in mind from day one.',
+    hello: 'I develop web applications with React, Node.js and PostgreSQL, handling validation, permissions and sessions on the server.',
     ph: 'Type a command (try “projects”)…',
     dragHint: 'drag · click', shortcuts: 'shortcuts', close: 'close', thisHelp: 'this help',
     role: 'Full-stack · application security',
