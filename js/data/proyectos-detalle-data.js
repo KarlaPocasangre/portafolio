@@ -1,7 +1,7 @@
 // Detalle real de cada proyecto (fuentes: README públicos de GitHub, caso de estudio de Fisher y contenido-real.md, dic 2026).
 // Cada entrada es una función del idioma: L('texto en español', 'English text') devuelve el que toca.
-// Capturas: imágenes reales, de los repositorios públicos (raw.githubusercontent.com) o de img/proyectos/<slug>/; IncuBase y la matriz no tienen
-// capturas publicadas, así que se muestran salidas de terminal hechas con datos reales del README.
+// Capturas: imágenes reales, de los repositorios públicos (raw.githubusercontent.com) o de img/proyectos/<slug>/; la matriz
+// no tiene capturas publicadas, así que se muestra con los datos reales de su documento.
 
 const RAW = (repo, path) => `https://raw.githubusercontent.com/KarlaPocasangre/${repo}/main/${path}`;
 const img = (src, url, alt) => ({ kind: 'img', src, url, alt });
@@ -147,24 +147,17 @@ export const DETAILS = {
       [['6 × 8', 'sectores por corral'], ['3', 'niveles de alerta de temperatura'], ['06:00', 'revisión diaria automática'], ['2', 'roles con permisos distintos']],
       [['6 × 8', 'sectors per pen'], ['3', 'temperature alert levels'], ['06:00', 'automatic daily check'], ['2', 'roles with different permissions']]),
     screens: [
-      { t: L(['Alertas de temperatura', 'umbrales reales del sistema'], ['Temperature alerts', 'the system’s real thresholds']), ...term([
-        L(' promedio (°C)        nivel', ' average (°C)         level'),
-        ' ≥ 35  o  ≤ 24       critica  ■',
-        ' ≥ 33  o  ≤ 26       alta     ■',
-        ' ≥ 32  o  ≤ 27       media    ■',
-        L(' ── fuera de rango → alerta pendiente', ' ── out of range → pending alert')]) },
-      { t: L(['Registrar un nido', 'POST /api/nidos'], ['Register a nest', 'POST /api/nidos']), ...term([
-        ' $ curl -b cookies.txt -X POST /api/nidos',
-        '   { "idCorral": 1, "fila": "A", "columna": 1,',
-        '     "cantidadHuevos": 95, "profundidadNido": 45 }',
-        ' ✓ NID-0027 · En incubación']) },
-      { t: L(['Tarea diaria', 'node-cron a las 06:00'], ['Daily job', 'node-cron at 06:00']), ...term([
-        ' 06:00 nidosProximos.job',
-        L(' ✓ 3 nidos llegan a 40 días', ' ✓ 3 nests reach 40 days'),
-        L(' → estado: Próximo a eclosión', ' → status: Close to hatching'),
-        L(' → 3 alertas creadas', ' → 3 alerts created')]) },
+      { t: L(['Dashboard del administrador', 'nidos por estado y alertas por nivel'], ['Admin dashboard', 'nests by status and alerts by level']), ...img('/img/proyectos/incubase/dashboard.webp', L('incubase · dashboard', 'incubase · dashboard'), L('Dashboard con indicadores, nidos por estado y alertas por nivel', 'Dashboard with indicators, nests by status and alerts by level')) },
+      { t: L(['Vista de corral', 'cuadrícula de 6 × 8 con la fase de cada nido'], ['Pen view', 'a 6 × 8 grid with each nest’s stage']), ...img('/img/proyectos/incubase/corral.webp', L('incubase · corrales', 'incubase · pens'), L('Cuadrícula de un corral con nidos en distintas fases', 'Pen grid with nests at different stages')) },
+      { t: L(['Registro de un nido', 'datos del nido y posición en el corral'], ['Nest registration', 'nest data and position in the pen']), ...img('/img/proyectos/incubase/registro-nido.webp', L('incubase · registro de nidos', 'incubase · nest registration'), L('Formulario de registro con selección de posición', 'Registration form with position picker')) },
+      { t: L(['Detalle de un nido', 'huevos, días de incubación y temperatura'], ['Nest details', 'eggs, days of incubation and temperature']), ...img('/img/proyectos/incubase/nido.webp', L('incubase · corrales · nido', 'incubase · pens · nest'), L('Detalle de un nido con huevos, días de incubación y temperatura', 'Nest details with eggs, days of incubation and temperature')) },
+      { t: L(['Historial de temperatura', 'promedio por corral y aviso fuera de rango'], ['Temperature history', 'average per pen and out-of-range flag']), ...img('/img/proyectos/incubase/temperatura.webp', L('incubase · temperatura', 'incubase · temperature'), L('Historial de mediciones por corral', 'Measurement history by pen')) },
+      { t: L(['Centro de alertas', 'filtros por estado, nivel y tipo'], ['Alert center', 'filters by status, level and type']), ...img('/img/proyectos/incubase/alertas.webp', L('incubase · alertas', 'incubase · alerts'), L('Centro de alertas con filtros y alertas pendientes', 'Alert center with filters and pending alerts')) },
+      { t: L(['Registro de nacimientos', 'neonatos vivos y muertos, liberación y marea'], ['Hatching record', 'live and dead hatchlings, release and tide']), ...img('/img/proyectos/incubase/nacimientos.webp', L('incubase · nacimientos', 'incubase · hatchings'), L('Formulario de nacimientos con totales calculados', 'Hatching form with calculated totals')) },
+      { t: L(['Reportes', 'vista previa y exportación a PDF o Excel'], ['Reports', 'preview and export to PDF or Excel']), ...img('/img/proyectos/incubase/reportes.webp', L('incubase · reportes', 'incubase · reports'), L('Centro de reportes con filtros y opciones de exportación', 'Report center with filters and export options')) },
+      { t: L(['En el teléfono', 'la vista de corral en pantalla pequeña'], ['On a phone', 'the pen view on a small screen']), ...phoneImg('/img/proyectos/incubase/corral-movil.webp', L('Vista de corral en un teléfono', 'Pen view on a phone')) },
     ],
-    shotsNote: L('Sin capturas publicadas: estas salidas se hicieron con los datos reales del README.', 'No published screenshots: these outputs use the real data from the README.'),
+    shotsNote: L('Capturas reales de la app, del repositorio. Los registros, personas y cifras que se ven son ficticios.', 'Real screenshots of the app, from the repository. The records, people and figures shown are fictional.'),
   }),
 
   'matriz-riesgos': (L) => ({
