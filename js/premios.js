@@ -107,11 +107,12 @@ export function mountAwards(section, { lang, motionOn, openProjects }) {
   if (willAuto) {
     autoIO?.disconnect();
     autoIO = new IntersectionObserver((es) => {
-      if (!es.some((e) => e.isIntersecting)) return;
-      autoIO.disconnect(); autoIO = null;
-      if (autoPlayed || !ctx.motionOn()) return;
-      autoPlayed = true; run();
-    }, { threshold: 0.35 });
+      const e = es.at(-1);
+      if (!e.isIntersecting) return;
+      later(() => { if (!played) finish(); }, 2500); // a la vista y sin arrancar: se muestran los objetos igualmente
+      if (e.intersectionRatio < 0.35) return;
+      run();
+    }, { threshold: [0, 0.35] });
     autoIO.observe(root.querySelector('.inv-win') ?? section);
   }
 }
@@ -183,17 +184,22 @@ function select(id, { focus = false, fx = true, log = true } = {}) {
   root.querySelector('.inv-file').textContent = `─ ${fileOf(a)}`;
   root.querySelector('.inv-det').classList.toggle('is-main', !!a.top);
 }
-const move = (d) => select(ALL[(ALL.findIndex((y) => y.id === selId) + d + ALL.length) % ALL.length].id);
+const move = (d) => { if (!played) finish(); select(ALL[(ALL.findIndex((y) => y.id === selId) + d + ALL.length) % ALL.length].id); };
 
 /* arranque: los objetos se colocan en la rueda uno a uno */
 function run() {
+  stopAuto();
   clear();
   played = false;
   paintBoot();
   root.querySelectorAll('.wh-pos').forEach((el, i) => later(() => el.classList.remove('is-wait'), 150 + i * STEP));
   later(() => { played = true; select(selId); }, 150 + ALL.length * STEP + 100);
 }
-const finish = () => { clear(); played = true; paintBoot(); };
+const finish = () => { stopAuto(); clear(); played = true; paintBoot(); };
+// el arranque automático ya no hace falta: se reprodujo o se mostró todo
+const stopAuto = () => { autoPlayed = true; autoIO?.disconnect(); autoIO = null; };
+// si se apagan las animaciones antes o durante el arranque, los objetos aparecen al instante
+new MutationObserver(() => { if (root && !played && !ctx.motionOn()) finish(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-motion'] });
 
 function onClick(e) {
   const t = e.target;
@@ -214,7 +220,6 @@ function onKey(e) {
   const fwd = ['ArrowRight', 'ArrowDown', 'l', 'j'].includes(e.key), back = ['ArrowLeft', 'ArrowUp', 'h', 'k'].includes(e.key);
   if (!fwd && !back) return;
   e.preventDefault(); e.stopPropagation();
-  if (!played) finish();
   move(fwd ? 1 : -1);
   if (e.target.closest('[data-item]')) root.querySelector(`[data-item="${selId}"]`)?.focus({ preventScroll: true });
 }
