@@ -77,28 +77,28 @@ export function setFilter(type, { scroll = false } = {}) {
 
 // Tarjeta en tres grupos, en orden de lectura:
 //   1 identidad (título → rol · tipo · año → qué hace) · 2 prueba (✓ resultado, # decisión técnica, ✓ reconocimiento) · 3 stack y enlaces
-// Textos de la tarjeta, contados en primera persona: what = qué es, res = qué se logró, key = una decisión técnica.
-// Todos los hechos salen de proyectos-data.js y proyectos-detalle-data.js; «hicimos» donde fue trabajo de equipo.
+// Textos de la tarjeta, en tono técnico y directo: what = qué es, res = qué se logró, key = una decisión técnica.
+// Todos los hechos salen de proyectos-data.js y proyectos-detalle-data.js; plural donde fue trabajo de equipo.
 const COPY = {
   'fisher-aquarium': {
-    es: { what: 'Una tienda de mascotas quería vender en línea. En un equipo de 5 le hicimos la web, el panel para administrarla y la app Android.', res: 'Pasa 2175 pruebas automatizadas y el cliente aceptó el piloto.', key: 'El precio final lo calcula el servidor, nunca el navegador.' },
-    en: { what: 'A pet shop wanted to sell online. As a team of 5, we built the website, the panel to run it and the Android app.', res: 'It passes 2,175 automated tests, and the client accepted the pilot.', key: 'The server works out the final price, never the browser.' },
+    es: { what: 'Tienda en línea, panel de administración y app Android sobre una sola API en NestJS. Lideré un equipo de 5 para un cliente real.', res: '2175 pruebas automatizadas en CI; piloto aceptado por el cliente.', key: 'La API recalcula precio, stock y envío antes de crear el pedido.' },
+    en: { what: 'Online store, admin panel and Android app on a single NestJS API. I led a team of 5 for a real client.', res: '2,175 automated tests in CI; pilot accepted by the client.', key: 'The API recalculates price, stock and delivery before creating the order.' },
   },
   'aegis-home': {
-    es: { what: 'Le tomas una foto a una habitación y te dice dónde podría caerse un adulto mayor y cómo arreglarlo con materiales que se consiguen aquí.', res: 'La probé en 3 casas reales y encontró 13 peligros.', key: 'No guardo las fotos, y valido lo que responde la IA antes de usarlo.' },
-    en: { what: 'You take a photo of a room and it tells you where an older adult could fall and how to fix it with materials you can get locally.', res: 'I tried it in 3 real homes and it found 13 hazards.', key: 'I don’t store the photos, and I validate what the AI returns before using it.' },
+    es: { what: 'Analiza la foto de una habitación con Muse Spark y SAM 3.1, detecta riesgos de caída para adultos mayores y genera un plan de corrección.', res: 'Probada en 3 hogares reales: 13 peligros detectados.', key: 'Las fotos se procesan en memoria y la salida del modelo se valida con Zod.' },
+    en: { what: 'Analyzes a photo of a room with Muse Spark and SAM 3.1, detects fall risks for older adults and generates a plan to fix them.', res: 'Tested in 3 real homes: 13 hazards detected.', key: 'Photos are processed in memory and model output is validated with Zod.' },
   },
   incubase: { // [resultado de uso por confirmar]: res cuenta una función, no un logro
-    es: { what: 'En un vivero de tortugas marinas anotaban los nidos en papel. Hicimos una app para seguir cada uno, de la siembra a la liberación.', res: 'Avisa en 3 niveles cuando la temperatura de un nido es de riesgo.', key: 'Cada rol tiene sus permisos, y la sesión va en una cookie que JavaScript no puede leer.' },
-    en: { what: 'A sea turtle hatchery kept its nests on paper. We built an app to follow each one, from planting to release.', res: 'It warns at 3 levels when a nest’s temperature becomes a risk.', key: 'Each role has its own permissions, and the session lives in a cookie JavaScript can’t read.' },
+    es: { what: 'Sistema web para un vivero de tortugas marinas que reemplaza el registro en papel: sigue cada nido desde la siembra hasta la liberación.', res: 'Alertas automáticas de temperatura en 3 niveles: media, alta y crítica.', key: 'Sesión con JWT en cookie httpOnly y permisos por rol.' },
+    en: { what: 'Web system for a sea turtle hatchery that replaces paper records: it tracks each nest from planting to release.', res: 'Automatic temperature alerts at 3 levels: medium, high and critical.', key: 'JWT sessions in an httpOnly cookie, with role-based permissions.' },
   },
   'matriz-riesgos': {
-    es: { what: 'Revisé la red simulada de una institución educativa para decidir qué había que arreglar primero.', res: 'Encontré 10 riesgos, 4 de ellos extremos. Con los controles que propuse, ninguno queda en extremo.', key: 'A cada riesgo le puse una nota del 1 al 25: probabilidad × impacto.' },
-    en: { what: 'I went through the simulated network of an educational institution to decide what had to be fixed first.', res: 'I found 10 risks, 4 of them extreme. With the controls I proposed, none stays extreme.', key: 'I scored each risk from 1 to 25: likelihood × impact.' },
+    es: { what: 'Análisis de vulnerabilidades de la red de una institución educativa, simulada en Packet Tracer, para priorizar qué corregir primero.', res: '10 riesgos evaluados; los extremos bajan de 4 a 0 con los controles propuestos.', key: 'Matriz 5 × 5 (probabilidad × impacto), aplicada antes y después de mitigar.' },
+    en: { what: 'Vulnerability analysis of an educational institution’s network, simulated in Packet Tracer, to prioritize what to fix first.', res: '10 risks assessed; extreme ones drop from 4 to 0 with the proposed controls.', key: '5 × 5 matrix (likelihood × impact), applied before and after mitigation.' },
   },
   mybookshelf: { // proyecto de práctica: sin resultado que mostrar
-    es: { what: 'Una app para llevar una lista de libros y marcar los leídos y los favoritos. La hice para practicar full-stack de principio a fin.', key: 'Separé la API en capas para no terminar con todo en un solo archivo.' },
-    en: { what: 'An app to keep a list of books and mark the ones you’ve read and your favorites. I built it to practice full-stack from start to finish.', key: 'I split the API into layers so it wouldn’t all end up in one file.' },
+    es: { what: 'CRUD full-stack para gestionar libros por estado y favoritos, con frontend en React y API REST en Express. Proyecto de práctica.', key: 'API separada en rutas, controladores, servicios y acceso a datos con Prisma.' },
+    en: { what: 'Full-stack CRUD to manage books by status and favorites, with a React frontend and an Express REST API. Practice project.', key: 'API split into routes, controllers, services and data access with Prisma.' },
   },
 };
 const RECOG = { es: 'Reconocido por la Universidad de Sonsonate', en: 'Recognized by Universidad de Sonsonate' };
