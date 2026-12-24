@@ -77,20 +77,31 @@ export function setFilter(type, { scroll = false } = {}) {
 
 // Tarjeta en tres grupos, en orden de lectura:
 //   1 identidad (título → rol · tipo · año → qué hace) · 2 prueba (✓ resultado, # decisión técnica, ✓ reconocimiento) · 3 stack y enlaces
-// Resultado de cada proyecto, tomado de sus datos (metrics, out y RISKS); sin dato verificado, la línea no se muestra.
-const RESULT = {
-  'fisher-aquarium': { es: '2175 pruebas automatizadas · aceptado por el cliente', en: '2,175 automated tests · accepted by the client' },
-  'aegis-home': { es: '13 peligros detectados en 3 hogares reales', en: '13 hazards found in 3 real homes' },
-  'matriz-riesgos': { es: '10 riesgos valorados antes y después de mitigar', en: '10 risks rated before and after mitigation' },
-  incubase: { es: 'alertas de temperatura en 3 niveles', en: 'temperature alerts at 3 levels' }, // función confirmada en out; [resultado de uso por confirmar]
-  // mybookshelf: proyecto de práctica, sin resultado que mostrar
+// Textos de la tarjeta, contados en primera persona: what = qué es, res = qué se logró, key = una decisión técnica.
+// Todos los hechos salen de proyectos-data.js y proyectos-detalle-data.js; «hicimos» donde fue trabajo de equipo.
+const COPY = {
+  'fisher-aquarium': {
+    es: { what: 'Una tienda de mascotas quería vender en línea. En un equipo de 5 le hicimos la web, el panel para administrarla y la app Android.', res: 'Pasa 2175 pruebas automatizadas y el cliente aceptó el piloto.', key: 'El precio final lo calcula el servidor, nunca el navegador.' },
+    en: { what: 'A pet shop wanted to sell online. As a team of 5, we built the website, the panel to run it and the Android app.', res: 'It passes 2,175 automated tests, and the client accepted the pilot.', key: 'The server works out the final price, never the browser.' },
+  },
+  'aegis-home': {
+    es: { what: 'Le tomas una foto a una habitación y te dice dónde podría caerse un adulto mayor y cómo arreglarlo con materiales que se consiguen aquí.', res: 'La probé en 3 casas reales y encontró 13 peligros.', key: 'No guardo las fotos, y valido lo que responde la IA antes de usarlo.' },
+    en: { what: 'You take a photo of a room and it tells you where an older adult could fall and how to fix it with materials you can get locally.', res: 'I tried it in 3 real homes and it found 13 hazards.', key: 'I don’t store the photos, and I validate what the AI returns before using it.' },
+  },
+  incubase: { // [resultado de uso por confirmar]: res cuenta una función, no un logro
+    es: { what: 'En un vivero de tortugas marinas anotaban los nidos en papel. Hicimos una app para seguir cada uno, de la siembra a la liberación.', res: 'Avisa en 3 niveles cuando la temperatura de un nido es de riesgo.', key: 'Cada rol tiene sus permisos, y la sesión va en una cookie que JavaScript no puede leer.' },
+    en: { what: 'A sea turtle hatchery kept its nests on paper. We built an app to follow each one, from planting to release.', res: 'It warns at 3 levels when a nest’s temperature becomes a risk.', key: 'Each role has its own permissions, and the session lives in a cookie JavaScript can’t read.' },
+  },
+  'matriz-riesgos': {
+    es: { what: 'Revisé la red simulada de una institución educativa para decidir qué había que arreglar primero.', res: 'Encontré 10 riesgos, 4 de ellos extremos. Con los controles que propuse, ninguno queda en extremo.', key: 'A cada riesgo le puse una nota del 1 al 25: probabilidad × impacto.' },
+    en: { what: 'I went through the simulated network of an educational institution to decide what had to be fixed first.', res: 'I found 10 risks, 4 of them extreme. With the controls I proposed, none stays extreme.', key: 'I scored each risk from 1 to 25: likelihood × impact.' },
+  },
+  mybookshelf: { // proyecto de práctica: sin resultado que mostrar
+    es: { what: 'Una app para llevar una lista de libros y marcar los leídos y los favoritos. La hice para practicar full-stack de principio a fin.', key: 'Separé la API en capas para no terminar con todo en un solo archivo.' },
+    en: { what: 'An app to keep a list of books and mark the ones you’ve read and your favorites. I built it to practice full-stack from start to finish.', key: 'I split the API into layers so it wouldn’t all end up in one file.' },
+  },
 };
-// Decisión técnica en versión de tarjeta, cuando la de los datos confunde o repite el resumen (texto de proyectos-detalle-data.js)
-const KEY = {
-  'fisher-aquarium': { es: 'la API recalcula precio, stock y envío en cada compra', en: 'the API recalculates price, stock and delivery on every order' },
-  'matriz-riesgos': { es: 'matriz 5 × 5 (probabilidad × impacto) con controles', en: '5 × 5 matrix (likelihood × impact) with controls' },
-};
-const RECOG = { es: 'Reconocido por la USO', en: 'Recognized by USO' }; // versión corta; el nombre completo va en aria-label
+const RECOG = { es: 'Reconocido por la Universidad de Sonsonate', en: 'Recognized by Universidad de Sonsonate' };
 const TX = {
   es: { result: 'Resultado', key: 'Decisión técnica', end: 'proyectos', more: 'más código en GitHub' },
   en: { result: 'Result', key: 'Technical decision', end: 'projects', more: 'more code on GitHub' },
@@ -107,22 +118,22 @@ function card(p, i) {
   const exts = [[p.links.demo, t.demo], [p.links.repo, t.repo]].filter(([u]) => u);
   if (!exts.length && p.links.case) exts.push([p.links.case, t.case]);
   const extLink = exts.map(([u, n]) => `<a class="pc-ext" href="${u}" target="_blank" rel="noopener" aria-label="${n}: ${c.title}">${u.includes('github.com') ? GH_ICO : ''}${n} <span aria-hidden="true">↗</span></a>`).join('');
-  const x = TX[ctx.lang], res = RESULT[p.slug]?.[ctx.lang];
+  const x = TX[ctx.lang], own = COPY[p.slug]?.[ctx.lang] ?? {};
   const line = (cls, ic, label, txt) => (txt ? `<p class="pc-ev ${cls}"><span class="ic" aria-hidden="true">${ic}</span><span><span class="sr-only">${label}: </span>${txt}</span></p>` : '');
   const open = `<a class="pc-open" href="/proyectos/${p.slug}/" data-detail="${p.slug}" aria-label="${t.more}: ${c.title}">${t.more} <span aria-hidden="true">→</span></a>`;
   // portada: captura real si existe; si no, el ASCII del proyecto (nunca una imagen inventada)
   const media = p.img
     ? `<div class="pc-media"><img src="${p.img.src}" alt="${p.img[ctx.lang] ?? p.img.es}" loading="lazy" decoding="async"></div>`
     : `<div class="pc-media is-ascii" aria-hidden="true"><pre class="shot-ascii">${p.shot.join('\n')}</pre></div>`;
-  const recog = c.recog ? `<p class="pc-ev is-res pc-recog"><span class="ic" aria-hidden="true">✓</span><a href="#premios" aria-label="${RECOG[ctx.lang]}: ${c.recog}"><span class="tx">${RECOG[ctx.lang]}</span></a></p>` : '';
-  const proof = line('is-res', '✓', x.result, res) + line('is-key', '#', x.key, KEY[p.slug]?.[ctx.lang] ?? c.key) + recog;
+  const recog = c.recog ? `<p class="pc-ev is-res pc-recog"><span class="ic" aria-hidden="true">✓</span><a href="#premios"><span class="tx">${RECOG[ctx.lang]}</span></a></p>` : '';
+  const proof = line('is-res', '✓', x.result, own.res) + line('is-key', '#', x.key, own.key ?? c.key) + recog;
   return `<li class="pc${p.type === 'cliente' ? ' is-client' : ''}" style="view-transition-name: pj-${p.slug}; --i:${i}">
     ${media}
     <div class="pc-id">
       <h3 class="pc-t">${c.short ?? c.title}</h3>
       <p class="pc-kick">${kicker}</p>
     </div>
-    <p class="pc-sum">${c.about ?? c.sum ?? c.out}</p>
+    <p class="pc-sum">${own.what ?? c.about ?? c.sum ?? c.out}</p>
     ${proof ? `<div class="pc-proof">${proof}</div>` : ''}
     <div class="pc-end">
       <p class="pc-stack">${stack}</p>
