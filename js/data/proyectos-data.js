@@ -30,7 +30,7 @@ export const PROJECTS = [
       en: [['2,175', 'automated tests in CI'], ['87%', 'coverage on the website'], ['28 → 0', 'deadlock errors'], ['5 → 1', 'orders when the same one is sent 5 times']],
     },
     links: { case: `${GH}/fisher-aquarium-case-study` },
-    img: { src: 'https://raw.githubusercontent.com/KarlaPocasangre/fisher-aquarium-case-study/main/assets/screenshots/catalog.png', es: 'Catálogo de la tienda', en: 'Store catalog' },
+    img: { src: 'https://raw.githubusercontent.com/KarlaPocasangre/fisher-aquarium-case-study/main/assets/screenshots/admin-payments.png', es: 'Panel de verificación de pagos', en: 'Payment verification panel' },
     shot: [
       ' POST /orders  ×5 a la vez',
       ' antes:  ▇▇▇▇▇  5 pedidos',
