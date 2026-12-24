@@ -76,7 +76,7 @@ export function setFilter(type, { scroll = false } = {}) {
 }
 
 // Tarjeta en tres grupos, en orden de lectura:
-//   1 identidad (título → rol · tipo · año → qué hace) · 2 prueba (✓ resultado, → decisión técnica, [ OK ] reconocimiento) · 3 stack y enlaces
+//   1 identidad (título → rol · tipo · año → qué hace) · 2 prueba (✓ resultado, # decisión técnica, [ OK ] reconocimiento) · 3 stack y enlaces
 // Resultado de cada proyecto, tomado de sus datos (metrics, out y RISKS); sin dato verificado, la línea no se muestra.
 const RESULT = {
   'fisher-aquarium': { es: '2175 pruebas automatizadas · aceptado por el cliente', en: '2,175 automated tests · accepted by the client' },
@@ -89,17 +89,18 @@ const TX = {
   es: { result: 'Resultado', key: 'Decisión técnica', end: 'proyectos', more: 'más código en GitHub' },
   en: { result: 'Result', key: 'Technical decision', end: 'projects', more: 'more code on GitHub' },
 };
+const GH_ICO = '<svg class="pc-gh" aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.22.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>'; // mismo icono que la barra superior
 const MAX_TAGS = 4;
 
 function card(p, i) {
   const c = p[ctx.lang], t = L[ctx.lang];
-  const kicker = [c.role, typeName(p.type).toLowerCase(), p.year].filter(Boolean).join(' · ');
+  const kicker = [c.role, `<span class="ty">${typeName(p.type).toLowerCase()}</span>`, p.year].filter(Boolean).join(' · ');
   const extra = p.tags.length - MAX_TAGS;
   const stack = p.tags.slice(0, MAX_TAGS).map((g) => g.replaceAll(' ', '&nbsp;')).join(' · ') + (extra > 0 ? ` <span aria-hidden="true">+${extra}</span><span class="sr-only">${t.moreTags(extra)}</span>` : '');
   // demo y repo si existen; el case study solo cuando no hay ninguno de los dos
   const exts = [[p.links.demo, t.demo], [p.links.repo, t.repo]].filter(([u]) => u);
   if (!exts.length && p.links.case) exts.push([p.links.case, t.case]);
-  const extLink = exts.map(([u, n]) => `<a class="pc-ext" href="${u}" target="_blank" rel="noopener" aria-label="${n}: ${c.title}">${n} ↗</a>`).join('');
+  const extLink = exts.map(([u, n]) => `<a class="pc-ext" href="${u}" target="_blank" rel="noopener" aria-label="${n}: ${c.title}">${u.includes('github.com') ? GH_ICO : ''}${n} <span aria-hidden="true">↗</span></a>`).join('');
   const x = TX[ctx.lang], res = RESULT[p.slug]?.[ctx.lang];
   const line = (cls, ic, label, txt) => (txt ? `<p class="pc-ev ${cls}"><span class="ic" aria-hidden="true">${ic}</span><span><span class="sr-only">${label}: </span>${txt}</span></p>` : '');
   const open = `<a class="pc-open" href="/proyectos/${p.slug}/" data-detail="${p.slug}" aria-label="${t.more}: ${c.title}">${t.more} <span aria-hidden="true">→</span></a>`;
@@ -107,8 +108,8 @@ function card(p, i) {
   const media = p.img
     ? `<div class="pc-media"><img src="${p.img.src}" alt="${p.img[ctx.lang] ?? p.img.es}" loading="lazy" decoding="async"></div>`
     : `<div class="pc-media is-ascii" aria-hidden="true"><pre class="shot-ascii">${p.shot.join('\n')}</pre></div>`;
-  const recog = c.recog ? `<p class="pc-recog"><a href="#premios" aria-label="${c.recog}"><span class="tag" aria-hidden="true">[<b> OK </b>]</span><span class="tx">${RECOG[ctx.lang]}</span></a></p>` : '';
-  const proof = line('is-res', '✓', x.result, res) + line('is-key', '→', x.key, c.key) + recog;
+  const recog = c.recog ? `<p class="pc-recog"><a href="#premios" aria-label="${RECOG[ctx.lang]}: ${c.recog}"><span class="tag" aria-hidden="true">[<b> OK </b>]</span><span class="tx">${RECOG[ctx.lang]}</span></a></p>` : '';
+  const proof = line('is-res', '✓', x.result, res) + line('is-key', '#', x.key, c.key) + recog;
   return `<li class="pc${p.type === 'cliente' ? ' is-client' : ''}" style="view-transition-name: pj-${p.slug}; --i:${i}">
     ${media}
     <div class="pc-id">
@@ -127,7 +128,7 @@ function card(p, i) {
 // con un número impar de tarjetas, la última celda cierra la lista en vez de quedar vacía (solo con dos columnas)
 const tail = (n) => {
   const x = TX[ctx.lang];
-  return `<li class="pc-tail"><p><span class="pr" aria-hidden="true">$</span> ls ~/${x.end} <span class="m">| wc -l</span></p><p class="out">${n}</p><a href="https://github.com/KarlaPocasangre" target="_blank" rel="noopener">${x.more} ↗</a></li>`;
+  return `<li class="pc-tail"><p><span class="pr" aria-hidden="true">$</span> ls ~/${x.end} <span class="m">| wc -l</span></p><p class="out">${n}</p><a href="https://github.com/KarlaPocasangre" target="_blank" rel="noopener">${GH_ICO}${x.more} <span aria-hidden="true">↗</span></a></li>`;
 };
 
 const row = () => document.getElementById('projGrid');
